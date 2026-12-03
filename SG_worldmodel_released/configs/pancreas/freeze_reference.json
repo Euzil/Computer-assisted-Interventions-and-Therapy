@@ -1,0 +1,840 @@
+{
+  "schema": "pancreas_pipeline_freeze_manifest_v1",
+  "organ": "Pancreas",
+  "organ_label_id": 7,
+  "organ_sg_node": "organ_7",
+  "version": "PANCREAS_V1_FROZEN_20260915",
+  "status": "FROZEN_READ_ONLY_REFERENCE",
+  "created_at": "2026-09-15T10:15:31.665603+00:00",
+  "frozen_root": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1",
+  "freeze_record_root": "/home/shuai/Downloads/MA/temp/output/frozen_pipelines/pancreas_v1_20260915",
+  "data": {
+    "start_set": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/frozen_start_goal_pairing_v5_case39_pruned/starts",
+      "manifest": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/frozen_start_goal_pairing_v5_case39_pruned/PANCREAS_P1_START_GOAL_PAIRING_MANIFEST.json",
+      "version": "PANCREAS_P1_CASE39_PRUNED_V5",
+      "case_count": 24,
+      "total_start_count": 683,
+      "start_count_by_case": {
+        "00001": 30,
+        "00007": 30,
+        "00018": 30,
+        "00022": 30,
+        "00026": 30,
+        "00030": 30,
+        "00033": 30,
+        "00037": 30,
+        "00039": 23,
+        "00040": 30,
+        "00043": 30,
+        "00044": 30,
+        "00056": 30,
+        "00060": 30,
+        "00080": 30,
+        "00090": 30,
+        "00091": 30,
+        "00092": 30,
+        "00093": 30,
+        "00094": 30,
+        "00095": 15,
+        "00096": 15,
+        "00098": 30,
+        "00100": 30
+      }
+    },
+    "goal_set": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/frozen_start_goal_pairing_v5_case39_pruned/goals",
+      "manifest": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/frozen_start_goal_pairing_v5_case39_pruned/PANCREAS_P1_START_GOAL_PAIRING_MANIFEST.json",
+      "goals_per_case": 3,
+      "total_goal_count": 72,
+      "goal_tensor_packing": {
+        "Goal_Mmax_semantic": "per-case Goal SG slot capacity",
+        "Goal_Mmax": 22,
+        "valid_goals_per_case": 3,
+        "masked_pad_slots_per_case": 19
+      }
+    },
+    "expert_trajectories": {
+      "effective_index": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_expert_pose_trajectories_effective_v5/PANCREAS_EFFECTIVE_TRAJECTORY_INDEX.json",
+      "audit": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_expert_pose_trajectories_effective_v5/PANCREAS_EFFECTIVE_TRAJECTORY_AUDIT.json",
+      "version": "P3-PANCREAS-EFFECTIVE-V5",
+      "status": "PARTIAL_PASS_ONLY_FROZEN",
+      "effective_pass_count": 2047,
+      "deferred_failure_count": 2,
+      "waypoint_count": 48266,
+      "action_count": 46219,
+      "referenced_source_root_counts": {
+        "p3_pancreas_case39_pruned_v5": 69,
+        "p3_pancreas_case40_outer_repair_v3": 90,
+        "p3_pancreas_cases39_95_surface_repair_v4": 45,
+        "p3_pancreas_expert_pose_trajectories_repaired_v2": 1843
+      }
+    },
+    "clean_observable_sg": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_clean_expert_pose_scene_graphs_v1",
+      "manifest": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_clean_expert_pose_scene_graphs_v1/PANCREAS_CLEAN_SG_MANIFEST.json",
+      "audit": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_clean_expert_pose_scene_graphs_v1/PANCREAS_CLEAN_SG_AUDIT.json",
+      "version": "P3-PANCREAS-CLEAN-SG-V1",
+      "status": "PASS",
+      "case_count": 24,
+      "trajectory_count": 2047,
+      "waypoint_count": 48266,
+      "clean_sg_count": 48266,
+      "nan_count": 0,
+      "inf_count": 0
+    },
+    "p4_dataset": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1",
+      "version": "P4-PANCREAS-V1",
+      "status": "PANCREAS_P4_DATASET_PASS",
+      "manifest": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_DATASET_MANIFEST.json",
+      "split_manifest": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_SPLIT_MANIFEST.json",
+      "train_only_normalization": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_NORMALIZATION.json",
+      "audit": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_DATASET_AUDIT.json",
+      "counts": {
+        "train": {
+          "cases": 20,
+          "trajectories": 1687,
+          "waypoints": 39862,
+          "actions": 38175,
+          "samples": 38175
+        },
+        "test": {
+          "cases": 4,
+          "trajectories": 360,
+          "waypoints": 8404,
+          "actions": 8044,
+          "samples": 8044
+        },
+        "total": {
+          "cases": 24,
+          "trajectories": 2047,
+          "waypoints": 48266,
+          "actions": 46219,
+          "samples": 46219
+        },
+        "samples_equal_actions": true,
+        "samples_equal_waypoints_minus_trajectories": true
+      },
+      "schema_capacity": {
+        "Nmax": 7,
+        "Emax": 53,
+        "Pmax": 21,
+        "Goal_Mmax": 22,
+        "actual_max_nodes": 7,
+        "actual_max_triplets": 52,
+        "actual_max_pairs": 21,
+        "triplet_truncation_count": 0
+      },
+      "goal_packing": {
+        "Goal_Mmax_semantic": "per-case Goal SG slot capacity",
+        "Goal_Mmax": 22,
+        "valid_goals_per_case": 3,
+        "masked_pad_slots_per_case": 19
+      }
+    },
+    "split": {
+      "status": "FROZEN",
+      "train_cases": [
+        "00018",
+        "00022",
+        "00026",
+        "00030",
+        "00033",
+        "00039",
+        "00040",
+        "00043",
+        "00044",
+        "00056",
+        "00060",
+        "00080",
+        "00090",
+        "00091",
+        "00092",
+        "00094",
+        "00095",
+        "00096",
+        "00098",
+        "00100"
+      ],
+      "test_cases": [
+        "00001",
+        "00007",
+        "00037",
+        "00093"
+      ],
+      "validation_cases": [],
+      "trajectory_random_split": false,
+      "waypoint_random_split": false
+    },
+    "normalization": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_NORMALIZATION.json",
+      "schema": "pancreas_p4_train_only_normalization_v1",
+      "train_only": true,
+      "computed_from_cases": [
+        "00018",
+        "00022",
+        "00026",
+        "00030",
+        "00033",
+        "00039",
+        "00040",
+        "00043",
+        "00044",
+        "00056",
+        "00060",
+        "00080",
+        "00090",
+        "00091",
+        "00092",
+        "00094",
+        "00095",
+        "00096",
+        "00098",
+        "00100"
+      ],
+      "excluded_test_cases": [
+        "00001",
+        "00007",
+        "00037",
+        "00093"
+      ]
+    }
+  },
+  "p5": {
+    "version": "P5-PANCREAS-V1",
+    "status": "PANCREAS_P5_TRAINING_PASS",
+    "root": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer",
+    "checkpoint": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/checkpoints/final.pt",
+      "sha256": "abb342fe1af15a81e0a70c3fd5ce9e784c8035ed55ffb093a742885c1cefd6a6"
+    },
+    "architecture": {
+      "d_model": 384,
+      "heads": 8,
+      "encoder_layers": 4,
+      "decoder_layers": 4,
+      "ffn_dim": 1536,
+      "dropout": 0.1,
+      "future_horizon": 10,
+      "edge_capacity_Emax": 53,
+      "total_parameters": 18609627,
+      "trainable_parameters": 18609627
+    },
+    "parameter_count": {
+      "total": 18609627,
+      "trainable": 18609627
+    },
+    "training_config": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/PANCREAS_P5_TRAINING_CONFIG.json",
+    "training_audit": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/PANCREAS_P5_TRAINING_AUDIT.json",
+    "evaluation": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/PANCREAS_P5_EVALUATION.json",
+      "status": "PASS",
+      "test_cases": [
+        "00001",
+        "00007",
+        "00037",
+        "00093"
+      ],
+      "test_samples": 8044,
+      "nan_inf_count": 0
+    },
+    "initialization": "FROM_SCRATCH",
+    "from_scratch": true,
+    "gallbladder_checkpoint_loaded": false
+  },
+  "p6_current_mainline": {
+    "status": "FROZEN_P5_P6_CORE_WITH_DIAGNOSTIC_STOP_SNAPSHOT",
+    "root": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3",
+    "frozen_pancreas_p5": true,
+    "checkpoint_sha256": "abb342fe1af15a81e0a70c3fd5ce9e784c8035ed55ffb093a742885c1cefd6a6",
+    "imagination_horizon_frames": 300,
+    "recursive_prediction_chunk_frames": 10,
+    "selector": "Medoid60; first 60 imagined frames",
+    "execute_horizon_frames": 1,
+    "surface_constrained_execution": true,
+    "candidate_generation": "8 candidates: center plus deterministic local perturbations after the initial prototype step",
+    "action_bounds": {
+      "translation_norm_max_mm": 4.0,
+      "rotation_norm_max_deg": 10.0
+    },
+    "predicted_stop_truncation": false,
+    "actual_feedback_and_replan": true,
+    "saved_case_audits": {
+      "00001": {
+        "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00001_AUDIT.json",
+        "status": "PASS",
+        "total_starts": 30,
+        "counts": {
+          "SUCCESS": 30
+        },
+        "success_rate": 1.0,
+        "nan_inf_count": 0,
+        "source_immutability": "PASS"
+      },
+      "00007": {
+        "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00007_AUDIT.json",
+        "status": "PASS",
+        "total_starts": 30,
+        "counts": {
+          "MAX_EXECUTED_STEPS": 6,
+          "SUCCESS": 24
+        },
+        "success_rate": 0.8,
+        "nan_inf_count": 0,
+        "source_immutability": "PASS"
+      },
+      "00037": {
+        "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00037_AUDIT.json",
+        "status": "PASS",
+        "total_starts": 30,
+        "counts": {
+          "PLANNING_FAILURE": 6,
+          "SUCCESS": 24
+        },
+        "success_rate": 0.8,
+        "nan_inf_count": 0,
+        "source_immutability": "PASS"
+      },
+      "00093": {
+        "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00093_AUDIT.json",
+        "status": "PASS",
+        "total_starts": 30,
+        "counts": {
+          "SUCCESS": 30
+        },
+        "success_rate": 1.0,
+        "nan_inf_count": 0,
+        "source_immutability": "PASS"
+      }
+    }
+  },
+  "stop": {
+    "STOP_STATUS": "DIAGNOSTIC / DEV",
+    "formal_rule_frozen": false,
+    "dev_snapshot_config": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_CURRENT_STOP_CONFIG.json",
+    "dev_snapshot": {
+      "schema": "pancreas_case00037_dev19_current_stop_v1",
+      "target": "Pancreas/organ_7",
+      "goal_family": "all 3 valid Pancreas Goals; same Goal for features and relations",
+      "tau_f": {
+        "area": 3.0,
+        "centroid_x": 7.068626494249052,
+        "centroid_y": 7.0,
+        "bbox_width": 2.5,
+        "bbox_height": 5.0
+      },
+      "feature_scale": {
+        "area": 0.0050939331013034606,
+        "centroid_x": 0.02829403989059509,
+        "centroid_y": 0.018758252949030385,
+        "bbox_width": 0.04310344827586207,
+        "bbox_height": 0.033078880407124645
+      },
+      "centroid_x_actual_tolerance": 0.2,
+      "bbox_width_actual_tolerance": 0.10775862068965518,
+      "retained_relations": [
+        "is adjacent to",
+        "is left of"
+      ],
+      "ignored_relation": "is superficial to",
+      "persistence": 3,
+      "max_executed_steps": 120
+    },
+    "known_conclusion": "The STOP framework is reusable, but the current Pancreas thresholds/relations/persistence remain a Case00037-derived diagnostic snapshot. They are not a formally frozen deployment rule and must not be presented as such."
+  },
+  "known_issues": [
+    "Pancreas Real STOP still has an expert-to-rollout distribution gap.",
+    "Surface-planner boundary feasibility failures have been observed (same-layer support distance boundary).",
+    "The frozen P5/P6 core is not revised in response to these diagnostic issues.",
+    "Any STOP or surface-recovery change must branch to a new version and output directory."
+  ],
+  "viewer_and_evaluation_outputs": {
+    "clean_sg_replay_root": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_clean_expert_pose_scene_graphs_v1",
+    "p5_standard_evaluation": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/PANCREAS_P5_EVALUATION.json",
+    "p5_horizon_evaluation": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_frozen_test_sg_horizons_1_20/P5V3_FROZEN_TEST_SG_HORIZONS_1_20.json",
+    "p6_current_case_audits": [
+      "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00001_AUDIT.json",
+      "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00007_AUDIT.json",
+      "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00037_AUDIT.json",
+      "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00093_AUDIT.json"
+    ],
+    "p6_viewer_script": "/home/shuai/Downloads/MA/temp/GraphLearning/view_pancreas_p6_test4_current_stop_v3.py",
+    "p6_viewer_last_known_url": "http://127.0.0.1:5179/case/00037",
+    "viewer_url_is_runtime_only": true
+  },
+  "configuration_note": "configs/pancreas.yaml is retained and hashed as the historical shared-pipeline bootstrap config. The authoritative effective v1 settings are the frozen P1/P3/P4/P5/P6 manifests and audits listed here.",
+  "write_protection": {
+    "current_pancreas_v1_outputs": "READ_ONLY",
+    "freeze_record_filesystem_mode": "0444",
+    "source_artifacts_physically_rewritten_or_chmodded": false,
+    "new_experiments_must_use_new_directories": true,
+    "checkpoint_overwrite_forbidden": true,
+    "p4_overwrite_forbidden": true,
+    "frozen_result_overwrite_forbidden": true,
+    "recommended_next_versions": [
+      "pancreas_v1_1_stop",
+      "pancreas_v1_2_surface_recovery"
+    ]
+  },
+  "critical_source_files": [
+    {
+      "name": "pancreas_bootstrap_config",
+      "path": "/home/shuai/Downloads/MA/temp/configs/pancreas.yaml",
+      "size_bytes": 4233,
+      "sha256": "916b85c86ab40efcd3c5ea722f57a7520f9e36dd93bf1df1826ba8b162f5edad"
+    },
+    {
+      "name": "freeze_utility",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/freeze_pancreas_pipeline.py",
+      "size_bytes": 27137,
+      "sha256": "358118a202d6f19b48e5ba9c8236555c8945e2d9d27cb96dfb0415705d81d16b"
+    },
+    {
+      "name": "clean_sg_generator",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/clean_observable_sg_generator_v1.py",
+      "size_bytes": 6621,
+      "sha256": "f125d895a4d5065af11312aaa479aed2cde528cea4f2c6c93680103cbb6e9da0"
+    },
+    {
+      "name": "pancreas_clean_sg_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_pancreas_clean_sg_alignment_v1.py",
+      "size_bytes": 26087,
+      "sha256": "a0d0aa7481b7b4aebdd842406b4ea55acf4bb8d36ee28c2057abe8476b42e992"
+    },
+    {
+      "name": "shared_clean_sg_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p3v3_clean_sg_alignment.py",
+      "size_bytes": 36660,
+      "sha256": "1515d96262e29635bb2188ae65b7cbaded29e9a730d1c451b5737a51e11e8c51"
+    },
+    {
+      "name": "pancreas_p4_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/build_pancreas_p4_dataset_v1.py",
+      "size_bytes": 31807,
+      "sha256": "e86dd48b268133f79c5110134a63534560bd10dc32c69bcf9bf6b4cdeeb5fae0"
+    },
+    {
+      "name": "shared_p4_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/build_p4v3_joint_future_sg_pose_dataset.py",
+      "size_bytes": 73184,
+      "sha256": "e16d3e3b9f02872b1deddfe357fa001ec77ce1245157a9787e22d007e003394a"
+    },
+    {
+      "name": "pancreas_p5_thin_entry",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/train_pancreas_p5_v1.py",
+      "size_bytes": 17318,
+      "sha256": "f840c1a37a5cba565ce8f1401b5610c9ed264f93cfa22e1bd5891bb8bd377da7"
+    },
+    {
+      "name": "shared_p5_trainer",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/train_p5v3_unified_joint_model.py",
+      "size_bytes": 24888,
+      "sha256": "f377806e37270cf763a03fe2466d5a220f10ff8d101702706c6f37ff3fe985ea"
+    },
+    {
+      "name": "shared_p5_loss_training",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/train_p5v2_unified_joint_model.py",
+      "size_bytes": 26364,
+      "sha256": "6e55bb802fac3c1f5097f9f06c691accc0d7622fda6cc61b2dd081f78715a145"
+    },
+    {
+      "name": "shared_p5_model",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/p5v2_unified_model.py",
+      "size_bytes": 14208,
+      "sha256": "eef5e776f62e9ec5d44a85bf312406e7391ba8a96e96a746f48fa6a8298eab0b"
+    },
+    {
+      "name": "pancreas_p6_test4_runner",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_pancreas_p6_test4_current_stop_v3.py",
+      "size_bytes": 15565,
+      "sha256": "a290249592af9800c9dc1c7dfef9a045387d6e8f46e52912f3ed5eaf3bbc6f21"
+    },
+    {
+      "name": "pancreas_p6_adapter",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_pancreas_p6_medoid60_smoke_v1.py",
+      "size_bytes": 27866,
+      "sha256": "11d21428458e70ff38a48ded809e2ba27e149d2df70d061672188a2c8435e626"
+    },
+    {
+      "name": "pancreas_stop_adapter",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_pancreas_p6_medoid60_frozen_real_stop_smoke_v2.py",
+      "size_bytes": 19367,
+      "sha256": "033b79efdf1f01b61614c20fb7d63e13e878ac60d7b9e272c20971609a4570b3"
+    },
+    {
+      "name": "shared_medoid60_runner",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_case00037_medoid60_selector.py",
+      "size_bytes": 28205,
+      "sha256": "c3b6b74596ffd9f4c691694aa1ddfae7136aec56ab2590c5314e2a503ac33b7d"
+    },
+    {
+      "name": "shared_h300_execution_validity",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_case00037_no_stop_300_execution_validity.py",
+      "size_bytes": 25640,
+      "sha256": "4a22d16dd15a42993598154b724d2f60e92087ee9b4fca5bc69ff9b694b1590b"
+    },
+    {
+      "name": "shared_candidate_generator",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_receding_horizon_local_branch_smoke.py",
+      "size_bytes": 26842,
+      "sha256": "c3d7103bdae2ea5a4403b736b045459b89c9f3340a4848ec6ec202d7432f13cf"
+    },
+    {
+      "name": "shared_surface_executor",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_surface_constrained_execution_smoke.py",
+      "size_bytes": 38165,
+      "sha256": "7e0e83133ef231a9998e0b90d8701ee26eafd3a51ed9fcca57c0cfd6afb006c1"
+    },
+    {
+      "name": "pancreas_p6_viewer",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/view_pancreas_p6_test4_current_stop_v3.py",
+      "size_bytes": 3170,
+      "sha256": "f8934c1273a8a30cdf13b7ac8ffa2990106d81e48928b14f202adc052b98f300"
+    },
+    {
+      "name": "shared_p6_viewer_js",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/static/p6v3_case00037_no_stop_truncation_viewer.js",
+      "size_bytes": 28310,
+      "sha256": "fcaca63c720ad7e7239e8ff1eb1efb23b9e9a8bc5f8f64c77c8f47ddc31668e4"
+    }
+  ],
+  "artifact_roots": {
+    "start_goal_set": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/frozen_start_goal_pairing_v5_case39_pruned",
+      "file_count": 98,
+      "total_bytes": 13395895,
+      "relative_path_size_inventory_sha256": "aabfd94168f9c446d5e40047f239ba59b5da3a4c42e69bfd25789a49c9611cb3",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    },
+    "effective_expert_index": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_expert_pose_trajectories_effective_v5",
+      "file_count": 2102,
+      "total_bytes": 329162826,
+      "relative_path_size_inventory_sha256": "b0264e5147ef349490ed04a5a1867b89ab2d6830d04bed1d450680738f6ec254",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    },
+    "expert_base_repaired_v2": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_expert_pose_trajectories_repaired_v2",
+      "file_count": 2108,
+      "total_bytes": 264029623,
+      "relative_path_size_inventory_sha256": "4c2aaa6d40fd48bc055526e38eca129c92f5ae087dc7e2a74a25edba2fc84079",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    },
+    "expert_case40_outer_repair_v3": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_case40_outer_repair_v3",
+      "file_count": 93,
+      "total_bytes": 13361753,
+      "relative_path_size_inventory_sha256": "6f78aa3a9d6038b6e60265f063154636958ed8f1e06c989a0651329677b78386",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    },
+    "expert_cases39_95_surface_repair_v4": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_cases39_95_surface_repair_v4",
+      "file_count": 139,
+      "total_bytes": 24041962,
+      "relative_path_size_inventory_sha256": "8ed6d646ea8844b0885681abaf17496272cf223961bff4bab7eb87c64fbc097a",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    },
+    "expert_case39_pruned_v5": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_case39_pruned_v5",
+      "file_count": 72,
+      "total_bytes": 15716709,
+      "relative_path_size_inventory_sha256": "c16d877f4b3a629cb84d274321ff824ac8ac6f7416ebbfd9151a0bca1f3e1dad",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    },
+    "clean_observable_sg": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_clean_expert_pose_scene_graphs_v1",
+      "file_count": 2173,
+      "total_bytes": 516718735,
+      "relative_path_size_inventory_sha256": "2d0157722288f09311a760d73745480668d4e9791d3c0164311ff0aa394931b1",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    },
+    "p4_dataset": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1",
+      "file_count": 43,
+      "total_bytes": 124071505,
+      "relative_path_size_inventory_sha256": "7a42d2e7fbd93b1761e3cb9edf13d2814096cba5640a978a348abb6d00b0b510",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    },
+    "p5_model": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer",
+      "file_count": 52,
+      "total_bytes": 2383533530,
+      "relative_path_size_inventory_sha256": "bc1cfb789527c2f177ee8b9a8a4aa35c10c53d654bb9403d35e04ece65d672a3",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    },
+    "p6_current_dev_snapshot": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3",
+      "file_count": 32192,
+      "total_bytes": 3951956901,
+      "relative_path_size_inventory_sha256": "bf4dbdf301c82d345f01ccf649564b4ee5079dc8cec839041cdfe085b731d970",
+      "content_lock": "critical anchors plus all 2047 effective trajectory content hashes"
+    }
+  },
+  "anchors": [
+    {
+      "name": "pancreas_bootstrap_config",
+      "path": "/home/shuai/Downloads/MA/temp/configs/pancreas.yaml",
+      "size_bytes": 4233,
+      "sha256": "916b85c86ab40efcd3c5ea722f57a7520f9e36dd93bf1df1826ba8b162f5edad"
+    },
+    {
+      "name": "freeze_utility",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/freeze_pancreas_pipeline.py",
+      "size_bytes": 27137,
+      "sha256": "358118a202d6f19b48e5ba9c8236555c8945e2d9d27cb96dfb0415705d81d16b"
+    },
+    {
+      "name": "clean_sg_generator",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/clean_observable_sg_generator_v1.py",
+      "size_bytes": 6621,
+      "sha256": "f125d895a4d5065af11312aaa479aed2cde528cea4f2c6c93680103cbb6e9da0"
+    },
+    {
+      "name": "pancreas_clean_sg_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_pancreas_clean_sg_alignment_v1.py",
+      "size_bytes": 26087,
+      "sha256": "a0d0aa7481b7b4aebdd842406b4ea55acf4bb8d36ee28c2057abe8476b42e992"
+    },
+    {
+      "name": "shared_clean_sg_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p3v3_clean_sg_alignment.py",
+      "size_bytes": 36660,
+      "sha256": "1515d96262e29635bb2188ae65b7cbaded29e9a730d1c451b5737a51e11e8c51"
+    },
+    {
+      "name": "pancreas_p4_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/build_pancreas_p4_dataset_v1.py",
+      "size_bytes": 31807,
+      "sha256": "e86dd48b268133f79c5110134a63534560bd10dc32c69bcf9bf6b4cdeeb5fae0"
+    },
+    {
+      "name": "shared_p4_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/build_p4v3_joint_future_sg_pose_dataset.py",
+      "size_bytes": 73184,
+      "sha256": "e16d3e3b9f02872b1deddfe357fa001ec77ce1245157a9787e22d007e003394a"
+    },
+    {
+      "name": "pancreas_p5_thin_entry",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/train_pancreas_p5_v1.py",
+      "size_bytes": 17318,
+      "sha256": "f840c1a37a5cba565ce8f1401b5610c9ed264f93cfa22e1bd5891bb8bd377da7"
+    },
+    {
+      "name": "shared_p5_trainer",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/train_p5v3_unified_joint_model.py",
+      "size_bytes": 24888,
+      "sha256": "f377806e37270cf763a03fe2466d5a220f10ff8d101702706c6f37ff3fe985ea"
+    },
+    {
+      "name": "shared_p5_loss_training",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/train_p5v2_unified_joint_model.py",
+      "size_bytes": 26364,
+      "sha256": "6e55bb802fac3c1f5097f9f06c691accc0d7622fda6cc61b2dd081f78715a145"
+    },
+    {
+      "name": "shared_p5_model",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/p5v2_unified_model.py",
+      "size_bytes": 14208,
+      "sha256": "eef5e776f62e9ec5d44a85bf312406e7391ba8a96e96a746f48fa6a8298eab0b"
+    },
+    {
+      "name": "pancreas_p6_test4_runner",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_pancreas_p6_test4_current_stop_v3.py",
+      "size_bytes": 15565,
+      "sha256": "a290249592af9800c9dc1c7dfef9a045387d6e8f46e52912f3ed5eaf3bbc6f21"
+    },
+    {
+      "name": "pancreas_p6_adapter",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_pancreas_p6_medoid60_smoke_v1.py",
+      "size_bytes": 27866,
+      "sha256": "11d21428458e70ff38a48ded809e2ba27e149d2df70d061672188a2c8435e626"
+    },
+    {
+      "name": "pancreas_stop_adapter",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_pancreas_p6_medoid60_frozen_real_stop_smoke_v2.py",
+      "size_bytes": 19367,
+      "sha256": "033b79efdf1f01b61614c20fb7d63e13e878ac60d7b9e272c20971609a4570b3"
+    },
+    {
+      "name": "shared_medoid60_runner",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_case00037_medoid60_selector.py",
+      "size_bytes": 28205,
+      "sha256": "c3b6b74596ffd9f4c691694aa1ddfae7136aec56ab2590c5314e2a503ac33b7d"
+    },
+    {
+      "name": "shared_h300_execution_validity",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_case00037_no_stop_300_execution_validity.py",
+      "size_bytes": 25640,
+      "sha256": "4a22d16dd15a42993598154b724d2f60e92087ee9b4fca5bc69ff9b694b1590b"
+    },
+    {
+      "name": "shared_candidate_generator",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_receding_horizon_local_branch_smoke.py",
+      "size_bytes": 26842,
+      "sha256": "c3d7103bdae2ea5a4403b736b045459b89c9f3340a4848ec6ec202d7432f13cf"
+    },
+    {
+      "name": "shared_surface_executor",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_surface_constrained_execution_smoke.py",
+      "size_bytes": 38165,
+      "sha256": "7e0e83133ef231a9998e0b90d8701ee26eafd3a51ed9fcca57c0cfd6afb006c1"
+    },
+    {
+      "name": "pancreas_p6_viewer",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/view_pancreas_p6_test4_current_stop_v3.py",
+      "size_bytes": 3170,
+      "sha256": "f8934c1273a8a30cdf13b7ac8ffa2990106d81e48928b14f202adc052b98f300"
+    },
+    {
+      "name": "shared_p6_viewer_js",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/static/p6v3_case00037_no_stop_truncation_viewer.js",
+      "size_bytes": 28310,
+      "sha256": "fcaca63c720ad7e7239e8ff1eb1efb23b9e9a8bc5f8f64c77c8f47ddc31668e4"
+    },
+    {
+      "name": "start_goal_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/frozen_start_goal_pairing_v5_case39_pruned/PANCREAS_P1_START_GOAL_PAIRING_MANIFEST.json",
+      "size_bytes": 12355,
+      "sha256": "c516595dd68e74efc8f0ddf2ed927db144fac4ba9501553c8a3fd4135b93794d"
+    },
+    {
+      "name": "effective_expert_index",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_expert_pose_trajectories_effective_v5/PANCREAS_EFFECTIVE_TRAJECTORY_INDEX.json",
+      "size_bytes": 1122724,
+      "sha256": "8a17ac4f61725aa76bcedbb0bd515ca41635b08b7f25132ca137071283792000"
+    },
+    {
+      "name": "effective_expert_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_expert_pose_trajectories_effective_v5/PANCREAS_EFFECTIVE_TRAJECTORY_AUDIT.json",
+      "size_bytes": 2514,
+      "sha256": "f9aff9d89c9ee0bdc7d1c258e2ed5b630e6d42c66d940258ead00fccd0bc35c6"
+    },
+    {
+      "name": "clean_sg_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_clean_expert_pose_scene_graphs_v1/PANCREAS_CLEAN_SG_MANIFEST.json",
+      "size_bytes": 2001,
+      "sha256": "8d521584ff68522b84a865bd7be3e677b232193d25b6d904a5e4642a9cb78880"
+    },
+    {
+      "name": "clean_sg_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p3_pancreas_clean_expert_pose_scene_graphs_v1/PANCREAS_CLEAN_SG_AUDIT.json",
+      "size_bytes": 1060804,
+      "sha256": "60c0a3f7f2ad4ecd751ac20df1976f6bbf78b796d7b258394e3db4beaa64e559"
+    },
+    {
+      "name": "p4_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_DATASET_MANIFEST.json",
+      "size_bytes": 4136,
+      "sha256": "89c211559463128c4c6cb2a5617b184f102c2aaa366c605a09dcd2db115faace"
+    },
+    {
+      "name": "p4_split",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_SPLIT_MANIFEST.json",
+      "size_bytes": 702,
+      "sha256": "953e2f44fdb68bc8441dc06a6cc2c68594f55c45649c144e38123c4f3481cb1e"
+    },
+    {
+      "name": "p4_normalization",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_NORMALIZATION.json",
+      "size_bytes": 6053,
+      "sha256": "8c2288cdd0c71594aa45cae25e299e10652ace31fc9a57f34de4e684da91fc9c"
+    },
+    {
+      "name": "p4_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_DATASET_AUDIT.json",
+      "size_bytes": 11427,
+      "sha256": "ab94ab7e8e2b7284f77f41704a6d18057c53f5650a29e6aaf556107a7eb82c54"
+    },
+    {
+      "name": "p4_schema",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_OBSERVABLE_GRAPH_SCHEMA.json",
+      "size_bytes": 3753,
+      "sha256": "a6ec548a8f1b20e23538c4f044ff51e6d82b4e7f07ddd1df087fe595fc2ae42d"
+    },
+    {
+      "name": "p4_sample_index",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/PANCREAS_P4_SAMPLE_INDEX.jsonl",
+      "size_bytes": 45461432,
+      "sha256": "f1769d6cdd36ba7470b6472033b563aceca5347e66b99bfb7df707c571eb4a87"
+    },
+    {
+      "name": "p4_train_cache",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/cache/train.h5",
+      "size_bytes": 60547616,
+      "sha256": "35cbbf90018fa8a077c2d759fad8b9abde96c568002f8af90fb87cc3dab37334"
+    },
+    {
+      "name": "p4_test_cache",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p4_pancreas_joint_future_sg_pose_dataset_v1/cache/test.h5",
+      "size_bytes": 13155888,
+      "sha256": "dcf6a9d1f5a38b6d5fbcb73284034f08b85e09395d0e55d23257c3de23d454b7"
+    },
+    {
+      "name": "p5_model_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/PANCREAS_P5_MODEL_MANIFEST.json",
+      "size_bytes": 5947,
+      "sha256": "8961ec057f328b3e4157e434a54a76e6df616524718ec29d32f72d4840731a2d"
+    },
+    {
+      "name": "p5_training_config",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/PANCREAS_P5_TRAINING_CONFIG.json",
+      "size_bytes": 2780,
+      "sha256": "00b0cb8a270886e4844d51411a663c1f583c93f2b1c841d9aecb3e9badc9d0f7"
+    },
+    {
+      "name": "p5_training_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/PANCREAS_P5_TRAINING_AUDIT.json",
+      "size_bytes": 5934,
+      "sha256": "29860782ab883299a299b7bcec0d2ea52190cc8b2b7e7583e21095cc64d06daa"
+    },
+    {
+      "name": "p5_evaluation",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/PANCREAS_P5_EVALUATION.json",
+      "size_bytes": 8351,
+      "sha256": "f2e1b0d916c1f969709695b62b5755e4df758ace65f64a1d30789133403c93e5"
+    },
+    {
+      "name": "p5_final_checkpoint",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_unified_joint_sg_pose_transformer/checkpoints/final.pt",
+      "size_bytes": 74507899,
+      "sha256": "abb342fe1af15a81e0a70c3fd5ce9e784c8035ed55ffb093a742885c1cefd6a6"
+    },
+    {
+      "name": "p5_horizon_evaluation",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p5_pancreas_v1_frozen_test_sg_horizons_1_20/P5V3_FROZEN_TEST_SG_HORIZONS_1_20.json",
+      "size_bytes": 19335,
+      "sha256": "57db8b7e1323005094c64aec4f828117f8a93f5dca5c6b5933091632752fc9f4"
+    },
+    {
+      "name": "pancreas_stop_dev_config",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_CURRENT_STOP_CONFIG.json",
+      "size_bytes": 790,
+      "sha256": "041eda6f2c4f872d93a74ede8385282698bab0031579727b73e453864d4eae95"
+    },
+    {
+      "name": "p6_case00001_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00001_AUDIT.json",
+      "size_bytes": 16240,
+      "sha256": "ed1891b737f66cb7683784b85a3e522ba95c789e1a9d865717e5900f1cc44e7d"
+    },
+    {
+      "name": "p6_case00007_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00007_AUDIT.json",
+      "size_bytes": 15715,
+      "sha256": "a3a62863c5da05d464ad9bd059fded5695d5f650db98e75e88ce1f886d6996cf"
+    },
+    {
+      "name": "p6_case00037_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00037_AUDIT.json",
+      "size_bytes": 15695,
+      "sha256": "2dd2776d8da496e2cd2cc121dfeb4dc87c45a091bf0c934d3400be42d4aca7a4"
+    },
+    {
+      "name": "p6_case00093_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_pancreas_v1/p6_pancreas_v1_medoid60_execute1_current_stop_dev19_test4_v3/PANCREAS_P6_CURRENT_STOP_CASE_00093_AUDIT.json",
+      "size_bytes": 16276,
+      "sha256": "bc9ee48e8676f3ff36583e40367ab25fcc5da69ed1f19b2491cec6ed88920727"
+    }
+  ]
+}

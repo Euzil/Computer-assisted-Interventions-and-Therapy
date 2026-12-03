@@ -1,0 +1,41 @@
+{
+  "schema": "pancreas_p4_case_level_split_v1",
+  "version": "P4-PANCREAS-V1",
+  "status": "FROZEN",
+  "split_type": "case_level",
+  "train_cases": [
+    "00018",
+    "00022",
+    "00026",
+    "00030",
+    "00033",
+    "00039",
+    "00040",
+    "00043",
+    "00044",
+    "00056",
+    "00060",
+    "00080",
+    "00090",
+    "00091",
+    "00092",
+    "00094",
+    "00095",
+    "00096",
+    "00098",
+    "00100"
+  ],
+  "test_cases": [
+    "00001",
+    "00007",
+    "00037",
+    "00093"
+  ],
+  "validation_cases": [],
+  "train_case_count": 20,
+  "test_case_count": 4,
+  "train_trajectory_count": 1687,
+  "test_trajectory_count": 360,
+  "trajectory_random_split": false,
+  "waypoint_random_split": false
+}

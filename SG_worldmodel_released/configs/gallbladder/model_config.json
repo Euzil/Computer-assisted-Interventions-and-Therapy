@@ -1,0 +1,80 @@
+{
+  "architecture": "single unified Transformer encoder-decoder with shared SGEncoder and SG/Pose heads",
+  "d_model": 384,
+  "heads": 8,
+  "encoder_layers": 4,
+  "decoder_layers": 4,
+  "ffn_dim": 1536,
+  "dropout": 0.1,
+  "pre_layer_norm": true,
+  "history_length": 10,
+  "future_horizon": 10,
+  "node_count": 7,
+  "edge_capacity_Emax": 53,
+  "pair_count": 21,
+  "goal_capacity_Mmax": 22,
+  "relation_count": 3,
+  "label_count": 15,
+  "state_token": "fused SG + Body Pose",
+  "action_condition": "single current relative SE3 A_t",
+  "goal_condition": "full observable Goal SG Set",
+  "goal_pose_condition": false,
+  "goal_order_positional_embedding": false,
+  "output": "parallel future observable SG + future relative body pose",
+  "future_action_head": false,
+  "seed": 20260908,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0002,
+  "weight_decay": 0.01,
+  "batch_size": 256,
+  "epochs": 30,
+  "scheduler": "5% linear warmup + cosine annealing",
+  "gradient_clipping": 1.0,
+  "amp": true,
+  "lambda_sg": 1.0,
+  "lambda_pose": 1.0,
+  "relation_vocabulary": [
+    "is adjacent to",
+    "is left of",
+    "is superficial to"
+  ],
+  "source_P4_manifest": "data/gallbladder_p4/P4V3_DATASET_MANIFEST.json",
+  "source_P4_SHA256": "728c07ce49ee4a2489fb2b3edcd8196cbc735cf235f37f6a1a8e854b3c8cb584",
+  "from_scratch": true,
+  "p5v2_checkpoint_loaded": false,
+  "relative_translation_normalization": {
+    "fields": [
+      "dx_mm",
+      "dy_mm",
+      "dz_mm"
+    ],
+    "count": 716455,
+    "mean": [
+      10.232024673543297,
+      0.9955909576251412,
+      0.5794671350298893
+    ],
+    "std": [
+      9.483087971734344,
+      7.308743264248561,
+      1.4672722379442933
+    ],
+    "std_safe": [
+      9.483087971734344,
+      7.308743264248561,
+      1.4672722379442933
+    ],
+    "min": [
+      -32.48875865000521,
+      -39.661885948059606,
+      -9.478307561078609
+    ],
+    "max": [
+      39.97442761489534,
+      39.652960664720084,
+      14.517403277825922
+    ],
+    "source": "Train future_relative_pose_T valid steps only"
+  },
+  "normalization_source": "data/gallbladder_p4/P4V3_NORMALIZATION.json"
+}

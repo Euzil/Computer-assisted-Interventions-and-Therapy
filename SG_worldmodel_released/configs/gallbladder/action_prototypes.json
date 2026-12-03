@@ -1,0 +1,355 @@
+{
+  "schema": "p6v3_train_first_action_kmeans_real_prototypes_v1",
+  "created_at": "2026-09-10T14:38:14.633692+00:00",
+  "initial_action_strategy": "train_first_action_kmeans_real_prototypes",
+  "prototype_train_trajectory_count": 2850,
+  "prototype_count": 8,
+  "kmeans_seed": 20260909,
+  "kmeans_implementation": "scipy.cluster.vq.kmeans2; K=8; iter=100; minit=++; normalized Euclidean distance",
+  "prototype_selection": "nearest real Train first action to each centroid",
+  "deterministic_ordering": "lexicographic physical_action_6d rounded to 10 decimals",
+  "prototype_is_real_train_action": true,
+  "perturbation_used": false,
+  "test_actions_used": false,
+  "intermediate_or_terminal_actions_used": false,
+  "duplicate_prototype_count": 0,
+  "action_pose_alignment_max_abs_error": 5.00706320849531e-09,
+  "normalization_mean": [
+    1.8943577015274722,
+    0.28028628100345676,
+    0.05140356319251736,
+    -0.0036189655805290944,
+    -0.005650310934037866,
+    -0.02143326411387665
+  ],
+  "normalization_std": [
+    1.4499511575550914,
+    1.3577000439649762,
+    0.2997948191544811,
+    0.012016960127033934,
+    0.010786478411673267,
+    0.02297194726384842
+  ],
+  "prototypes": [
+    {
+      "raw_cluster_id": 5,
+      "source_case_id": "00100",
+      "source_trajectory_id": "00100__00100_goal_radial_start_002__manual_002__local_03",
+      "source_start_id": "00100_goal_radial_start_002",
+      "source_sample_id": "00100__00100__00100_goal_radial_start_002__manual_002__local_03__t0000",
+      "source_first_action_index": 0,
+      "source_train_cache_row": 81192,
+      "physical_action_6d": [
+        -2.457663059234619,
+        2.0380334854125977,
+        0.6196882724761963,
+        -0.0040037380531430244,
+        0.15778511762619019,
+        -0.01848185993731022
+      ],
+      "normalized_action_6d": [
+        -3.001494731795291,
+        1.2946506205272572,
+        1.8955788191618077,
+        -0.032019118691117836,
+        15.151880189493182,
+        0.12847862406558536
+      ],
+      "normalized_centroid": [
+        -3.034473423688387,
+        1.2385723845032155,
+        1.8814269845632345,
+        0.12614990511009366,
+        15.427804686362318,
+        -0.020008419908964813
+      ],
+      "normalized_distance_to_centroid": 0.357257340565687,
+      "cluster_size": 5,
+      "cluster_percentage": 0.17543859649122806,
+      "translation_magnitude_mm": 3.2523378907232288,
+      "rotation_magnitude_rad": 0.15891429265315066,
+      "prototype_is_real_train_action": true,
+      "branch_id": 1
+    },
+    {
+      "raw_cluster_id": 2,
+      "source_case_id": "00044",
+      "source_trajectory_id": "00044__00044_goal_radial_start_021__manual_002__local_07",
+      "source_start_id": "00044_goal_radial_start_021",
+      "source_sample_id": "00044__00044__00044_goal_radial_start_021__manual_002__local_07__t0000",
+      "source_first_action_index": 0,
+      "source_train_cache_row": 39714,
+      "physical_action_6d": [
+        -1.293774962425232,
+        1.72050142288208,
+        -0.03918283060193062,
+        -0.0040066055953502655,
+        0.011630294844508171,
+        -0.03519947826862335
+      ],
+      "normalized_action_6d": [
+        -2.198786246930231,
+        1.0607756464916014,
+        -0.3021613050216514,
+        -0.03225774328310513,
+        1.602061870336174,
+        -0.599261960539626
+      ],
+      "normalized_centroid": [
+        -2.2691142725963016,
+        1.0429995044873934,
+        -0.22608603505682548,
+        0.034886363630725434,
+        1.7994747951757326,
+        -0.7042785467903718
+      ],
+      "normalized_distance_to_centroid": 0.25604325121664084,
+      "cluster_size": 325,
+      "cluster_percentage": 11.403508771929825,
+      "translation_magnitude_mm": 2.1530244062136528,
+      "rotation_magnitude_rad": 0.03728699393823767,
+      "prototype_is_real_train_action": true,
+      "branch_id": 2
+    },
+    {
+      "raw_cluster_id": 3,
+      "source_case_id": "00094",
+      "source_trajectory_id": "00094__00094_goal_radial_start_012__manual_008__local_06",
+      "source_start_id": "00094_goal_radial_start_012",
+      "source_sample_id": "00094__00094__00094_goal_radial_start_012__manual_008__local_06__t0000",
+      "source_first_action_index": 0,
+      "source_train_cache_row": 69349,
+      "physical_action_6d": [
+        1.5757255554199219,
+        -1.4110116958618164,
+        -0.011693528853356838,
+        -0.019652055576443672,
+        -0.0012468458153307438,
+        -0.018484486266970634
+      ],
+      "normalized_action_6d": [
+        -0.21975370994208387,
+        -1.2457081255783642,
+        -0.21046758654411882,
+        -1.334205142267699,
+        0.408239366978349,
+        0.1283642963758057
+      ],
+      "normalized_centroid": [
+        0.23041569227937095,
+        -1.5887177815653477,
+        0.08775160547913122,
+        -1.1630299697018445,
+        0.1306830955195702,
+        -0.20356281642289262
+      ],
+      "normalized_distance_to_centroid": 0.7910479334576762,
+      "cluster_size": 638,
+      "cluster_percentage": 22.385964912280702,
+      "translation_magnitude_mm": 2.1151836257117975,
+      "rotation_magnitude_rad": 0.027008038533382326,
+      "prototype_is_real_train_action": true,
+      "branch_id": 3
+    },
+    {
+      "raw_cluster_id": 1,
+      "source_case_id": "00040",
+      "source_trajectory_id": "00040__00040_goal_radial_start_029__manual_003__local_07",
+      "source_start_id": "00040_goal_radial_start_029",
+      "source_sample_id": "00040__00040__00040_goal_radial_start_029__manual_003__local_07__t0000",
+      "source_first_action_index": 0,
+      "source_train_cache_row": 33204,
+      "physical_action_6d": [
+        1.6990292072296143,
+        -1.1637189388275146,
+        -0.17989477515220642,
+        -0.08194882422685623,
+        -0.004422386176884174,
+        -0.026931246742606163
+      ],
+      "normalized_action_6d": [
+        -0.13471384417335888,
+        -1.063567189416856,
+        -0.7715221330277166,
+        -6.518275655264304,
+        0.11383926340823296,
+        -0.2393346356571973
+      ],
+      "normalized_centroid": [
+        -0.6930123592547338,
+        -1.166236798106446,
+        0.003663049858176962,
+        -6.359199213409236,
+        0.45048401440675456,
+        -0.5704343124590823
+      ],
+      "normalized_distance_to_centroid": 1.0823180433508517,
+      "cluster_size": 51,
+      "cluster_percentage": 1.7894736842105263,
+      "translation_magnitude_mm": 2.0671971714696666,
+      "rotation_magnitude_rad": 0.08637395060301925,
+      "prototype_is_real_train_action": true,
+      "branch_id": 4
+    },
+    {
+      "raw_cluster_id": 4,
+      "source_case_id": "00060",
+      "source_trajectory_id": "00060__00060_goal_radial_start_016__manual_001__local_04",
+      "source_start_id": "00060_goal_radial_start_016",
+      "source_sample_id": "00060__00060__00060_goal_radial_start_016__manual_001__local_04__t0000",
+      "source_first_action_index": 0,
+      "source_train_cache_row": 47403,
+      "physical_action_6d": [
+        1.9148328304290771,
+        -0.4642317593097687,
+        0.034851010888814926,
+        -0.018385490402579308,
+        0.003736216574907303,
+        -0.10790500044822693
+      ],
+      "normalized_action_6d": [
+        0.014121254219438772,
+        -0.5483671033396765,
+        -0.05521293646896907,
+        -1.228807008257498,
+        0.8702124225073261,
+        -3.7642318842701337
+      ],
+      "normalized_centroid": [
+        -0.12746181036599114,
+        -0.2663780427878222,
+        -0.14813484511543346,
+        -1.6183273106106169,
+        1.2657934715217676,
+        -3.791118687796531
+      ],
+      "normalized_distance_to_centroid": 0.6458571111657124,
+      "cluster_size": 242,
+      "cluster_percentage": 8.491228070175438,
+      "translation_magnitude_mm": 1.9706117039642401,
+      "rotation_magnitude_rad": 0.10952385444901855,
+      "prototype_is_real_train_action": true,
+      "branch_id": 5
+    },
+    {
+      "raw_cluster_id": 0,
+      "source_case_id": "00092",
+      "source_trajectory_id": "00092__00092_goal_radial_start_013__manual_001__local_03",
+      "source_start_id": "00092_goal_radial_start_013",
+      "source_sample_id": "00092__00092__00092_goal_radial_start_013__manual_001__local_03__t0000",
+      "source_first_action_index": 0,
+      "source_train_cache_row": 65467,
+      "physical_action_6d": [
+        1.9796451330184937,
+        -0.2845933735370636,
+        0.07062989473342896,
+        0.020072827115654945,
+        -0.008318668231368065,
+        -0.02774372324347496
+      ],
+      "normalized_action_6d": [
+        0.0588208996190142,
+        -0.41605629833440017,
+        0.06413163374582691,
+        1.971529608630875,
+        -0.24737983941473135,
+        -0.274702838950412
+      ],
+      "normalized_centroid": [
+        0.5400219690229592,
+        -0.29576899772385296,
+        -0.09046378542938303,
+        2.2310655497285095,
+        -0.24041798955243582,
+        -0.8385834728458076
+      ],
+      "normalized_distance_to_centroid": 0.8095010740393398,
+      "cluster_size": 270,
+      "cluster_percentage": 9.473684210526315,
+      "translation_magnitude_mm": 2.001243818972359,
+      "rotation_magnitude_rad": 0.03523964825262984,
+      "prototype_is_real_train_action": true,
+      "branch_id": 6
+    },
+    {
+      "raw_cluster_id": 7,
+      "source_case_id": "00094",
+      "source_trajectory_id": "00094__00094_goal_radial_start_002__manual_007__local_02",
+      "source_start_id": "00094_goal_radial_start_002",
+      "source_sample_id": "00094__00094__00094_goal_radial_start_002__manual_007__local_02__t0000",
+      "source_first_action_index": 0,
+      "source_train_cache_row": 67933,
+      "physical_action_6d": [
+        2.0677947998046875,
+        0.16807371377944946,
+        -0.003098888788372278,
+        -0.002798165660351515,
+        -0.007179647218436003,
+        -0.01980629749596119
+      ],
+      "normalized_action_6d": [
+        0.11961582110783998,
+        -0.08264901199848675,
+        -0.18179917896714923,
+        0.0683034570723979,
+        -0.1417827233347141,
+        0.07082406202785708
+      ],
+      "normalized_centroid": [
+        0.49355599586483373,
+        -0.014071152534908838,
+        -0.0637505350510865,
+        0.13509582532854053,
+        -0.3286373174695658,
+        0.22771798774788896
+      ],
+      "normalized_distance_to_centroid": 0.47165795145499867,
+      "cluster_size": 1179,
+      "cluster_percentage": 41.36842105263158,
+      "translation_magnitude_mm": 2.0746165213057197,
+      "rotation_magnitude_rad": 0.02125244658251103,
+      "prototype_is_real_train_action": true,
+      "branch_id": 7
+    },
+    {
+      "raw_cluster_id": 6,
+      "source_case_id": "00039",
+      "source_trajectory_id": "00039__00039_goal_radial_start_014__manual_001__local_06",
+      "source_start_id": "00039_goal_radial_start_014",
+      "source_sample_id": "00039__00039__00039_goal_radial_start_014__manual_001__local_06__t0000",
+      "source_first_action_index": 0,
+      "source_train_cache_row": 26423,
+      "physical_action_6d": [
+        2.9311108589172363,
+        -0.7702157497406006,
+        -1.1425435543060303,
+        -0.013743670657277107,
+        -0.002775638597086072,
+        -0.013118550181388855
+      ],
+      "normalized_action_6d": [
+        0.7150262627728358,
+        -0.773736463671468,
+        -3.9825475332291163,
+        -0.8425346318634266,
+        0.26650703104738854,
+        0.36195076703718926
+      ],
+      "normalized_centroid": [
+        0.25425289233237586,
+        -0.32286395307445265,
+        -4.517216141037215,
+        -0.8055304418516903,
+        0.198319542891895,
+        -0.2488438307572062
+      ],
+      "normalized_distance_to_centroid": 1.0394986888922781,
+      "cluster_size": 140,
+      "cluster_percentage": 4.912280701754386,
+      "translation_magnitude_mm": 3.238834503628932,
+      "rotation_magnitude_rad": 0.019201276301823045,
+      "prototype_is_real_train_action": true,
+      "branch_id": 8
+    }
+  ]
+}

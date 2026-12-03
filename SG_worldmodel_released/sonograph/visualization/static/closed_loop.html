@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>SonoGraph-WM · Navigation studio</title>
+    <link rel="stylesheet" href="/viewer/viewer.css" />
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="#" aria-label="SonoGraph navigation studio"
+        ><span class="brand-icon">SG</span
+        ><span
+          ><span class="brand">SONOGRAPH · WORLD MODEL</span>
+          <h1 id="pageTitle">Navigation studio</h1></span
+        ></a
+      >
+      <div class="spacer"></div>
+      <label class="pick"
+        >Case
+        <select id="caseSelect" aria-label="CT case"></select
+      ></label>
+      <label class="pick"
+        >Start
+        <select id="startSelect" aria-label="Start"></select
+      ></label>
+      <div class="live" id="liveBar" hidden>
+        <button
+          class="run"
+          id="runButton"
+          type="button"
+          title="Run closed-loop navigation from the selected start (R)"
+        >
+          Run</button
+        ><span class="live-state num" id="liveState"></span>
+      </div>
+      <div class="summary"><span id="catalogScope"></span><div id="runInfo">—</div></div>
+    </header>
+    <div class="notice" id="error" role="alert"></div>
+    <main class="app">
+      <section class="metrics" aria-label="Current observation metrics">
+        <div class="metric-card">
+          <span class="eyebrow" id="stopMetricLabel"
+            >ARRIVAL · OBSERVED STOP</span
+          >
+          <div class="metric-value">
+            <b id="stopValue">—</b>
+            <div id="stopDots" class="stop-dots" aria-hidden="true"></div>
+          </div>
+          <span id="stopHint" class="metric-hint"
+            >Three consecutive observed frames</span
+          >
+        </div>
+        <div class="metric-card">
+          <span class="eyebrow" id="sgMetricLabel"
+            >FULL SCENE GRAPH · REFERENCE</span
+          >
+          <div class="metric-value">
+            <b id="sgValue">—</b><span class="unit">× threshold</span>
+          </div>
+          <span id="sgHint" class="metric-hint"
+            >Match at ≤ 1, with target visible</span
+          >
+        </div>
+        <div class="metric-card">
+          <span class="eyebrow">GOAL VIEW · EVALUATION ONLY</span>
+          <div class="metric-value">
+            <b id="distanceValue">—</b><span class="unit">mm</span>
+          </div>
+          <span id="angleValue" class="metric-hint"
+            >Pose distance is not the STOP rule</span
+          >
+        </div>
+        <div class="metric-card">
+          <span class="eyebrow">EXECUTED MOTION</span>
+          <div class="metric-value">
+            <b id="executedValue">0</b
+            ><span class="unit" id="executedUnit">steps</span>
+          </div>
+          <span id="selectionValue" class="metric-hint"
+            >Select an episode to inspect</span
+          >
+        </div>
+      </section>
+      <section
+        class="stage"
+        id="stage"
+        aria-label="3D anatomy and probe navigation"
+      >
+        <div class="overlay status">
+          <span class="big" id="episodeStatus">—</span
+          ><span class="sub num" id="episodeInfo"></span>
+          <span class="sub num forecast-status" id="forecastStatus" aria-live="polite"></span>
+        </div>
+        <div class="stage-tools">
+          <div class="seg" id="views">
+            <button class="ghost on" data-view="3d" title="Oblique overview">
+              3D</button
+            ><button
+              class="ghost"
+              data-view="front"
+              title="From the front of the body (anterior), head up"
+            >
+              Front</button
+            ><button
+              class="ghost"
+              data-view="side"
+              title="From the patient's right side, head up"
+            >
+              Side</button
+            ><button
+              class="ghost"
+              data-view="plane"
+              title="Face-on to the current imaging plane, oriented like the CT image; follows the probe"
+            >
+              Plane
+            </button>
+          </div>
+          <button
+            class="ghost on"
+            id="toggleBody"
+            title="Show or hide the CT body"
+            aria-pressed="true"
+          >
+            Anatomy</button
+          ><button
+            class="ghost on"
+            id="toggleCutaway"
+            aria-pressed="true"
+            title="Cut anatomy at the current CT plane; retain the half behind it"
+          >
+            Cutaway</button
+          ><button class="ghost on" id="toggleSkin" aria-pressed="true">
+            Skin</button
+          ><button class="ghost on" id="togglePlans" aria-pressed="true"
+            title="Show all candidate prediction trajectories for the current planning round">
+            Plans</button
+          ><button
+            class="ghost"
+            id="toggleGoals"
+            aria-pressed="false"
+            title="Evaluation goal positions and nearest goal plane"
+          >
+            Goals</button
+          ><button class="ghost" id="resetView" title="Reset camera">
+            Reset
+          </button>
+        </div>
+        <div class="forecast-controls" id="forecastControls">
+          <label for="forecastHorizon">Prediction horizon</label>
+          <select id="forecastHorizon" aria-label="Displayed prediction horizon">
+            <option value="10">10 frames</option>
+            <option value="30" selected>30 frames</option>
+            <option value="0">All frames</option>
+          </select>
+          <button class="ghost" id="inspectForecast">Inspect branches</button>
+        </div>
+        <div class="stage-help">
+          <span id="anatomyStatus">CT anatomy · probe-aligned section</span
+          ><br />
+          Drag to orbit · scroll to zoom · right-drag to pan
+        </div>
+        <div class="overlay legend">
+          <span
+            ><i class="dot" id="targetSwatch"></i
+            ><span id="targetLabel">Target</span></span
+          >
+          <span><i style="background: #356575"></i>Executed</span
+          ><span id="legendPlan"
+            ><i style="background: var(--plan)"></i>Selected prediction</span
+          ><span id="legendCandidates"
+            ><i style="background: #7f98a8"></i>Other predictions</span
+          ><span id="legendGoal" hidden
+            ><i style="background: #7a7a8d"></i>Goal view</span
+          ><span><i class="dot" style="background: #387957"></i>Arrival</span>
+        </div>
+      </section>
+      <aside class="side">
+        <div class="card">
+          <div class="card-head">
+            <h2>Current observation</h2>
+            <span class="card-caption" id="imageState">CT-derived slice</span
+            ><button class="chip" id="toggleLabels" aria-pressed="false">
+              Labels
+            </button>
+          </div>
+          <div class="view" id="view">
+            <div class="image-empty" id="imageEmpty">Loading observation…</div>
+            <img id="ctImage" alt="CT slice at the executed probe pose" /><img
+              id="labelImage"
+              alt="Label overlay"
+            />
+          </div>
+          <div class="goal num">
+            <span
+              class="muted"
+              title="Evaluation only: planning never uses goal poses"
+              >To nearest goal view</span
+            ><b id="goalOffset">—</b>
+          </div>
+          <div class="readout num">
+            <span id="criteria">—</span><span id="arrivedTag"></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Scene graph</h2>
+            <span class="card-caption">Observed / reference</span>
+          </div>
+          <div class="graphs">
+            <div>
+              <svg
+                id="observedGraph"
+                viewBox="0 0 200 200"
+                role="img"
+                aria-label="Observed scene graph"
+              ></svg>
+              <div class="cap">Observed</div>
+            </div>
+            <div>
+              <svg
+                id="goalGraph"
+                viewBox="0 0 200 200"
+                role="img"
+                aria-label="Goal scene graph"
+              ></svg>
+              <div class="cap">
+                <span>Goal</span
+                ><select id="goalSelect" aria-label="Goal graph"></select>
+              </div>
+            </div>
+          </div>
+          <div class="graph-key">
+            <span>— Adjacent</span><span>→ Left of</span
+            ><span>⋯ Superficial to</span>
+          </div>
+          <p class="note" id="goalRole"></p>
+        </div>
+      </aside>
+      <section class="timeline" aria-label="Episode playback">
+        <div class="timeline-heading">
+          <span class="eyebrow">OBSERVED TRAJECTORY</span
+          ><label class="chart-select"
+            >Chart
+            <select id="timelineMetric" aria-label="Timeline metric">
+              <option value="distance">Goal distance (mm)</option>
+              <option value="sg">SG distance (× threshold)</option>
+              <option value="stop">STOP streak</option>
+            </select></label
+          ><span class="chart-caption" id="chartCaption"
+            >Goal poses are used for evaluation only</span
+          >
+        </div>
+        <canvas
+          id="arrivalPlot"
+          title="Click or drag to inspect an executed state"
+          aria-label="Observed trajectory chart"
+        ></canvas>
+        <div class="transport">
+          <button
+            class="control"
+            id="firstState"
+            aria-label="First state"
+            title="First state"
+          >
+            |‹</button
+          ><button
+            class="control"
+            id="prevState"
+            aria-label="Previous state"
+            title="Previous state (left arrow)"
+          >
+            ‹</button
+          ><button id="play" aria-label="Play" title="Play / pause (space)">
+            <svg width="10" height="12" viewBox="0 0 10 12">
+              <path id="playIcon" d="M0 0l10 6-10 6z" fill="currentColor" />
+            </svg></button
+          ><button
+            class="control"
+            id="nextState"
+            aria-label="Next state"
+            title="Next state (right arrow)"
+          >
+            ›</button
+          ><button
+            class="control"
+            id="lastState"
+            aria-label="Last state"
+            title="Last state"
+          >
+            ›|</button
+          ><input
+            id="stateRange"
+            type="range"
+            min="0"
+            max="0"
+            value="0"
+            aria-label="Executed state"
+          />
+          <div class="step num">
+            <b id="stepNow">0</b
+            ><span class="muted"> / <span id="stepMax">0</span></span>
+          </div>
+          <label class="speed-label"
+            >Speed
+            <select id="playSpeed" aria-label="Playback speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select></label
+          ><button class="chip" id="jumpArrival" disabled>Go to arrival</button>
+        </div>
+      </section>
+      <details id="more">
+        <summary>
+          <span
+            >Inspect imagined branches
+            <span class="summary-sub"
+              >8 candidates · selected path · predicted SG</span
+            ></span
+          >
+        </summary>
+        <div class="row" style="margin-top: 12px">
+          <span id="planInfo" class="muted">—</span><span class="spacer"></span>
+          <div class="branches" id="branches"></div>
+        </div>
+        <div class="planning">
+          <div>
+            <div class="row">
+              <span class="muted">Predicted frame</span
+              ><input
+                id="frameRange"
+                aria-label="Predicted frame"
+                type="range"
+                min="1"
+                max="1"
+                value="1"
+              /><span id="frameLabel" class="num">—</span>
+            </div>
+            <div id="predictionMeta" class="note">—</div>
+            <canvas id="distancePlot"></canvas>
+            <div class="values num" id="predictionComponents"></div>
+          </div>
+          <div>
+            <svg
+              id="predictedGraph"
+              viewBox="0 0 270 180"
+              role="img"
+              aria-label="Predicted scene graph"
+            ></svg>
+            <div id="predictedMetric" class="metric num">—</div>
+          </div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Branch</th>
+                <th>Executable</th>
+                <th>First match</th>
+                <th>Travel to match (mm)</th>
+                <th>Min SG distance (× τ)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="candidateRows"></tbody>
+          </table>
+        </div>
+        <p class="note" id="selectionNote"></p>
+        <p class="note" id="ruleNote"></p>
+      </details>
+    </main>
+    <footer>
+      SONOGRAPH-WM <span>Observed feedback · imagined futures</span
+      ><span
+        >← → Step &nbsp; / &nbsp; Space Play &nbsp; / &nbsp; Shift + ← →
+        Predicted frame</span
+      >
+    </footer>
+    <script type="module" src="/viewer/viewer.js"></script>
+  </body>
+</html>

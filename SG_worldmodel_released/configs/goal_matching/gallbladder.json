@@ -1,0 +1,1031 @@
+{
+  "schema": "sonograph_full_graph_goal_calibration_v1",
+  "organ": "gallbladder",
+  "threshold": 0.05734916282393244,
+  "weights": {
+    "presence": 1.0,
+    "node": 1.0,
+    "pair": 1.0,
+    "relation": 1.0
+  },
+  "metric": "equal-weight mean of presence, normalized node, normalized pair, relation distances",
+  "implementation_status": "explicit reconstruction; aggregation and proxy labels are not specified in the paper",
+  "paper": "https://arxiv.org/pdf/2609.32837",
+  "paper_section": "III-D; equations (5)-(6)",
+  "require_target": true,
+  "observed_persistence": 1,
+  "train_only": true,
+  "calibration": {
+    "near_translation_mm": 4.0,
+    "near_rotation_degrees": 10.0,
+    "positive_label": "nonterminal real frame near its verified endpoint with identical node-presence and relation topology and a visible target",
+    "positive_quantile": 0.95,
+    "positive_quantile_distance": 0.05734916282393244,
+    "far_translation_from_all_goals_mm": 20.0,
+    "far_label": "translation farther than the margin from every case goal endpoint; geometric proxy, not a clinical annotation",
+    "maximum_far_accept_fraction": 0.01,
+    "far_distance_cap": 0.07744316594010979,
+    "selection": "minimum of positive-quantile distance and strict far-frame lower-tail cap",
+    "positive_acceptance": 0.9493392070484582,
+    "far_acceptance": 0.0021840623559821267,
+    "terminal_acceptance": 1.0,
+    "nonterminal_positive_count": 1362,
+    "terminal_count": 2850,
+    "target_visible_terminal_count": 2700,
+    "near_frames_rejected_by_topology_or_visibility": 1491
+  },
+  "source": {
+    "cache": "data/gallbladder_p4/cache/train.h5",
+    "cache_sha256": "19ab966dd327e84d56aff0ee9b61b3885260a4495097329254d0ecb478032a2d",
+    "normalization": "configs/gallbladder/normalization.json",
+    "normalization_sha256": "fa7f093bcf2d8f97137006ec82099f1b07214f9551145a579a01f7655fed8b63",
+    "patient_ids": [
+      "00018",
+      "00022",
+      "00026",
+      "00030",
+      "00033",
+      "00039",
+      "00040",
+      "00043",
+      "00044",
+      "00056",
+      "00060",
+      "00080",
+      "00090",
+      "00091",
+      "00092",
+      "00094",
+      "00095",
+      "00096",
+      "00098",
+      "00100"
+    ],
+    "excluded_test_cases": [
+      "00001",
+      "00007",
+      "00037",
+      "00093"
+    ],
+    "trajectory_count": 2850,
+    "frame_count": 87237,
+    "excluded_target_absent_goals": [
+      {
+        "case_id": "00018",
+        "goal_id": "manual_005__local_08",
+        "reason": "target organ absent from stored goal graph"
+      },
+      {
+        "case_id": "00030",
+        "goal_id": "manual_001__local_01",
+        "reason": "target organ absent from stored goal graph"
+      },
+      {
+        "case_id": "00033",
+        "goal_id": "manual_027__local_07",
+        "reason": "target organ absent from stored goal graph"
+      },
+      {
+        "case_id": "00080",
+        "goal_id": "manual_007__local_03",
+        "reason": "target organ absent from stored goal graph"
+      },
+      {
+        "case_id": "00091",
+        "goal_id": "manual_001__local_06",
+        "reason": "target organ absent from stored goal graph"
+      }
+    ],
+    "endpoint_graph_audit": {
+      "node_features": {
+        "maximum_absolute_error": 5.185604095458984e-06,
+        "exact_trajectories": 2820,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 1e-05
+      },
+      "node_ids": {
+        "maximum_absolute_error": 0.0,
+        "exact_trajectories": 2850,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 0.0
+      },
+      "node_labels": {
+        "maximum_absolute_error": 0.0,
+        "exact_trajectories": 2850,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 0.0
+      },
+      "node_valid_mask": {
+        "maximum_absolute_error": 0.0,
+        "exact_trajectories": 2850,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 0.0
+      },
+      "pair_features": {
+        "maximum_absolute_error": 5.155801773071289e-06,
+        "exact_trajectories": 2820,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 1e-05
+      },
+      "pair_index": {
+        "maximum_absolute_error": 0.0,
+        "exact_trajectories": 2850,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 0.0
+      },
+      "pair_valid_mask": {
+        "maximum_absolute_error": 0.0,
+        "exact_trajectories": 2850,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 0.0
+      },
+      "triplet_index": {
+        "maximum_absolute_error": 0.0,
+        "exact_trajectories": 2850,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 0.0
+      },
+      "relation_type": {
+        "maximum_absolute_error": 0.0,
+        "exact_trajectories": 2850,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 0.0
+      },
+      "triplet_valid_mask": {
+        "maximum_absolute_error": 0.0,
+        "exact_trajectories": 2850,
+        "within_tolerance_trajectories": 2850,
+        "tolerance": 0.0
+      }
+    },
+    "maximum_repeated_goal_endpoint_position_difference_mm": 0.0
+  },
+  "distributions": {
+    "all_frames": {
+      "distance": {
+        "count": 87237,
+        "finite_count": 55567,
+        "minimum": 0.0,
+        "mean": 0.1818547010776572,
+        "maximum": 0.6265287405985691,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 0.0055626847276468465,
+          "0.5": 0.15817412396076874,
+          "0.9": 0.36383947120491683,
+          "0.95": 0.42245144898643316,
+          "0.99": 0.5122055381906827
+        }
+      },
+      "components": {
+        "presence": {
+          "count": 87237,
+          "finite_count": 87237,
+          "minimum": 0.0,
+          "mean": 0.19910293633599105,
+          "maximum": 0.8571428571428571,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.14285714285714285,
+            "0.9": 0.42857142857142855,
+            "0.95": 0.5714285714285714,
+            "0.99": 0.7142857142857143
+          }
+        },
+        "node": {
+          "count": 87237,
+          "finite_count": 87237,
+          "minimum": 0.0,
+          "mean": 0.4211115921509034,
+          "maximum": 1.534350611292925,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.03520629893925945,
+            "0.5": 0.3775575606725838,
+            "0.9": 0.8306811503713825,
+            "0.95": 0.9754440997906273,
+            "0.99": 1.2398489285413328
+          }
+        },
+        "pair": {
+          "count": 87237,
+          "finite_count": 87237,
+          "minimum": 0.0,
+          "mean": 0.3398323893727046,
+          "maximum": 1.7710480359412475,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.02510233921426576,
+            "0.5": 0.27220671432415,
+            "0.9": 0.7248260830283014,
+            "0.95": 0.9571263264233824,
+            "0.99": 1.1296368911034849
+          }
+        },
+        "relation": {
+          "count": 87237,
+          "finite_count": 87237,
+          "minimum": 0.0,
+          "mean": 0.0847913665582774,
+          "maximum": 1.0,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.03333333333333333,
+            "0.9": 0.17777777777777778,
+            "0.95": 0.3333333333333333,
+            "0.99": 1.0
+          }
+        }
+      },
+      "translation_to_own_endpoint_mm": {
+        "count": 87237,
+        "finite_count": 87237,
+        "minimum": 0.0,
+        "mean": 47.6281655759715,
+        "maximum": 270.8334717158439,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 2.218109118231248,
+          "0.5": 38.885506133275705,
+          "0.9": 102.56630572269637,
+          "0.95": 120.94055435747173,
+          "0.99": 158.7058374516151
+        }
+      },
+      "rotation_to_own_endpoint_degrees": {
+        "count": 87237,
+        "finite_count": 87237,
+        "minimum": 0.0,
+        "mean": 23.770692864644726,
+        "maximum": 117.19542130432552,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 1.3436696709329665,
+          "0.5": 19.93430499710522,
+          "0.9": 48.95223415086698,
+          "0.95": 61.7001380949829,
+          "0.99": 86.03329933803744
+        }
+      },
+      "remaining_reference_steps": {
+        "count": 87237,
+        "finite_count": 87237,
+        "minimum": 0.0,
+        "mean": 19.25368822861859,
+        "maximum": 117.0,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 1.0,
+          "0.5": 16.0,
+          "0.9": 41.0,
+          "0.95": 49.0,
+          "0.99": 66.0
+        }
+      }
+    },
+    "terminal_frames": {
+      "distance": {
+        "count": 2850,
+        "finite_count": 2700,
+        "minimum": 0.0,
+        "mean": 6.386560438195904e-08,
+        "maximum": 5.747904394376314e-06,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.95": 0.0,
+          "0.99": 5.747904394376314e-06
+        }
+      },
+      "components": {
+        "presence": {
+          "count": 2850,
+          "finite_count": 2850,
+          "minimum": 0.0,
+          "mean": 0.010526315789473684,
+          "maximum": 0.2857142857142857,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.14285714285714285,
+            "0.99": 0.2857142857142857
+          }
+        },
+        "node": {
+          "count": 2850,
+          "finite_count": 2850,
+          "minimum": 0.0,
+          "mean": 0.025883969239139198,
+          "maximum": 1.185735849435535,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.1186892452906182,
+            "0.99": 1.185735849435535
+          }
+        },
+        "pair": {
+          "count": 2850,
+          "finite_count": 2850,
+          "minimum": 0.0,
+          "mean": 0.023814483170644274,
+          "maximum": 1.0,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.10644302344796042,
+            "0.99": 1.0
+          }
+        },
+        "relation": {
+          "count": 2850,
+          "finite_count": 2850,
+          "minimum": 0.0,
+          "mean": 0.010526315789473684,
+          "maximum": 1.0,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.0,
+            "0.99": 1.0
+          }
+        }
+      },
+      "translation_to_own_endpoint_mm": {
+        "count": 2850,
+        "finite_count": 2850,
+        "minimum": 0.0,
+        "mean": 0.0,
+        "maximum": 0.0,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.95": 0.0,
+          "0.99": 0.0
+        }
+      },
+      "rotation_to_own_endpoint_degrees": {
+        "count": 2850,
+        "finite_count": 2850,
+        "minimum": 0.0,
+        "mean": 0.007633867853502735,
+        "maximum": 0.02772276029837715,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.02158844023576531,
+          "0.95": 0.025521098355428054,
+          "0.99": 0.02772276029837715
+        }
+      },
+      "remaining_reference_steps": {
+        "count": 2850,
+        "finite_count": 2850,
+        "minimum": 0.0,
+        "mean": 0.0,
+        "maximum": 0.0,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.95": 0.0,
+          "0.99": 0.0
+        }
+      }
+    },
+    "target_visible_terminal_frames": {
+      "distance": {
+        "count": 2700,
+        "finite_count": 2700,
+        "minimum": 0.0,
+        "mean": 6.386560438195904e-08,
+        "maximum": 5.747904394376314e-06,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.95": 0.0,
+          "0.99": 5.747904394376314e-06
+        }
+      },
+      "components": {
+        "presence": {
+          "count": 2700,
+          "finite_count": 2700,
+          "minimum": 0.0,
+          "mean": 0.0,
+          "maximum": 0.0,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.0,
+            "0.99": 0.0
+          }
+        },
+        "node": {
+          "count": 2700,
+          "finite_count": 2700,
+          "minimum": 0.0,
+          "mean": 7.506521883741919e-08,
+          "maximum": 6.7558696953677265e-06,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.0,
+            "0.99": 6.7558696953677265e-06
+          }
+        },
+        "pair": {
+          "count": 2700,
+          "finite_count": 2700,
+          "minimum": 0.0,
+          "mean": 1.8039719869041698e-07,
+          "maximum": 1.623574788213753e-05,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.0,
+            "0.99": 1.623574788213753e-05
+          }
+        },
+        "relation": {
+          "count": 2700,
+          "finite_count": 2700,
+          "minimum": 0.0,
+          "mean": 0.0,
+          "maximum": 0.0,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.0,
+            "0.99": 0.0
+          }
+        }
+      },
+      "translation_to_own_endpoint_mm": {
+        "count": 2700,
+        "finite_count": 2700,
+        "minimum": 0.0,
+        "mean": 0.0,
+        "maximum": 0.0,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.95": 0.0,
+          "0.99": 0.0
+        }
+      },
+      "rotation_to_own_endpoint_degrees": {
+        "count": 2700,
+        "finite_count": 2700,
+        "minimum": 0.0,
+        "mean": 0.0076200520691431985,
+        "maximum": 0.02772276029837715,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.02221125479941672,
+          "0.95": 0.025547144217220957,
+          "0.99": 0.02772276029837715
+        }
+      },
+      "remaining_reference_steps": {
+        "count": 2700,
+        "finite_count": 2700,
+        "minimum": 0.0,
+        "mean": 0.0,
+        "maximum": 0.0,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.05": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.95": 0.0,
+          "0.99": 0.0
+        }
+      }
+    },
+    "nonterminal_near_frames": {
+      "distance": {
+        "count": 2853,
+        "finite_count": 2767,
+        "minimum": 0.003280591066671527,
+        "mean": 0.04633609652040204,
+        "maximum": 0.31293450410011425,
+        "quantiles": {
+          "0.01": 0.004776189160739222,
+          "0.05": 0.0064832004707704215,
+          "0.5": 0.03486254916562648,
+          "0.9": 0.10063826127915493,
+          "0.95": 0.13589659543148158,
+          "0.99": 0.19847319751605688
+        }
+      },
+      "components": {
+        "presence": {
+          "count": 2853,
+          "finite_count": 2853,
+          "minimum": 0.0,
+          "mean": 0.02393470532271794,
+          "maximum": 0.2857142857142857,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.14285714285714285,
+            "0.95": 0.14285714285714285,
+            "0.99": 0.2857142857142857
+          }
+        },
+        "node": {
+          "count": 2853,
+          "finite_count": 2853,
+          "minimum": 0.006416856306896518,
+          "mean": 0.08662420009789165,
+          "maximum": 0.8157776927438254,
+          "quantiles": {
+            "0.01": 0.009669416076307401,
+            "0.05": 0.012640847336486615,
+            "0.5": 0.05711659222747184,
+            "0.9": 0.19155721058922437,
+            "0.95": 0.27065507987221427,
+            "0.99": 0.45347663951208184
+          }
+        },
+        "pair": {
+          "count": 2853,
+          "finite_count": 2853,
+          "minimum": 0.0010798511765140431,
+          "mean": 0.0750613583998841,
+          "maximum": 1.0,
+          "quantiles": {
+            "0.01": 0.005354752096041799,
+            "0.05": 0.009979675971896017,
+            "0.5": 0.04187427302378603,
+            "0.9": 0.157562677517228,
+            "0.95": 0.24453530168303733,
+            "0.99": 0.4281894078539156
+          }
+        },
+        "relation": {
+          "count": 2853,
+          "finite_count": 2853,
+          "minimum": 0.0,
+          "mean": 0.022152120574833508,
+          "maximum": 1.0,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.06666666666666667,
+            "0.95": 0.1111111111111111,
+            "0.99": 0.14933333333333393
+          }
+        }
+      },
+      "translation_to_own_endpoint_mm": {
+        "count": 2853,
+        "finite_count": 2853,
+        "minimum": 0.7357363013548451,
+        "mean": 2.67993119272805,
+        "maximum": 3.9999708398853526,
+        "quantiles": {
+          "0.01": 1.9744318963899075,
+          "0.05": 2.003142142244361,
+          "0.5": 2.199337238593884,
+          "0.9": 3.963502138221745,
+          "0.95": 3.9844153857886617,
+          "0.99": 3.9973249577525807
+        }
+      },
+      "rotation_to_own_endpoint_degrees": {
+        "count": 2853,
+        "finite_count": 2853,
+        "minimum": 0.2932146218363177,
+        "mean": 2.1811345035695715,
+        "maximum": 9.996777399812743,
+        "quantiles": {
+          "0.01": 0.46858876961184126,
+          "0.05": 0.5985850375328001,
+          "0.5": 1.5294446706874048,
+          "0.9": 4.636819625407195,
+          "0.95": 6.152653097530556,
+          "0.99": 8.615621380439528
+        }
+      },
+      "remaining_reference_steps": {
+        "count": 2853,
+        "finite_count": 2853,
+        "minimum": 1.0,
+        "mean": 1.0010515247108307,
+        "maximum": 2.0,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0,
+          "0.9": 1.0,
+          "0.95": 1.0,
+          "0.99": 1.0
+        }
+      }
+    },
+    "nonterminal_topology_preserving_near_frames": {
+      "distance": {
+        "count": 1362,
+        "finite_count": 1362,
+        "minimum": 0.003280591066671527,
+        "mean": 0.021036977090980014,
+        "maximum": 0.11585560153302837,
+        "quantiles": {
+          "0.01": 0.0044553482038592425,
+          "0.05": 0.0054206595164093705,
+          "0.5": 0.014242934092919246,
+          "0.9": 0.04799007587391107,
+          "0.95": 0.05734916282393244,
+          "0.99": 0.08638406097285853
+        }
+      },
+      "components": {
+        "presence": {
+          "count": 1362,
+          "finite_count": 1362,
+          "minimum": 0.0,
+          "mean": 0.0006293266205160478,
+          "maximum": 0.14285714285714285,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.0,
+            "0.99": 0.0
+          }
+        },
+        "node": {
+          "count": 1362,
+          "finite_count": 1362,
+          "minimum": 0.006416856306896518,
+          "mean": 0.049285501168107405,
+          "maximum": 0.29967558867171906,
+          "quantiles": {
+            "0.01": 0.009046795288539357,
+            "0.05": 0.011343053535488859,
+            "0.5": 0.029714245559925963,
+            "0.9": 0.11343359876567317,
+            "0.95": 0.14332941186095208,
+            "0.99": 0.20662794885411373
+          }
+        },
+        "pair": {
+          "count": 1362,
+          "finite_count": 1362,
+          "minimum": 0.0010798511765140431,
+          "mean": 0.03423308057529659,
+          "maximum": 0.2100153023068274,
+          "quantiles": {
+            "0.01": 0.004859614148746466,
+            "0.05": 0.00843873736621067,
+            "0.5": 0.02303000551178165,
+            "0.9": 0.08019065495753497,
+            "0.95": 0.09880742983855055,
+            "0.99": 0.13044855125603247
+          }
+        },
+        "relation": {
+          "count": 1362,
+          "finite_count": 1362,
+          "minimum": 0.0,
+          "mean": 0.0,
+          "maximum": 0.0,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.0,
+            "0.99": 0.0
+          }
+        }
+      },
+      "translation_to_own_endpoint_mm": {
+        "count": 1362,
+        "finite_count": 1362,
+        "minimum": 1.0110769008165463,
+        "mean": 2.523893865442758,
+        "maximum": 3.999900957983655,
+        "quantiles": {
+          "0.01": 1.9865185887162016,
+          "0.05": 2.003115698957753,
+          "0.5": 2.1709734679551556,
+          "0.9": 3.7100641366477105,
+          "0.95": 3.96924287658488,
+          "0.99": 3.9941207633419706
+        }
+      },
+      "rotation_to_own_endpoint_degrees": {
+        "count": 1362,
+        "finite_count": 1362,
+        "minimum": 0.2932146218363177,
+        "mean": 1.6483656778086209,
+        "maximum": 9.789110686408925,
+        "quantiles": {
+          "0.01": 0.46665430442438055,
+          "0.05": 0.5671648751420183,
+          "0.5": 1.2557019292407627,
+          "0.9": 3.021528211339048,
+          "0.95": 4.159764674966288,
+          "0.99": 6.668542894438003
+        }
+      },
+      "remaining_reference_steps": {
+        "count": 1362,
+        "finite_count": 1362,
+        "minimum": 1.0,
+        "mean": 1.0,
+        "maximum": 1.0,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.05": 1.0,
+          "0.5": 1.0,
+          "0.9": 1.0,
+          "0.95": 1.0,
+          "0.99": 1.0
+        }
+      }
+    },
+    "far_frames": {
+      "distance": {
+        "count": 49907,
+        "finite_count": 23550,
+        "minimum": 0.03455268847728146,
+        "mean": 0.273896768415533,
+        "maximum": 0.6265287405985691,
+        "quantiles": {
+          "0.01": 0.06566703370426462,
+          "0.05": 0.09692829087103727,
+          "0.5": 0.26883263552635217,
+          "0.9": 0.4310272021457532,
+          "0.95": 0.47137709656091803,
+          "0.99": 0.5530447110100574
+        }
+      },
+      "components": {
+        "presence": {
+          "count": 49907,
+          "finite_count": 49907,
+          "minimum": 0.0,
+          "mean": 0.28338137507191946,
+          "maximum": 0.8571428571428571,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.2857142857142857,
+            "0.9": 0.5714285714285714,
+            "0.95": 0.7142857142857143,
+            "0.99": 0.8571428571428571
+          }
+        },
+        "node": {
+          "count": 49907,
+          "finite_count": 49907,
+          "minimum": 0.06490382119381255,
+          "mean": 0.5714255150298249,
+          "maximum": 1.534350611292925,
+          "quantiles": {
+            "0.01": 0.13316804052389583,
+            "0.05": 0.20237150599625192,
+            "0.5": 0.5291366766906261,
+            "0.9": 0.9466012374602377,
+            "0.95": 1.0554354564206452,
+            "0.99": 1.3032200573935437
+          }
+        },
+        "pair": {
+          "count": 49907,
+          "finite_count": 49907,
+          "minimum": 0.006126281759898947,
+          "mean": 0.44496551100949294,
+          "maximum": 1.7710480359412475,
+          "quantiles": {
+            "0.01": 0.05308302756784252,
+            "0.05": 0.10863175431225765,
+            "0.5": 0.3816201627749959,
+            "0.9": 0.8666157892824815,
+            "0.95": 1.0,
+            "0.99": 1.1650181886190312
+          }
+        },
+        "relation": {
+          "count": 49907,
+          "finite_count": 49907,
+          "minimum": 0.0,
+          "mean": 0.1109586052279462,
+          "maximum": 1.0,
+          "quantiles": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.5": 0.05555555555555555,
+            "0.9": 0.2222222222222222,
+            "0.95": 0.3333333333333333,
+            "0.99": 1.0
+          }
+        }
+      },
+      "translation_to_own_endpoint_mm": {
+        "count": 49907,
+        "finite_count": 49907,
+        "minimum": 14.887734057867037,
+        "mean": 70.24261475109024,
+        "maximum": 270.8334717158439,
+        "quantiles": {
+          "0.01": 21.848403471041824,
+          "0.05": 26.854859132467087,
+          "0.5": 63.08061415321993,
+          "0.9": 117.6967176636809,
+          "0.95": 133.56199695366627,
+          "0.99": 177.66713694646302
+        }
+      },
+      "rotation_to_own_endpoint_degrees": {
+        "count": 49907,
+        "finite_count": 49907,
+        "minimum": 1.0130681861391113,
+        "mean": 32.93153763270388,
+        "maximum": 117.19542130432552,
+        "quantiles": {
+          "0.01": 7.174239184423349,
+          "0.05": 10.951147105125923,
+          "0.5": 28.89465832159277,
+          "0.9": 58.365253456540344,
+          "0.95": 69.89070269957375,
+          "0.99": 92.65095731279408
+        }
+      },
+      "remaining_reference_steps": {
+        "count": 49907,
+        "finite_count": 49907,
+        "minimum": 4.0,
+        "mean": 28.200412767748013,
+        "maximum": 117.0,
+        "quantiles": {
+          "0.01": 7.0,
+          "0.05": 10.0,
+          "0.5": 26.0,
+          "0.9": 47.0,
+          "0.95": 54.0,
+          "0.99": 74.0
+        }
+      }
+    }
+  },
+  "per_case": {
+    "00018": {
+      "positive_frames": 98,
+      "positive_acceptance": 0.9285714285714286,
+      "far_frames": 3260,
+      "far_acceptance": 0.006134969325153374
+    },
+    "00022": {
+      "positive_frames": 69,
+      "positive_acceptance": 0.9565217391304348,
+      "far_frames": 1416,
+      "far_acceptance": 0.0
+    },
+    "00026": {
+      "positive_frames": 86,
+      "positive_acceptance": 0.9767441860465116,
+      "far_frames": 3828,
+      "far_acceptance": 0.0
+    },
+    "00030": {
+      "positive_frames": 111,
+      "positive_acceptance": 0.9819819819819819,
+      "far_frames": 2575,
+      "far_acceptance": 0.0
+    },
+    "00033": {
+      "positive_frames": 106,
+      "positive_acceptance": 0.9905660377358491,
+      "far_frames": 3336,
+      "far_acceptance": 0.01079136690647482
+    },
+    "00039": {
+      "positive_frames": 81,
+      "positive_acceptance": 0.9876543209876543,
+      "far_frames": 2951,
+      "far_acceptance": 0.012199254490003388
+    },
+    "00040": {
+      "positive_frames": 115,
+      "positive_acceptance": 1.0,
+      "far_frames": 2705,
+      "far_acceptance": 0.0
+    },
+    "00043": {
+      "positive_frames": 43,
+      "positive_acceptance": 1.0,
+      "far_frames": 2706,
+      "far_acceptance": 0.0
+    },
+    "00044": {
+      "positive_frames": 84,
+      "positive_acceptance": 0.9404761904761905,
+      "far_frames": 3603,
+      "far_acceptance": 0.0038856508465167916
+    },
+    "00056": {
+      "positive_frames": 62,
+      "positive_acceptance": 1.0,
+      "far_frames": 1718,
+      "far_acceptance": 0.0
+    },
+    "00060": {
+      "positive_frames": 38,
+      "positive_acceptance": 1.0,
+      "far_frames": 3254,
+      "far_acceptance": 0.0
+    },
+    "00080": {
+      "positive_frames": 64,
+      "positive_acceptance": 0.90625,
+      "far_frames": 2428,
+      "far_acceptance": 0.0
+    },
+    "00090": {
+      "positive_frames": 45,
+      "positive_acceptance": 1.0,
+      "far_frames": 1356,
+      "far_acceptance": 0.0
+    },
+    "00091": {
+      "positive_frames": 43,
+      "positive_acceptance": 1.0,
+      "far_frames": 2356,
+      "far_acceptance": 0.0012733446519524619
+    },
+    "00092": {
+      "positive_frames": 45,
+      "positive_acceptance": 1.0,
+      "far_frames": 2776,
+      "far_acceptance": 0.0
+    },
+    "00094": {
+      "positive_frames": 66,
+      "positive_acceptance": 0.6212121212121212,
+      "far_frames": 2926,
+      "far_acceptance": 0.0
+    },
+    "00095": {
+      "positive_frames": 33,
+      "positive_acceptance": 0.6363636363636364,
+      "far_frames": 998,
+      "far_acceptance": 0.0
+    },
+    "00096": {
+      "positive_frames": 3,
+      "positive_acceptance": 1.0,
+      "far_frames": 1209,
+      "far_acceptance": 0.0
+    },
+    "00098": {
+      "positive_frames": 41,
+      "positive_acceptance": 0.9024390243902439,
+      "far_frames": 2537,
+      "far_acceptance": 0.0
+    },
+    "00100": {
+      "positive_frames": 129,
+      "positive_acceptance": 0.9922480620155039,
+      "far_frames": 1969,
+      "far_acceptance": 0.0
+    }
+  }
+}

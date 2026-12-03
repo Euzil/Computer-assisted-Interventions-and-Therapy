@@ -1,0 +1,65 @@
+organ: gallbladder
+checkpoint: checkpoints/gallbladder_final.pt
+checkpoint_sha256: baabe4b55ea368725828a0fb44b8817c569b602d53a88edc657645e794a2944c
+model_config: configs/gallbladder/model_config.json
+normalization: configs/gallbladder/normalization.json
+graph_schema: configs/gallbladder/graph_schema.json
+action_prototypes: configs/gallbladder/action_prototypes.json
+dataset: data/gallbladder_p4
+ct_demo: data/ct_demo/gallbladder
+smoke_input: data/ct_demo/gallbladder/smoke_input.npz
+output_dir: outputs/gallbladder
+training:
+  seed: 20260908
+  epochs: 30
+  batch_size: 256
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  warmup_fraction: 0.05
+  gradient_clip: 1.0
+  amp: true
+  num_workers: 0
+planner:
+  mode: legacy
+  history_length: 10
+  chunk_length: 10
+  imagination_length: 300
+  candidate_count: 8
+  selector: trajectory_consensus
+  consensus_length: 60
+  execute_horizon: 1
+  target_slot: 2
+  predicted_stop: diagnostic_only
+  max_translation_mm: 4.0
+  max_rotation_deg: 10.0
+  normalized_perturbation_radius: 0.5
+stop:
+  module: sonograph.stop.gallbladder
+  status: FROZEN
+  rule: PRIMARY3_P99_ADJACENT_LEFT_OF_PERSISTENCE3
+  feature_order:
+  - area
+  - centroid_x
+  - centroid_y
+  - bbox_width
+  - bbox_height
+  normalized_thresholds:
+  - 6.6440593142
+  - 2.0600019172
+  - 3.1793470277
+  - 5.3
+  - 4.9166666667
+  required_relations:
+  - is adjacent to
+  - is left of
+  ignored_relations:
+  - is superficial to
+  persistence: 3
+  goal_policy: primary_three_same_goal_match
+  case_overrides:
+    00093:
+      ignored_relation_nodes:
+      - organ_4
+      reason: Liver relations are omitted for this case by the frozen Case00093 rule.
+  note: Deployment callback is organ-specific and separate from P5/P6 planning.
+navigation_assets: data/navigation/gallbladder

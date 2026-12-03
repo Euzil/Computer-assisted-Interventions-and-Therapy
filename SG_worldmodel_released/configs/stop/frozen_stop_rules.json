@@ -1,0 +1,91 @@
+{
+  "gallbladder": {
+    "organ": "gallbladder",
+    "rule_id": "GALLBLADDER_PRIMARY3_P99_ADJACENT_LEFT_OF_PERSISTENCE3",
+    "module_label": "FROZEN",
+    "frozen_status": "FROZEN",
+    "frozen_on": "2026-11-24",
+    "note": "Adopted unchanged. Rule ID indicates P99 thresholds. Test case 00093 ignores liver (organ_4) relations, an original case-specific override.",
+    "target_node": "organ_3",
+    "features": [
+      "area",
+      "centroid_x",
+      "centroid_y",
+      "bbox_width",
+      "bbox_height"
+    ],
+    "thresholds": [
+      6.6440593142,
+      2.0600019172,
+      3.1793470277,
+      5.3,
+      4.9166666667
+    ],
+    "scales": [
+      0.002629834361869107,
+      0.034732931282666024,
+      0.024972929551058787,
+      0.01915708812260536,
+      0.030534351145038163
+    ],
+    "relations": [
+      "is adjacent to",
+      "is left of"
+    ],
+    "persistence": 3,
+    "goal_policy": "primary_three_same_goal_match",
+    "case_overrides": {
+      "00093": {
+        "ignored_relation_nodes": [
+          "organ_4"
+        ],
+        "reason": "Liver relations are omitted for this case by the frozen Case00093 rule."
+      }
+    },
+    "source_sha256": {
+      "sonograph/stop/gallbladder.py": "bbf4fb6a592cb1b1b40ec46f925bbf1c3c8875cf321469c7b2a22990fa0bc692",
+      "sonograph/stop/controller.py": "31907c2780b722ddeb05cf039a2254e0869799e142a87bee8f8e2b1b1b7050b6"
+    }
+  },
+  "pancreas": {
+    "organ": "pancreas",
+    "rule_id": "PANCREAS_CASE00037_DEV19_FEATURE_RELATION_PERSISTENCE3",
+    "module_label": "DIAGNOSTIC_DEV",
+    "frozen_status": "FROZEN",
+    "frozen_on": "2026-11-24",
+    "note": "Adopted unchanged from the DIAGNOSTIC_DEV module. Rule ID states it was developed on test case 00037, so pancreas results on that case are not independent.",
+    "target_node": "organ_7",
+    "features": [
+      "area",
+      "centroid_x",
+      "centroid_y",
+      "bbox_width",
+      "bbox_height"
+    ],
+    "thresholds": [
+      3.0,
+      7.068626494249052,
+      7.0,
+      2.5,
+      5.0
+    ],
+    "scales": [
+      0.0050939331013034606,
+      0.02829403989059509,
+      0.018758252949030385,
+      0.04310344827586207,
+      0.033078880407124645
+    ],
+    "relations": [
+      "is adjacent to",
+      "is left of"
+    ],
+    "persistence": 3,
+    "goal_policy": "three_valid_goals_same_goal_match",
+    "case_overrides": {},
+    "source_sha256": {
+      "sonograph/stop/pancreas.py": "e6435de4e91aec772459255ec58b1d3cb776eb25b41d844c08a9b644c7591c16",
+      "sonograph/stop/controller.py": "31907c2780b722ddeb05cf039a2254e0869799e142a87bee8f8e2b1b1b7050b6"
+    }
+  }
+}

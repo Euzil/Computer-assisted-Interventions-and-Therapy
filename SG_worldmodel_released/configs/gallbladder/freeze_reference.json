@@ -1,0 +1,370 @@
+{
+  "schema": "gallbladder_pipeline_freeze_manifest_v1",
+  "version": "GALLBLADDER_V3_FROZEN_20260913",
+  "status": "FROZEN_READ_ONLY_REFERENCE",
+  "created_at": "2026-09-13T19:48:43.600635+00:00",
+  "organ": {
+    "name": "Gallbladder",
+    "label_id": 3,
+    "sg_node_id": "organ_3"
+  },
+  "frozen_root": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3",
+  "write_policy": {
+    "existing_gallbladder_root": "READ_ONLY",
+    "new_organ_output_must_be_disjoint": true,
+    "new_organ_data_aliasing_forbidden": true,
+    "new_organ_checkpoint_initialization": "FROM_SCRATCH",
+    "enforcement": "shared_pipeline config preflight rejects collision; legacy artifacts remain in place"
+  },
+  "data_summary": {
+    "cases": 24,
+    "starts": 690,
+    "goals": 120,
+    "expert_trajectories": 3450,
+    "waypoints_clean_sg": 104944,
+    "train_cases": 20,
+    "test_cases": 4,
+    "train_samples": 84387,
+    "test_samples": 17107
+  },
+  "model": {
+    "version": "P5_V3",
+    "status": "P5V3_TRAINING_PASS",
+    "checkpoint": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p5_v3_unified_joint_sg_pose_transformer/checkpoints/final.pt",
+      "sha256": "baabe4b55ea368725828a0fb44b8817c569b602d53a88edc657645e794a2944c"
+    },
+    "architecture": {
+      "d_model": 384,
+      "heads": 8,
+      "encoder_layers": 4,
+      "decoder_layers": 4,
+      "ffn_dim": 1536,
+      "dropout": 0.1,
+      "future_horizon": 10,
+      "edge_capacity_Emax": 53,
+      "total_parameters": 18609627,
+      "trainable_parameters": 18609627
+    }
+  },
+  "inference": {
+    "model": "FROZEN_P5_V3",
+    "planning_goal_count": 5,
+    "imagination_frames": 300,
+    "predicted_stop_truncation": false,
+    "selector": "FROZEN_MEDOID60",
+    "execute_horizon": 1,
+    "surface_execution": "FROZEN",
+    "candidate_generation": "FROZEN",
+    "real_stop": "PRIMARY3_P99_ADJACENT_LEFT_OF_PERSISTENCE3",
+    "tau_f": {
+      "area": 6.6440593142,
+      "centroid_x": 2.0600019172,
+      "centroid_y": 3.1793470277,
+      "bbox_width": 5.3,
+      "bbox_height": 4.9166666667
+    }
+  },
+  "known_frozen_baseline_note": "Case00093 later offline Goal-family diagnostics are exploratory and are not folded into this frozen formal baseline.",
+  "viewers": {
+    "clean_observable_expert_replay": {
+      "script": "/home/shuai/Downloads/MA/temp/GraphLearning/view_p3v3_clean_sg_replay.py",
+      "current_port": 5163
+    },
+    "case37_stop_reviewer": {
+      "script": "/home/shuai/Downloads/MA/temp/GraphLearning/view_p6v3_case00037_experiment4_rescue012_025_offline.py",
+      "current_port": 5169
+    },
+    "formal_four_case_reviewer": {
+      "script": "/home/shuai/Downloads/MA/temp/GraphLearning/view_p6v3_case00037_experiment4_rescue012_025_offline.py",
+      "current_port": 5170
+    }
+  },
+  "artifact_roots": {
+    "start_set": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/random_start_set_v3_goal_centered_reviewed_n30_v14_failure_replacements",
+      "file_count": 26,
+      "total_bytes": 85341178,
+      "relative_path_size_inventory_sha256": "42c08015b44dde35f8892c7989b63c242f5faba95918b76628fdbf1fbcbe3d53",
+      "content_verification": "critical files are covered by anchors; large derived viewer payloads are inventory-locked"
+    },
+    "goal_set": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/goal_subset_v3_k5_case00018_00092_replaced",
+      "file_count": 25,
+      "total_bytes": 1303853,
+      "relative_path_size_inventory_sha256": "76d73d01d11355612bd97c76e4170e724aa66710a0ec6fa13b55fb0e5beb165c",
+      "content_verification": "critical files are covered by anchors; large derived viewer payloads are inventory-locked"
+    },
+    "expert_trajectory_effective_data": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p3_v3_clean_expert_pose_scene_graphs",
+      "file_count": 3504,
+      "total_bytes": 835558754,
+      "relative_path_size_inventory_sha256": "17e9ab16b62aba15516f15a13421afb86673b697d12ad052764099926e2b94d0",
+      "content_verification": "critical files are covered by anchors; large derived viewer payloads are inventory-locked"
+    },
+    "p4_dataset": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p4_v3_joint_future_sg_pose_dataset",
+      "file_count": 41,
+      "total_bytes": 259828124,
+      "relative_path_size_inventory_sha256": "6cb6f93d91c2425962142c24b94a98a54c7d6bf7e32a628b587c8cd924397e65",
+      "content_verification": "critical files are covered by anchors; large derived viewer payloads are inventory-locked"
+    },
+    "p5_model": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p5_v3_unified_joint_sg_pose_transformer",
+      "file_count": 40,
+      "total_bytes": 2309759680,
+      "relative_path_size_inventory_sha256": "3873d216e31a346d8361c60d927ac834c7028dc8f031a692fa799047b1df086c",
+      "content_verification": "critical files are covered by anchors; large derived viewer payloads are inventory-locked"
+    },
+    "medoid60_inference": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_case00037_medoid60_selector",
+      "file_count": 8223,
+      "total_bytes": 1029860543,
+      "relative_path_size_inventory_sha256": "7309934c2a2aa8ef5486a8649c82e9dfa8245d5be74eb6911170f4d4853fc4a8",
+      "content_verification": "critical files are covered by anchors; large derived viewer payloads are inventory-locked"
+    },
+    "formal_stop_and_viewer_data": {
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_test3_frozen_real_stop_p3",
+      "file_count": 49045,
+      "total_bytes": 6193357711,
+      "relative_path_size_inventory_sha256": "4967bf04c987eec9d05f0bd42415f2bb35010f75c84d774d1ae069d9406fc6ee",
+      "content_verification": "critical files are covered by anchors; large derived viewer payloads are inventory-locked"
+    }
+  },
+  "anchors": [
+    {
+      "name": "organ_config",
+      "path": "/home/shuai/Downloads/MA/temp/configs/gallbladder.yaml",
+      "size_bytes": 3645,
+      "sha256": "3c8f5a32f2c009fe26dddc898893dc959f99dd6b9f9feff9ce62a12450f804f0"
+    },
+    {
+      "name": "start_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/random_start_set_v3_goal_centered_reviewed_n30_v14_failure_replacements/RANDOM_START_SET_V3_MANIFEST.json",
+      "size_bytes": 42375,
+      "sha256": "b8d8e357bd4d0c1bdde27aaad4b2a0b489c237fe2aa8b2d18b27db9ac5dd63e2"
+    },
+    {
+      "name": "goal_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/goal_subset_v3_k5_case00018_00092_replaced/GOAL_SUBSET_V3_K5_MANIFEST.json",
+      "size_bytes": 15018,
+      "sha256": "b66ba1c748369c312d45ba5d31a8fd85e1a9341602b00f8052d6b03d39f3f83e"
+    },
+    {
+      "name": "effective_expert_index",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p3_v3_clean_expert_pose_scene_graphs/EFFECTIVE_P3V3_TRAJECTORY_INDEX.json",
+      "size_bytes": 2103328,
+      "sha256": "5ae29300fafaee32c028bdbdee559d65bdf14316d2ad5b4b60f840e8515f4ba8"
+    },
+    {
+      "name": "p3_clean_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p3_v3_clean_expert_pose_scene_graphs/P3V3_CLEAN_SG_MANIFEST.json",
+      "size_bytes": 23935,
+      "sha256": "97abaaf8253e45a7c8b2695d6f882637a5f9a64d4fb661b55d07ec93de9a8444"
+    },
+    {
+      "name": "p3_clean_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p3_v3_clean_expert_pose_scene_graphs/P3V3_CLEAN_SG_AUDIT.json",
+      "size_bytes": 24846,
+      "sha256": "065f117dfb99fc343557775d48b42c25fe352df32b1ef2bd7791cb21dc6f92a9"
+    },
+    {
+      "name": "p3_base_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p3_v3_radial_start_k5_expert_pose_trajectories/P3V3_DATASET_MANIFEST.json",
+      "size_bytes": 43968,
+      "sha256": "0edcbe9ca72710f14b6b5fcd23a8ec3f2427cd53179d74bc1d34688153084453"
+    },
+    {
+      "name": "p3_start_repair_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p3_v3_start_repair_v14_expert_pose_trajectories/P3V3_START_REPAIR_V14_TRAJECTORY_AUDIT.json",
+      "size_bytes": 3868,
+      "sha256": "61b75fda33db2525f4b56f7e5a8d1418e669258430053646dbf317aea6eebe5e"
+    },
+    {
+      "name": "p4_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p4_v3_joint_future_sg_pose_dataset/P4V3_DATASET_MANIFEST.json",
+      "size_bytes": 9027,
+      "sha256": "728c07ce49ee4a2489fb2b3edcd8196cbc735cf235f37f6a1a8e854b3c8cb584"
+    },
+    {
+      "name": "p4_split",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p4_v3_joint_future_sg_pose_dataset/P4V3_SPLIT_MANIFEST.json",
+      "size_bytes": 727,
+      "sha256": "3ce945ddf64091d22204faf1d755196be35bc02f27b416e7119dc8cbbd68f2d9"
+    },
+    {
+      "name": "p4_normalization",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p4_v3_joint_future_sg_pose_dataset/P4V3_NORMALIZATION.json",
+      "size_bytes": 5970,
+      "sha256": "fa7f093bcf2d8f97137006ec82099f1b07214f9551145a579a01f7655fed8b63"
+    },
+    {
+      "name": "p4_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p4_v3_joint_future_sg_pose_dataset/P4V3_DATASET_AUDIT.json",
+      "size_bytes": 13103,
+      "sha256": "e1d4ef58fb5361788fc017bd5c4f861c0f66807c2db38876dc8af33fbe49f6e5"
+    },
+    {
+      "name": "p4_sample_index",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p4_v3_joint_future_sg_pose_dataset/P4V3_SAMPLE_INDEX.jsonl",
+      "size_bytes": 97563404,
+      "sha256": "5caebbb6d3cba5a0d90e49805faf9cdcff5e52f7b466aa1a21ab235ad0bf4f95"
+    },
+    {
+      "name": "p4_train_cache",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p4_v3_joint_future_sg_pose_dataset/cache/train.h5",
+      "size_bytes": 134216467,
+      "sha256": "19ab966dd327e84d56aff0ee9b61b3885260a4495097329254d0ecb478032a2d"
+    },
+    {
+      "name": "p4_test_cache",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p4_v3_joint_future_sg_pose_dataset/cache/test.h5",
+      "size_bytes": 27991799,
+      "sha256": "c1449b62f0fc9b49af8bd71bfe2a9c4bf6ee95aa3c04a01ce2a118a45c79acaa"
+    },
+    {
+      "name": "p5_model_manifest",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p5_v3_unified_joint_sg_pose_transformer/P5V3_MODEL_MANIFEST.json",
+      "size_bytes": 5620,
+      "sha256": "db1d0a7f2dced850e538e567267e12287c4fe2d5f18806e4b3fbd1e36b6b98cd"
+    },
+    {
+      "name": "p5_training_config",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p5_v3_unified_joint_sg_pose_transformer/P5V3_TRAINING_CONFIG.json",
+      "size_bytes": 2273,
+      "sha256": "08b0b8f0aa71db9d8851caabd63fe21123691c57eb44877625b99d2fb42b6fed"
+    },
+    {
+      "name": "p5_training_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p5_v3_unified_joint_sg_pose_transformer/P5V3_TRAINING_AUDIT.json",
+      "size_bytes": 4708,
+      "sha256": "9d60c55bf502f45ed16b79d865a223b8c8cf65ad23c1cb64a7646eaad68e98df"
+    },
+    {
+      "name": "p5_evaluation",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p5_v3_unified_joint_sg_pose_transformer/P5V3_EVALUATION.json",
+      "size_bytes": 8274,
+      "sha256": "87b015858fac9ce68ee858e50b53042ca366ebac619474b1191c56ec3cc958a6"
+    },
+    {
+      "name": "p5_final_checkpoint",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p5_v3_unified_joint_sg_pose_transformer/checkpoints/final.pt",
+      "size_bytes": 74507387,
+      "sha256": "baabe4b55ea368725828a0fb44b8817c569b602d53a88edc657645e794a2944c"
+    },
+    {
+      "name": "medoid60_config",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_case00037_medoid60_selector/MEDOID60_SELECTOR_CONFIG.json",
+      "size_bytes": 1020,
+      "sha256": "6d1a2b2f7e4ca0628389354b100ea573ed07ab91c8e78e88fdd1ce1882b45c7f"
+    },
+    {
+      "name": "medoid60_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_case00037_medoid60_selector/MEDOID60_SELECTOR_AUDIT.json",
+      "size_bytes": 6743,
+      "sha256": "46edebe50be2f2518ab41d0440dc6ad52f817ac58a785d4983544faa9cc26852"
+    },
+    {
+      "name": "medoid60_evaluation",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_case00037_medoid60_selector/MEDOID60_SELECTOR_EVALUATION.json",
+      "size_bytes": 20385,
+      "sha256": "096c2eb8c8f37623cea8ae6e2fb0acb95a4f2883a10ead7670459710e544f39a"
+    },
+    {
+      "name": "real_stop_train20_calibration",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_nearest_goal_feature_specific_train20_calibration/FEATURE_SPECIFIC_TRAIN20_CALIBRATION_AND_CASE00037_REPLAY.json",
+      "size_bytes": 19196,
+      "sha256": "19965840b0eac66cd29baeac37e600dc81794e7b2d02d5399f78c4f8941d35cf"
+    },
+    {
+      "name": "case37_stop_counterfactual",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_case00037_experiment4_rescue012_025_counterfactual/CASE00037_EXPERIMENT4_RESCUE012_025_COUNTERFACTUAL.json",
+      "size_bytes": 16093,
+      "sha256": "41ab7899023f520d6d665779467ba554702ea1dde431574b8854e932cd1199ae"
+    },
+    {
+      "name": "case37_persistence_continuation",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_case00037_experiment4b_persistence2_continue_007_028/CASE00037_EXPERIMENT4B_PERSISTENCE_CONTINUE5.json",
+      "size_bytes": 6124,
+      "sha256": "ffb6241307b5290e4b761c58a438985d4d0a81e0257848d1c122759b4101e50e"
+    },
+    {
+      "name": "formal_real_stop_config",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_test3_frozen_real_stop_p3/FROZEN_REAL_STOP_CONFIG.json",
+      "size_bytes": 958,
+      "sha256": "4f80e6bdc59611c3709f827be9d392242145e2278426f3cf512d0396273b8308"
+    },
+    {
+      "name": "formal_real_stop_evaluation",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_test3_frozen_real_stop_p3/FROZEN_REAL_STOP_EVALUATION.json",
+      "size_bytes": 37318,
+      "sha256": "6d960a1e502b80722b6d44fd9cdbea45fd9d6dbdf18e2ea66654b977360470a3"
+    },
+    {
+      "name": "formal_real_stop_audit",
+      "path": "/home/shuai/Downloads/MA/temp/output/ct_trajectory_world_model_v3/p6_v3_test3_frozen_real_stop_p3/FROZEN_REAL_STOP_AUDIT.json",
+      "size_bytes": 531,
+      "sha256": "44dcea533ecaa2663cc09d4d82fe6df820f303ed39f596ade52169f8c85d2d13"
+    },
+    {
+      "name": "clean_sg_generator",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/clean_observable_sg_generator_v1.py",
+      "size_bytes": 6621,
+      "sha256": "f125d895a4d5065af11312aaa479aed2cde528cea4f2c6c93680103cbb6e9da0"
+    },
+    {
+      "name": "p3_clean_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p3v3_clean_sg_alignment.py",
+      "size_bytes": 36660,
+      "sha256": "1515d96262e29635bb2188ae65b7cbaded29e9a730d1c451b5737a51e11e8c51"
+    },
+    {
+      "name": "p4_builder",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/build_p4v3_joint_future_sg_pose_dataset.py",
+      "size_bytes": 73184,
+      "sha256": "e16d3e3b9f02872b1deddfe357fa001ec77ce1245157a9787e22d007e003394a"
+    },
+    {
+      "name": "p5_trainer",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/train_p5v3_unified_joint_model.py",
+      "size_bytes": 24888,
+      "sha256": "f377806e37270cf763a03fe2466d5a220f10ff8d101702706c6f37ff3fe985ea"
+    },
+    {
+      "name": "medoid60_runner",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_case00037_medoid60_selector.py",
+      "size_bytes": 28205,
+      "sha256": "c3b6b74596ffd9f4c691694aa1ddfae7136aec56ab2590c5314e2a503ac33b7d"
+    },
+    {
+      "name": "surface_execute1_runner",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_surface_constrained_execution_smoke.py",
+      "size_bytes": 38165,
+      "sha256": "7e0e83133ef231a9998e0b90d8701ee26eafd3a51ed9fcca57c0cfd6afb006c1"
+    },
+    {
+      "name": "formal_stop_runner",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/run_p6v3_test3_frozen_real_stop_p3.py",
+      "size_bytes": 23205,
+      "sha256": "ec4b023ba54626008a4dd280806bcb87f82a2c4a4f6766084f299d186497d1ec"
+    },
+    {
+      "name": "clean_sg_viewer",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/view_p3v3_clean_sg_replay.py",
+      "size_bytes": 181,
+      "sha256": "aa0df23bc9ea584d1a4b1bb09aaae16a5cec6b6874a7770c4a656844028bfd58"
+    },
+    {
+      "name": "rollout_viewer",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/view_p6v3_case00037_experiment4_rescue012_025_offline.py",
+      "size_bytes": 10472,
+      "sha256": "79e1b35f2f31f64590c46055612d0eb8a02c3a3fafa0bc2f40db6a365f2c2e0d"
+    },
+    {
+      "name": "rollout_viewer_js",
+      "path": "/home/shuai/Downloads/MA/temp/GraphLearning/static/p6v3_case00037_no_stop_truncation_viewer.js",
+      "size_bytes": 28310,
+      "sha256": "fcaca63c720ad7e7239e8ff1eb1efb23b9e9a8bc5f8f64c77c8f47ddc31668e4"
+    }
+  ]
+}

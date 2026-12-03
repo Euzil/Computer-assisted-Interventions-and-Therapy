@@ -1,0 +1,391 @@
+{
+  "core_files_unchanged": {
+    "models/world_model.py": "d2cafe1bd11ee844c539a8290e0c3af77da44f4d7b188bfb28d4b8d775dbf300",
+    "planning/goal_planner.py": "3b17effa1d2be52397224884f9bec27b43e1229a8242c0f632ddbfc50b0a0b64",
+    "planning/shortest_path.py": "35d44ac3ab2e7b14284ba7485a20a8b675cd24a8ce54b3a9f84bbc0ee3567a35",
+    "planning/goal_imagination.py": "0b9b6b1a6fceadf0199a8d4c12a1663d2bb312c5eb666b35e95c36e7a30aa544",
+    "stop/controller.py": "31907c2780b722ddeb05cf039a2254e0869799e142a87bee8f8e2b1b1b7050b6",
+    "stop/gallbladder.py": "bbf4fb6a592cb1b1b40ec46f925bbf1c3c8875cf321469c7b2a22990fa0bc692",
+    "stop/pancreas.py": "e6435de4e91aec772459255ec58b1d3cb776eb25b41d844c08a9b644c7591c16"
+  },
+  "closed_loop_examples": {
+    "gallbladder": {
+      "case": "00037",
+      "start_id": "00037_goal_radial_start_025",
+      "success": true,
+      "steps": 29,
+      "max_pose_difference": 0.0,
+      "same_branch_choices": true
+    },
+    "pancreas": {
+      "case": "00001",
+      "start_id": "00001_goal_radial_start_007",
+      "success": true,
+      "steps": 15,
+      "max_pose_difference": 0.0,
+      "same_branch_choices": true
+    }
+  },
+  "tests": {
+    "with_assets": {
+      "passed": 98
+    },
+    "source_only": {
+      "passed": 76,
+      "skipped": 12
+    }
+  },
+  "browser": {
+    "desktop": "1440x1100",
+    "mobile": "390x844",
+    "overflow": false,
+    "script_errors": 0,
+    "verified": [
+      "3D views",
+      "label overlay",
+      "eight branches",
+      "predicted SG",
+      "arrival jump",
+      "playback speed",
+      "live start",
+      "live success",
+      "repeat-run preservation",
+      "live stop"
+    ]
+  },
+  "asset_verification": {
+    "files": 878,
+    "hashed_files": 878,
+    "status": "PASS",
+    "full_hash_check": true,
+    "date": "2026-11-30"
+  },
+  "training_smoke": {
+    "organ": "pancreas",
+    "batch_size": 2,
+    "loss": 4.496384
+  },
+  "inference": "CPU forward pass passed",
+  "offline_imagination": "Eight hybrid-mode branches generated successfully on CPU",
+  "visualization_revision": {
+    "date": "2026-11-30",
+    "rendering": "CT surface meshes, L15 probe and pose-aligned CT section; optional cutaway",
+    "all_cases_surface_count": 8,
+    "surface_coordinates": "Original world-frame millimetres, no additional anatomical transform",
+    "filled_surface_assets": 16,
+    "asset_copy_check": "Source and destination CT and fused-label NIfTI files are byte-identical",
+    "browser_script_errors": 0,
+    "controls_verified": [
+      "anatomy",
+      "cutaway",
+      "skin",
+      "plans",
+      "goals",
+      "camera presets",
+      "label overlay",
+      "playback",
+      "arrival jump"
+    ],
+    "live_pancreas": {
+      "case": "00037",
+      "start": 19,
+      "stop_step": 18,
+      "success": true
+    }
+  },
+  "historical_closed_loop_examples": {
+    "gallbladder": {
+      "case": "00007",
+      "start_id": "00007_goal_radial_start_007",
+      "success": true,
+      "steps": 17,
+      "max_pose_difference": 0.0,
+      "same_branch_choices": true
+    },
+    "pancreas": {
+      "case": "00037",
+      "start_id": "00037_goal_radial_start_019",
+      "success": true,
+      "steps": 18,
+      "max_pose_difference": 0.0,
+      "same_branch_choices": true
+    }
+  },
+  "demo_review": {
+    "organs": 2,
+    "cases_per_organ": 4,
+    "starts_inspected": 240,
+    "goals_resampled": 32,
+    "recorded_episodes_reviewed": 240,
+    "observed_frames_resampled": 11182,
+    "starts_without_full_episode_review": 0,
+    "date": "2026-11-30",
+    "catalog": "configs/demo_catalog.json",
+    "details": "metadata/demo_review.json",
+    "curated_starts_per_organ": 4,
+    "live_pancreas": {
+      "case": "00001",
+      "start": 7,
+      "steps": 15,
+      "stop_success": true
+    },
+    "all_starts_pancreas_count": 120,
+    "hidden_start_rejected": true,
+    "browser_script_errors": 0,
+    "desktop_overflow": false,
+    "mobile_overflow": false,
+    "previous_episodes": 40,
+    "newly_run_episodes": 200,
+    "findings": {
+      "world_body_max_error": 0.0,
+      "nonrigid_pose_frames": 0,
+      "start_contact_failures": 0,
+      "observed_frame_graph_mismatches": 0,
+      "observed_frame_contact_failures": 0,
+      "stop_outcome_mismatches": 0,
+      "initial_single_frame_stop_passes": 15,
+      "goal_numerical_delta_max": 1.5110176982080503e-05
+    },
+    "complete_test_outcomes": {
+      "gallbladder": {
+        "episodes": 120,
+        "stop_successes": 78,
+        "full_sg_ever": 6,
+        "full_sg_final": 2,
+        "status_counts": {
+          "MAX_EXECUTED_STEPS": 29,
+          "SUCCESS": 78,
+          "NO_EXECUTABLE_CANDIDATE": 13
+        },
+        "eligible_demos": 12,
+        "featured_demos": 4,
+        "by_case": {
+          "00001": {
+            "episodes": 30,
+            "stop_successes": 9
+          },
+          "00007": {
+            "episodes": 30,
+            "stop_successes": 21
+          },
+          "00037": {
+            "episodes": 30,
+            "stop_successes": 22
+          },
+          "00093": {
+            "episodes": 30,
+            "stop_successes": 26
+          }
+        }
+      },
+      "pancreas": {
+        "episodes": 120,
+        "stop_successes": 109,
+        "full_sg_ever": 9,
+        "full_sg_final": 5,
+        "status_counts": {
+          "SUCCESS": 109,
+          "MAX_EXECUTED_STEPS": 11
+        },
+        "eligible_demos": 15,
+        "featured_demos": 4,
+        "by_case": {
+          "00001": {
+            "episodes": 30,
+            "stop_successes": 30
+          },
+          "00007": {
+            "episodes": 30,
+            "stop_successes": 30
+          },
+          "00037": {
+            "episodes": 30,
+            "stop_successes": 19
+          },
+          "00093": {
+            "episodes": 30,
+            "stop_successes": 30
+          }
+        }
+      }
+    },
+    "browser_starts_checked": 240,
+    "browser_observed_views_checked": 480,
+    "manual_endpoint_views_checked": 240
+  },
+  "initial_demo_review": {
+    "organs": 2,
+    "cases_per_organ": 4,
+    "starts_inspected": 240,
+    "goals_resampled": 32,
+    "recorded_episodes_reviewed": 40,
+    "observed_frames_resampled": 1894,
+    "starts_without_full_episode_review": 200,
+    "date": "2026-11-30",
+    "catalog": "configs/demo_catalog.json",
+    "details": "metadata/demo_review.json",
+    "curated_starts_per_organ": 4,
+    "live_pancreas": {
+      "case": "00001",
+      "start": 7,
+      "steps": 15,
+      "stop_success": true
+    },
+    "all_starts_pancreas_count": 120,
+    "hidden_start_rejected": true,
+    "browser_script_errors": 0,
+    "desktop_overflow": false,
+    "mobile_overflow": false
+  },
+  "viewer_episode_switch_fix": {
+    "issue": "Switching from a long episode to a shorter one could frame the camera with the previous out-of-range state index",
+    "fix": "Select the new episode state before camera framing",
+    "validation": "All 240 starts switched and their initial/final CT observations loaded in the browser; 88 Python tests passed"
+  },
+  "prediction_trajectory_visualization": {
+    "date": "2026-11-30",
+    "default_enabled": true,
+    "default_displayed_frames": 30,
+    "displayed_frame_options": [
+      10,
+      30,
+      "all"
+    ],
+    "all_available_branches": true,
+    "terminal_plan_retained": true,
+    "trajectory_endpoint": "/api/trajectories/<case>/<start>/<step>",
+    "sg_details_loaded_on_inspection": true,
+    "browser": {
+      "replays": [
+        {
+          "organ": "gallbladder",
+          "observations": 30,
+          "candidate_slots_per_plan": 8,
+          "terminal_origin": 28
+        },
+        {
+          "organ": "pancreas",
+          "observations": 16,
+          "candidate_slots_per_plan": 8,
+          "terminal_origin": 14
+        }
+      ],
+      "checks": [
+        "all 46 observations across two replays",
+        "default all candidates",
+        "10/30/all horizons",
+        "Plans toggle",
+        "terminal deep links",
+        "branch selection and predicted SG",
+        "late predictions rejected after rapid scrubbing",
+        "latest applicable plan between planning rounds",
+        "empty and missing individual traces",
+        "no-traces replay is explicit and contains no paths",
+        "real GPU live navigation with changing predictions",
+        "mobile layout"
+      ],
+      "live": {
+        "origins_seen": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "final_origin": 14,
+        "steps": 15,
+        "stop": "3 / 3"
+      },
+      "script_errors": []
+    },
+    "playback": {
+      "origins_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stale_trajectories": 0,
+      "details_recovered_during_same_plan_step_change": true,
+      "script_errors": []
+    },
+    "live_reproduction": {
+      "same_executed_poses": true,
+      "same_branch_choices": true,
+      "success": true,
+      "steps": 15,
+      "core_hashes_unchanged": true
+    },
+    "python_tests_passed": 89
+  },
+  "original_ct_packaging": {
+    "patients": 24,
+    "train_patients": 20,
+    "test_patients": 4,
+    "ct_volumes": 24,
+    "fused_labelmaps": 24,
+    "part_labelmaps": 210,
+    "files": 258,
+    "bytes": 2341892917,
+    "geometry_checks_passed": true,
+    "copy_hashes_passed": true,
+    "manifest": "metadata/ct_volumes.json",
+    "hdf5_split_ids_verified_for_both_organs": true,
+    "existing_test_demo_files_identical": true,
+    "model_planning_stop_hashes_unchanged": true
+  },
+  "command_documentation": {
+    "guide": "docs/COMMANDS_zh-CN.md",
+    "entry_points_help_checked": 11,
+    "documented_commands_parsed": 27,
+    "failures": 0,
+    "local_markdown_links": "PASS",
+    "validation_scope": "Help and argument parsing only; experiments were not rerun for this documentation check"
+  },
+  "data_preparation": {
+    "tools": [
+      "tools/sample_surface.py",
+      "tools/build_dataset.py"
+    ],
+    "documentation": "docs/DATA_PREPARATION.md",
+    "surface_exports": {
+      "00037": {
+        "skin_point_count": 120000,
+        "planned_pose_count": 5092,
+        "valid_pose_count": 1818,
+        "variants_per_pose": 4
+      },
+      "00018": {
+        "skin_point_count": 120000,
+        "planned_pose_count": 7752,
+        "valid_pose_count": 4332,
+        "variants_per_pose": 4
+      }
+    },
+    "archived_implementation_comparison": {
+      "dataset_arrays_identical": 80,
+      "sampler_case": "00037",
+      "skin_points_identical": 120000,
+      "base_poses_identical": 1818,
+      "rotation_variants_identical": 7272,
+      "core_hashes_unchanged": 7,
+      "status": "PASS"
+    },
+    "packing_fixture": {
+      "patients": 2,
+      "trajectories": 3,
+      "train_samples": 14,
+      "test_samples": 3,
+      "source": "synthetic test fixture"
+    },
+    "new_tests_passed": 9,
+    "all_tests_passed": 98,
+    "ruff": "PASS",
+    "generated_cache_training_check": "CPU forward/backward/optimizer update with a small model and released tensor dimensions: PASS",
+    "expert_trajectory_generator_included": false,
+    "packaged_training_caches_regenerated": false
+  }
+}

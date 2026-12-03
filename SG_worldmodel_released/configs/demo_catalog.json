@@ -1,0 +1,76 @@
+{
+  "schema": "sonograph_curated_demos_v1",
+  "review_date": "2026-11-30",
+  "scope": "Display selections from the recorded hybrid + STOP subset; the benchmark split and outcomes are unchanged.",
+  "criteria": {
+    "stop_success": true,
+    "minimum_steps": 10,
+    "minimum_reduction_in_nearest_goal_mm": 20,
+    "maximum_final_nearest_goal_mm": 15,
+    "maximum_final_nearest_goal_deg": 20,
+    "maximum_path_to_displacement_ratio": 1.5,
+    "initial_stop_frame_pass": false,
+    "all_contact_checks_pass": true,
+    "all_observed_graphs_reproduced": true,
+    "stop_outcome_reproduced": true,
+    "exclude_stop_development_or_case_override": true
+  },
+  "organs": {
+    "gallbladder": {
+      "preferred": {
+        "case": "00037",
+        "start": 25
+      },
+      "starts": [
+        {
+          "case": "00037",
+          "start": 7,
+          "start_id": "00037_goal_radial_start_007"
+        },
+        {
+          "case": "00037",
+          "start": 13,
+          "start_id": "00037_goal_radial_start_013"
+        },
+        {
+          "case": "00037",
+          "start": 19,
+          "start_id": "00037_goal_radial_start_019"
+        },
+        {
+          "case": "00037",
+          "start": 25,
+          "start_id": "00037_goal_radial_start_025"
+        }
+      ]
+    },
+    "pancreas": {
+      "preferred": {
+        "case": "00001",
+        "start": 7
+      },
+      "starts": [
+        {
+          "case": "00001",
+          "start": 7,
+          "start_id": "00001_goal_radial_start_007"
+        },
+        {
+          "case": "00001",
+          "start": 13,
+          "start_id": "00001_goal_radial_start_013"
+        },
+        {
+          "case": "00007",
+          "start": 7,
+          "start_id": "00007_goal_radial_start_007"
+        },
+        {
+          "case": "00007",
+          "start": 13,
+          "start_id": "00007_goal_radial_start_013"
+        }
+      ]
+    }
+  }
+}

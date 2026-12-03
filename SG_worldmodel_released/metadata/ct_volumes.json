@@ -1,0 +1,3317 @@
+{
+  "schema": "sonograph_ct_volumes_v1",
+  "date": "2026-11-30",
+  "source_collection": "CT-MRI2US ultrasound-raytracing invivo_ct/sim_data",
+  "copy_method": "Unmodified regular files; source and destination SHA256 equality checked",
+  "shared_by_organs": [
+    "gallbladder",
+    "pancreas"
+  ],
+  "train_cases": [
+    "00018",
+    "00022",
+    "00026",
+    "00030",
+    "00033",
+    "00039",
+    "00040",
+    "00043",
+    "00044",
+    "00056",
+    "00060",
+    "00080",
+    "00090",
+    "00091",
+    "00092",
+    "00094",
+    "00095",
+    "00096",
+    "00098",
+    "00100"
+  ],
+  "test_cases": [
+    "00001",
+    "00007",
+    "00037",
+    "00093"
+  ],
+  "labelmap_description": "Source fused_label.nii.gz; project-fused anatomical labels",
+  "labelmap_names": {
+    "0": "Background",
+    "1": "Spleen",
+    "2": "Kidneys",
+    "3": "Gallbladder",
+    "4": "Liver",
+    "5": "Stomach",
+    "6": "Vessels",
+    "7": "Pancreas",
+    "8": "Lungs",
+    "9": "Air",
+    "10": "Myocardium",
+    "11": "Heart",
+    "12": "Intestines",
+    "13": "Skin",
+    "14": "Bones",
+    "15": "Water"
+  },
+  "parts_description": "Available source part segmentations retain original names and label spaces",
+  "cases": [
+    {
+      "case": "00001",
+      "split": "test",
+      "ct": {
+        "path": "data/ct_volumes/00001/ct.nii.gz",
+        "bytes": 125078473,
+        "sha256": "5ec5a06eda6da5de0a8e9081cc5ea24cc685292e1f9825963d41d868013df642",
+        "source_relative_path": "sim_data/00001/input_ct_vol/abdomenct1k_Case_00001_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00001/labelmap.nii.gz",
+        "bytes": 2114764,
+        "sha256": "6bcc953c15fc68fc16c9e2f8b7b8423ec7a2f0917547243abb712e750eb78d40",
+        "source_relative_path": "sim_data/00001/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00001/labelmap_parts/abdomenct1k_Case_00001_part_551.nii.gz",
+          "bytes": 825478,
+          "sha256": "9011ef517dde09d50247739bf102f2e67958a6af8247268f5ebff4ce59590c16",
+          "source_relative_path": "sim_data/00001/input_ct_vol/abdomenct1k_Case_00001_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00001/labelmap_parts/abdomenct1k_Case_00001_part_553.nii.gz",
+          "bytes": 628564,
+          "sha256": "00e6fae510e8979eabaf07f1db5ae84654c494202975b3798a49f5044a216f31",
+          "source_relative_path": "sim_data/00001/input_ct_vol/abdomenct1k_Case_00001_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00001/labelmap_parts/abdomenct1k_Case_00001_part_559.nii.gz",
+          "bytes": 1771818,
+          "sha256": "399d35aab99695f807a40a5ab2a45a9867538d7ce50a1d6297ec35bb85f57281",
+          "source_relative_path": "sim_data/00001/input_ct_vol/abdomenct1k_Case_00001_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          270
+        ],
+        "spacing_mm": [
+          0.85546875,
+          0.85546875,
+          1.0
+        ],
+        "affine_ras": [
+          [
+            0.85546875,
+            0.0,
+            0.0,
+            -437.14453125
+          ],
+          [
+            0.0,
+            0.85546875,
+            0.0,
+            -437.14453125
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -269.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": [
+        "data/ct_demo/gallbladder/sim_data/00001/input_ct_vol/abdomenct1k_Case_00001_0000.nii.gz",
+        "data/ct_demo/gallbladder/sim_data/00001/input_ct_vol/fused_label.nii.gz",
+        "data/ct_demo/pancreas/sim_data/00001/input_ct_vol/abdomenct1k_Case_00001_0000.nii.gz",
+        "data/ct_demo/pancreas/sim_data/00001/input_ct_vol/fused_label.nii.gz"
+      ]
+    },
+    {
+      "case": "00007",
+      "split": "test",
+      "ct": {
+        "path": "data/ct_volumes/00007/ct.nii.gz",
+        "bytes": 35291442,
+        "sha256": "49e0265407a51c68dd55c93c90799b20a7cf1cdaecae1621286bb6f72df32328",
+        "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00007/labelmap.nii.gz",
+        "bytes": 509737,
+        "sha256": "a2e7d571797495954f38d2771f068a4bfe5eb4c2e9d11c4ab2e2a6477ab2b31c",
+        "source_relative_path": "sim_data/00007/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00007/labelmap_parts/abdomenct1k_Case_00007_part_551.nii.gz",
+          "bytes": 219827,
+          "sha256": "b071aaa0462fa6c055c11ece65bd098d6f7eb3db1fac077ab5868c750f4363ef",
+          "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00007/labelmap_parts/abdomenct1k_Case_00007_part_552.nii.gz",
+          "bytes": 135175,
+          "sha256": "6556cda54b0b37db78432f24d24937006aed54341fdf185dc48b004a01ac4df7",
+          "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00007/labelmap_parts/abdomenct1k_Case_00007_part_553.nii.gz",
+          "bytes": 177690,
+          "sha256": "4d548c80d27a4f955d42b940a205dbe291723a4416e333446aab922734557a33",
+          "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00007/labelmap_parts/abdomenct1k_Case_00007_part_554.nii.gz",
+          "bytes": 146164,
+          "sha256": "1a1ececd4b2d1d483081fbdaac215514faeddbcf1524588b19f0fb4ee55f747d",
+          "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00007/labelmap_parts/abdomenct1k_Case_00007_part_555.nii.gz",
+          "bytes": 114530,
+          "sha256": "774dbc6d7588952f6662563cfda95e4f85650a684e01cb62c220cc03329ebc58",
+          "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00007/labelmap_parts/abdomenct1k_Case_00007_part_556.nii.gz",
+          "bytes": 189296,
+          "sha256": "81dd7a7598ebfde62c35143fc19cd41bf8fa8aed10f5c8021afef0f83f94ff9d",
+          "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00007/labelmap_parts/abdomenct1k_Case_00007_part_557.nii.gz",
+          "bytes": 88199,
+          "sha256": "be0ccb4312f31e6dba6c8a3864d0e342a0f4350ef0fbda27cf316b60e0d021be",
+          "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00007/labelmap_parts/abdomenct1k_Case_00007_part_558.nii.gz",
+          "bytes": 88199,
+          "sha256": "be0ccb4312f31e6dba6c8a3864d0e342a0f4350ef0fbda27cf316b60e0d021be",
+          "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00007/labelmap_parts/abdomenct1k_Case_00007_part_559.nii.gz",
+          "bytes": 429351,
+          "sha256": "a7be50d83ed5c1d8f208252443369cffc6227920e0059fb03cb59c18991be67f",
+          "source_relative_path": "sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          77
+        ],
+        "spacing_mm": [
+          0.80859375,
+          0.80859375,
+          3.0
+        ],
+        "affine_ras": [
+          [
+            0.80859375,
+            0.0,
+            0.0,
+            -413.19140625
+          ],
+          [
+            0.0,
+            0.80859375,
+            0.0,
+            -413.19140625
+          ],
+          [
+            0.0,
+            0.0,
+            3.0,
+            -228.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": [
+        "data/ct_demo/gallbladder/sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_0000.nii.gz",
+        "data/ct_demo/gallbladder/sim_data/00007/input_ct_vol/fused_label.nii.gz",
+        "data/ct_demo/pancreas/sim_data/00007/input_ct_vol/abdomenct1k_Case_00007_0000.nii.gz",
+        "data/ct_demo/pancreas/sim_data/00007/input_ct_vol/fused_label.nii.gz"
+      ]
+    },
+    {
+      "case": "00018",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00018/ct.nii.gz",
+        "bytes": 316591067,
+        "sha256": "91eda4e0f18d486b90521788c9fd3007462e237b315dc05a0b3c1ff7c0e7c6dd",
+        "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00018/labelmap.nii.gz",
+        "bytes": 5533595,
+        "sha256": "9f04c7cfa0965e46ae7ff519b7e27f43743a9298ca620159bfdd4ba15a1f07f7",
+        "source_relative_path": "sim_data/00018/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00018/labelmap_parts/abdomenct1k_Case_00018_part_551.nii.gz",
+          "bytes": 1963803,
+          "sha256": "c5fd76fe9ce7812423d3ba46b2c8c097c16f85a5b23cefff6e2c7695defefae6",
+          "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00018/labelmap_parts/abdomenct1k_Case_00018_part_552.nii.gz",
+          "bytes": 1213802,
+          "sha256": "ae36ef691ab7a02fc9a1579dfa9505b1359076a61f4d5f5c892496980c90ab47",
+          "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00018/labelmap_parts/abdomenct1k_Case_00018_part_553.nii.gz",
+          "bytes": 1681964,
+          "sha256": "0624ededbdec2d6b93e55fef19e011fcfe6654b4a40789818246b2f23a0ae251",
+          "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00018/labelmap_parts/abdomenct1k_Case_00018_part_554.nii.gz",
+          "bytes": 1549104,
+          "sha256": "1fdcde422a88f81f4944dc0b0a9f5f51b22ac7d90c3facf4949dfbaab8e0216e",
+          "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00018/labelmap_parts/abdomenct1k_Case_00018_part_555.nii.gz",
+          "bytes": 1049876,
+          "sha256": "91e375044dac90f2ca8aace39c3d6f4fe704a5285bcc85a8400f6ac10069e647",
+          "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00018/labelmap_parts/abdomenct1k_Case_00018_part_556.nii.gz",
+          "bytes": 1783546,
+          "sha256": "64aa48930289ba681e57011ecbf7443f1c3f868e00023e2676a661d67caa100d",
+          "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00018/labelmap_parts/abdomenct1k_Case_00018_part_557.nii.gz",
+          "bytes": 861070,
+          "sha256": "b39196677e8908e5aa81a19713e7e5dab8ea5519e59c6eb0dc09675d4227a621",
+          "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00018/labelmap_parts/abdomenct1k_Case_00018_part_558.nii.gz",
+          "bytes": 766544,
+          "sha256": "bbcc162ee25c305d45f4b56ab3a6d5ffe1a725295e2b03b9322036a304397182",
+          "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00018/labelmap_parts/abdomenct1k_Case_00018_part_559.nii.gz",
+          "bytes": 4862342,
+          "sha256": "701ba7b6f3d0507e8758535062011a00f19c1ab4c34b0a4ab81f7d9c5027d808",
+          "source_relative_path": "sim_data/00018/input_ct_vol/abdomenct1k_Case_00018_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          670
+        ],
+        "spacing_mm": [
+          0.861328125,
+          0.861328125,
+          0.5
+        ],
+        "affine_ras": [
+          [
+            0.861328125,
+            0.0,
+            0.0,
+            -440.138671875
+          ],
+          [
+            0.0,
+            0.861328125,
+            0.0,
+            -440.138671875
+          ],
+          [
+            0.0,
+            0.0,
+            0.5,
+            -334.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00022",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00022/ct.nii.gz",
+        "bytes": 272516292,
+        "sha256": "90f1647439a42f3066322d5bda63cd532c5f948267ffbd388b35c6fbac441e25",
+        "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00022/labelmap.nii.gz",
+        "bytes": 4349214,
+        "sha256": "f57bc49b315a024daa6ec2500e68bcdd2df7c3b9ba34ce9900b5636eff6d352c",
+        "source_relative_path": "sim_data/00022/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00022/labelmap_parts/abdomenct1k_Case_00022_part_551.nii.gz",
+          "bytes": 1145287,
+          "sha256": "6d2efc80cde8c5f5413676edc8380fb166a899cd57f711dc672b13eabde0e4ac",
+          "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00022/labelmap_parts/abdomenct1k_Case_00022_part_552.nii.gz",
+          "bytes": 916317,
+          "sha256": "2406fdafc2425567a3704dcace6cc89d623e5f93cd8fb494b99841efef9acb75",
+          "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00022/labelmap_parts/abdomenct1k_Case_00022_part_553.nii.gz",
+          "bytes": 1551295,
+          "sha256": "4cfc246a737691913cf74730fabd3dd23b0b9e963853530c2875136b403120fb",
+          "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00022/labelmap_parts/abdomenct1k_Case_00022_part_554.nii.gz",
+          "bytes": 1641097,
+          "sha256": "53375947e020dab3463291deb86dff704233aec02e5f3998a6250912cb30a372",
+          "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00022/labelmap_parts/abdomenct1k_Case_00022_part_555.nii.gz",
+          "bytes": 730469,
+          "sha256": "4f6a6a9871a28cb786b676359a11ce5696a2d3d22c8a6a952b4fcc5e3c02c9ec",
+          "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00022/labelmap_parts/abdomenct1k_Case_00022_part_556.nii.gz",
+          "bytes": 1599165,
+          "sha256": "fdd3061c481505441e1267d76aec5972e7dee9c5873fe0477dbf41aa59e98665",
+          "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00022/labelmap_parts/abdomenct1k_Case_00022_part_557.nii.gz",
+          "bytes": 632705,
+          "sha256": "808e6ba0abee7347f51333a5c44fe525bbd3bc2f67cf9a91a51a7091d368385f",
+          "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00022/labelmap_parts/abdomenct1k_Case_00022_part_558.nii.gz",
+          "bytes": 632705,
+          "sha256": "808e6ba0abee7347f51333a5c44fe525bbd3bc2f67cf9a91a51a7091d368385f",
+          "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00022/labelmap_parts/abdomenct1k_Case_00022_part_559.nii.gz",
+          "bytes": 3818738,
+          "sha256": "e8157fc47a34781f53c3114976b02b4d3d6e890a87299fdb8e2c623b5fe0441c",
+          "source_relative_path": "sim_data/00022/input_ct_vol/abdomenct1k_Case_00022_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          553
+        ],
+        "spacing_mm": [
+          0.7734375,
+          0.7734375,
+          0.5
+        ],
+        "affine_ras": [
+          [
+            0.7734375,
+            0.0,
+            0.0,
+            -395.2265625
+          ],
+          [
+            0.0,
+            0.7734375,
+            0.0,
+            -395.2265625
+          ],
+          [
+            0.0,
+            0.0,
+            0.5,
+            -276.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00026",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00026/ct.nii.gz",
+        "bytes": 38067411,
+        "sha256": "127f93409651ebb41d59f0f36e374d3f50345f16765d81456779df7808735e3e",
+        "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00026/labelmap.nii.gz",
+        "bytes": 679307,
+        "sha256": "07dc8ae755e98e747eb636ede22de0b66f0112e3b18038be456c5d8a599d32c1",
+        "source_relative_path": "sim_data/00026/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00026/labelmap_parts/abdomenct1k_Case_00026_part_551.nii.gz",
+          "bytes": 296461,
+          "sha256": "5caec25f4979ddc5ad3d6ff19f2a6030adb20893f4e2243e9f5d939eb8c2b818",
+          "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00026/labelmap_parts/abdomenct1k_Case_00026_part_552.nii.gz",
+          "bytes": 146057,
+          "sha256": "eed73e2855bc298d7808ba55690be0506837e62007016573c4be6b88b6bd8e30",
+          "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00026/labelmap_parts/abdomenct1k_Case_00026_part_553.nii.gz",
+          "bytes": 187504,
+          "sha256": "34e2f4db53b586e45a9c0ed3426b32f917bda776aace839a9412c740a534a848",
+          "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00026/labelmap_parts/abdomenct1k_Case_00026_part_554.nii.gz",
+          "bytes": 181810,
+          "sha256": "6f6b1824f7bb31df790f1505e512c83b98687bff5b4969d3659974e9477d6500",
+          "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00026/labelmap_parts/abdomenct1k_Case_00026_part_555.nii.gz",
+          "bytes": 121370,
+          "sha256": "ee34d8ede13334087ae7cb5bbe2d47fbbcb57fc782995920f8871f3256be68eb",
+          "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00026/labelmap_parts/abdomenct1k_Case_00026_part_556.nii.gz",
+          "bytes": 220152,
+          "sha256": "6ea97c706d60972dfbb3d22badcd74a33ce6785b3d959a68280fc6a7e864efea",
+          "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00026/labelmap_parts/abdomenct1k_Case_00026_part_557.nii.gz",
+          "bytes": 91632,
+          "sha256": "a9913348b88a95d5554ee23a8aa7100d0bfa8f8dfbd46d3a97ff961c90e03728",
+          "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00026/labelmap_parts/abdomenct1k_Case_00026_part_558.nii.gz",
+          "bytes": 91632,
+          "sha256": "a9913348b88a95d5554ee23a8aa7100d0bfa8f8dfbd46d3a97ff961c90e03728",
+          "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00026/labelmap_parts/abdomenct1k_Case_00026_part_559.nii.gz",
+          "bytes": 581561,
+          "sha256": "e09e5f9ce79fcf8ef19dff1fd76c6b547a510a9dc6f756019328fa8d7cbcc596",
+          "source_relative_path": "sim_data/00026/input_ct_vol/abdomenct1k_Case_00026_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          80
+        ],
+        "spacing_mm": [
+          0.822265625,
+          0.822265625,
+          3.0
+        ],
+        "affine_ras": [
+          [
+            0.822265625,
+            0.0,
+            0.0,
+            -420.177734375
+          ],
+          [
+            0.0,
+            0.822265625,
+            0.0,
+            -420.177734375
+          ],
+          [
+            0.0,
+            0.0,
+            3.0,
+            -237.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00030",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00030/ct.nii.gz",
+        "bytes": 118532404,
+        "sha256": "9ae656835330dea6536f26b97330b63ef00bd3a6b5fe0902191f75f14be2fb5b",
+        "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00030/labelmap.nii.gz",
+        "bytes": 2055345,
+        "sha256": "584e0346ab66da57ef9c8252ad3636fc2cf3f684a98cc57c2b52a1ec6a9bda27",
+        "source_relative_path": "sim_data/00030/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00030/labelmap_parts/abdomenct1k_Case_00030_part_551.nii.gz",
+          "bytes": 885238,
+          "sha256": "ee25c24b01936c62f5560a185f6ed0b12713be6adb294605ef9559779f11fb8d",
+          "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00030/labelmap_parts/abdomenct1k_Case_00030_part_552.nii.gz",
+          "bytes": 431508,
+          "sha256": "9f957d0108be0f501f4a5cb22da11f7e0ef1ed3759ff0d9f2729d86822b3c0cd",
+          "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00030/labelmap_parts/abdomenct1k_Case_00030_part_553.nii.gz",
+          "bytes": 583922,
+          "sha256": "8ff55a2aa19a8bacea35d5d37465aa310294f1a5a145513ad42824401d1c8074",
+          "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00030/labelmap_parts/abdomenct1k_Case_00030_part_554.nii.gz",
+          "bytes": 430544,
+          "sha256": "26364cad9949f6fd6f8bace7d9ba40a52b01750387b7741b198edba72fd057bd",
+          "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00030/labelmap_parts/abdomenct1k_Case_00030_part_555.nii.gz",
+          "bytes": 405332,
+          "sha256": "e2ac38085de97ba0b55f8972e0d797be8c187f1983738843625cb3ba3323ad24",
+          "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00030/labelmap_parts/abdomenct1k_Case_00030_part_556.nii.gz",
+          "bytes": 635450,
+          "sha256": "e86aac9cab7347fb755aeddbbdc7373384dfda030b87d6ff5f96d81bb28a91be",
+          "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00030/labelmap_parts/abdomenct1k_Case_00030_part_557.nii.gz",
+          "bytes": 267793,
+          "sha256": "d7a27b5d42b6ce4917dc80c199bb226acfca0494075656eb6fc8fe86058a3da9",
+          "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00030/labelmap_parts/abdomenct1k_Case_00030_part_558.nii.gz",
+          "bytes": 267793,
+          "sha256": "d7a27b5d42b6ce4917dc80c199bb226acfca0494075656eb6fc8fe86058a3da9",
+          "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00030/labelmap_parts/abdomenct1k_Case_00030_part_559.nii.gz",
+          "bytes": 1720320,
+          "sha256": "d7e932497b64cb8a78a9d52573764a3f3b399f892fe15429634e17420d11bc0d",
+          "source_relative_path": "sim_data/00030/input_ct_vol/abdomenct1k_Case_00030_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          234
+        ],
+        "spacing_mm": [
+          0.69921875,
+          0.69921875,
+          1.0
+        ],
+        "affine_ras": [
+          [
+            0.69921875,
+            0.0,
+            0.0,
+            -357.30078125
+          ],
+          [
+            0.0,
+            0.69921875,
+            0.0,
+            -357.30078125
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -233.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00033",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00033/ct.nii.gz",
+        "bytes": 23723520,
+        "sha256": "6307bab1007d92552e098416ba654c56f4023c27555f3ba7ee1695e416834a13",
+        "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00033/labelmap.nii.gz",
+        "bytes": 463956,
+        "sha256": "922576ad109ce62d5cb191db1f545aaabb565a3ab42ac6ca39528966e1c69611",
+        "source_relative_path": "sim_data/00033/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00033/labelmap_parts/abdomenct1k_Case_00033_part_551.nii.gz",
+          "bytes": 187268,
+          "sha256": "48434427ef636490af953b5c0bbdc214e3488ca28d82e8546fa0354bc7ca1e85",
+          "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00033/labelmap_parts/abdomenct1k_Case_00033_part_552.nii.gz",
+          "bytes": 91266,
+          "sha256": "1d197c59de954ae7aad157ee4cb0be90a4fbedca4a0c943ac71478d2b72f3017",
+          "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00033/labelmap_parts/abdomenct1k_Case_00033_part_553.nii.gz",
+          "bytes": 159590,
+          "sha256": "51fb6cfd16a1e7544f0a4c6ac7ff21648c74b1e402e56cd75a1b12b9d66b95a7",
+          "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00033/labelmap_parts/abdomenct1k_Case_00033_part_554.nii.gz",
+          "bytes": 104305,
+          "sha256": "c272f81668b92dde3ff6d831d956d7ef0fbb1e1d90db275e47225836a6592aa6",
+          "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00033/labelmap_parts/abdomenct1k_Case_00033_part_555.nii.gz",
+          "bytes": 82915,
+          "sha256": "b8e3c30635f3ec1c960802dae4e232e8238df75efe72159a0da29d655f6cc60f",
+          "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00033/labelmap_parts/abdomenct1k_Case_00033_part_556.nii.gz",
+          "bytes": 158773,
+          "sha256": "0aacf62d0c7dfa13141b8362b34c3b5431c0ec26bec73cfcdf572146df1e574e",
+          "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00033/labelmap_parts/abdomenct1k_Case_00033_part_557.nii.gz",
+          "bytes": 58471,
+          "sha256": "13be323aa37ef995d342676abb6614718266501d51f559f7fe807679870f1194",
+          "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00033/labelmap_parts/abdomenct1k_Case_00033_part_558.nii.gz",
+          "bytes": 58471,
+          "sha256": "13be323aa37ef995d342676abb6614718266501d51f559f7fe807679870f1194",
+          "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00033/labelmap_parts/abdomenct1k_Case_00033_part_559.nii.gz",
+          "bytes": 370571,
+          "sha256": "07f9ca5934dbaf56f4de11fd6d4b193121a8dc92eb209b9b790996c84f8bbcda",
+          "source_relative_path": "sim_data/00033/input_ct_vol/abdomenct1k_Case_00033_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          51
+        ],
+        "spacing_mm": [
+          0.865234375,
+          0.865234375,
+          5.0
+        ],
+        "affine_ras": [
+          [
+            0.865234375,
+            0.0,
+            0.0,
+            -442.134765625
+          ],
+          [
+            0.0,
+            0.865234375,
+            0.0,
+            -442.134765625
+          ],
+          [
+            0.0,
+            0.0,
+            5.0,
+            -250.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00037",
+      "split": "test",
+      "ct": {
+        "path": "data/ct_volumes/00037/ct.nii.gz",
+        "bytes": 56685324,
+        "sha256": "b8465b1a9cb0b0441d913d9dc2f93bc38e4700a8a2822f6309876ac3c23f0a7c",
+        "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00037/labelmap.nii.gz",
+        "bytes": 966405,
+        "sha256": "bcb990aa352440c596f7b98eaacc0e69c4f64be076bc4f13d7a9f4553d47317a",
+        "source_relative_path": "sim_data/00037/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00037/labelmap_parts/abdomenct1k_Case_00037_part_551.nii.gz",
+          "bytes": 459271,
+          "sha256": "ce74324b4b9d255d12cfaf74ecadd0d82f7f683df75b6365c9631f7973a5ac48",
+          "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00037/labelmap_parts/abdomenct1k_Case_00037_part_552.nii.gz",
+          "bytes": 208272,
+          "sha256": "af5aa7d3335a61daa6013537ab89651ac7ed48502c3690a072ff86da6565afb6",
+          "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00037/labelmap_parts/abdomenct1k_Case_00037_part_553.nii.gz",
+          "bytes": 301270,
+          "sha256": "5857928bace0049027521456deb959d029872227377845f171bba5a82d9ed2bb",
+          "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00037/labelmap_parts/abdomenct1k_Case_00037_part_554.nii.gz",
+          "bytes": 229191,
+          "sha256": "bb446278ca4ba7b03662fa7cebf97d30a26cfcb9d856ae1b0e7fc0cced587c94",
+          "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00037/labelmap_parts/abdomenct1k_Case_00037_part_555.nii.gz",
+          "bytes": 212112,
+          "sha256": "10f24b3ffc30221d363d7605466a964fab4c8cf9585724b486c0eee79dbee31c",
+          "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00037/labelmap_parts/abdomenct1k_Case_00037_part_556.nii.gz",
+          "bytes": 305561,
+          "sha256": "5a0a668901491f6f4e77fbec788c072cf0f790f6cca9a5c00e9c40e835a475ef",
+          "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00037/labelmap_parts/abdomenct1k_Case_00037_part_557.nii.gz",
+          "bytes": 129389,
+          "sha256": "6a9cda5ea9c6a2deac5b5eee83b47e731055a210d0768e192cfc56460d6fdd17",
+          "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00037/labelmap_parts/abdomenct1k_Case_00037_part_558.nii.gz",
+          "bytes": 129389,
+          "sha256": "6a9cda5ea9c6a2deac5b5eee83b47e731055a210d0768e192cfc56460d6fdd17",
+          "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00037/labelmap_parts/abdomenct1k_Case_00037_part_559.nii.gz",
+          "bytes": 791635,
+          "sha256": "6b1bba6264cf9c24299561b663b75420e935e0af1d3574bce94a0bb7d0046b16",
+          "source_relative_path": "sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          113
+        ],
+        "spacing_mm": [
+          0.7421875,
+          0.7421875,
+          2.0
+        ],
+        "affine_ras": [
+          [
+            0.7421875,
+            0.0,
+            0.0,
+            -379.2578125
+          ],
+          [
+            0.0,
+            0.7421875,
+            0.0,
+            -379.2578125
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            -224.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": [
+        "data/ct_demo/gallbladder/sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_0000.nii.gz",
+        "data/ct_demo/gallbladder/sim_data/00037/input_ct_vol/fused_label.nii.gz",
+        "data/ct_demo/pancreas/sim_data/00037/input_ct_vol/abdomenct1k_Case_00037_0000.nii.gz",
+        "data/ct_demo/pancreas/sim_data/00037/input_ct_vol/fused_label.nii.gz"
+      ]
+    },
+    {
+      "case": "00039",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00039/ct.nii.gz",
+        "bytes": 155349600,
+        "sha256": "5619e1a57003df6be553c7808cf5fbd2dd18a627eac1ac392ca787b084185a14",
+        "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00039/labelmap.nii.gz",
+        "bytes": 2873367,
+        "sha256": "5a49c467bc7c6578fe40fa5b731a542d4c0b70f7cf1fbeb1ea8552647b14f27e",
+        "source_relative_path": "sim_data/00039/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00039/labelmap_parts/abdomenct1k_Case_00039_part_551.nii.gz",
+          "bytes": 1211040,
+          "sha256": "8be2e249b99ee9d9a642570ad37fb17532a354e9f481ffd09621faa96b46880c",
+          "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00039/labelmap_parts/abdomenct1k_Case_00039_part_552.nii.gz",
+          "bytes": 561071,
+          "sha256": "10e21380ea5b9c8a9639a693b9e950a862fd15c97d54da52b69cdfbe221bf375",
+          "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00039/labelmap_parts/abdomenct1k_Case_00039_part_553.nii.gz",
+          "bytes": 918428,
+          "sha256": "86147a32199fb91a0f46da4abe2ced3627bedb333ebc7ce31561cc0ee49c2e25",
+          "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00039/labelmap_parts/abdomenct1k_Case_00039_part_554.nii.gz",
+          "bytes": 654916,
+          "sha256": "8312abe4e27ead5f5baae2bef1b9debdd6e5ef6894126f1515c43e755c31306e",
+          "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00039/labelmap_parts/abdomenct1k_Case_00039_part_555.nii.gz",
+          "bytes": 477729,
+          "sha256": "7a4f5b272041f2fcaa63f5498f9982addb9ecce5906dada046bf4346d37379e4",
+          "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00039/labelmap_parts/abdomenct1k_Case_00039_part_556.nii.gz",
+          "bytes": 991601,
+          "sha256": "123a55cb55a4900ce600f9d7ca82226d3ba12898ea827c4a7750c5e1e24d8406",
+          "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00039/labelmap_parts/abdomenct1k_Case_00039_part_557.nii.gz",
+          "bytes": 369292,
+          "sha256": "3f1a75705653d05fea69aadfee4f8811189e6465821f885006d2b3d52b6574d7",
+          "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00039/labelmap_parts/abdomenct1k_Case_00039_part_558.nii.gz",
+          "bytes": 347868,
+          "sha256": "531562ef6611b3962a2cc70771a01957944f5e9b8c2d5e6f8bf29b0089a08f31",
+          "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00039/labelmap_parts/abdomenct1k_Case_00039_part_559.nii.gz",
+          "bytes": 2304274,
+          "sha256": "cbc5fe474f0ab58f19e1e7fa116c9368f5c1fcea8f4530c82454c63552252ab3",
+          "source_relative_path": "sim_data/00039/input_ct_vol/abdomenct1k_Case_00039_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          304
+        ],
+        "spacing_mm": [
+          0.80859375,
+          0.80859375,
+          1.0
+        ],
+        "affine_ras": [
+          [
+            0.80859375,
+            0.0,
+            0.0,
+            -413.19140625
+          ],
+          [
+            0.0,
+            0.80859375,
+            0.0,
+            -413.19140625
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -303.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00040",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00040/ct.nii.gz",
+        "bytes": 161055086,
+        "sha256": "9e1d19c8c0d459135ca374805e35b86cffee44a9b11c393d9729cecf7b6213a8",
+        "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00040/labelmap.nii.gz",
+        "bytes": 2467284,
+        "sha256": "852a1769ace61b9848e824b64a11b2b144492eb7b1041c3199cc723815277c94",
+        "source_relative_path": "sim_data/00040/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00040/labelmap_parts/abdomenct1k_Case_00040_part_551.nii.gz",
+          "bytes": 1046720,
+          "sha256": "b827842d6a7ff75575f727df77d712a1e0bc1680fb93367c73d11d32586cd687",
+          "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00040/labelmap_parts/abdomenct1k_Case_00040_part_552.nii.gz",
+          "bytes": 614263,
+          "sha256": "9715f0930f67189e574c45353e857d9ec8bd4c838faa53fde94442cc86ab56f0",
+          "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00040/labelmap_parts/abdomenct1k_Case_00040_part_553.nii.gz",
+          "bytes": 807135,
+          "sha256": "4a58fd5065ca8772aff64c147522e75a656d5a936072ace292112430dc4745e0",
+          "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00040/labelmap_parts/abdomenct1k_Case_00040_part_554.nii.gz",
+          "bytes": 630407,
+          "sha256": "bc7f6ee578c85001a808226f8630ff1a03bbee1e68572d6d2f8645cea5ee7f5e",
+          "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00040/labelmap_parts/abdomenct1k_Case_00040_part_555.nii.gz",
+          "bytes": 433616,
+          "sha256": "1b121cc082e3593d7db424fb8cb62818b1b41df3dabd94bc58bc9044d26c7d9c",
+          "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00040/labelmap_parts/abdomenct1k_Case_00040_part_556.nii.gz",
+          "bytes": 879173,
+          "sha256": "7f476550088b50f7213c6b0b2feb827d9ee3974cee051234fbe5ecc26a05b08a",
+          "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00040/labelmap_parts/abdomenct1k_Case_00040_part_557.nii.gz",
+          "bytes": 371896,
+          "sha256": "24f16d0fee693ac4f1852a1364ceaeac43cafa659ba34305523cc479b09d94d7",
+          "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00040/labelmap_parts/abdomenct1k_Case_00040_part_558.nii.gz",
+          "bytes": 371896,
+          "sha256": "24f16d0fee693ac4f1852a1364ceaeac43cafa659ba34305523cc479b09d94d7",
+          "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00040/labelmap_parts/abdomenct1k_Case_00040_part_559.nii.gz",
+          "bytes": 1995265,
+          "sha256": "07c1a9d8bf6ae52eb0713e3b69d84622139016201b00675142ca4d38167c15a5",
+          "source_relative_path": "sim_data/00040/input_ct_vol/abdomenct1k_Case_00040_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          325
+        ],
+        "spacing_mm": [
+          0.703125,
+          0.703125,
+          0.5
+        ],
+        "affine_ras": [
+          [
+            0.703125,
+            0.0,
+            0.0,
+            -359.296875
+          ],
+          [
+            0.0,
+            0.703125,
+            0.0,
+            -359.296875
+          ],
+          [
+            0.0,
+            0.0,
+            0.5,
+            -162.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00043",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00043/ct.nii.gz",
+        "bytes": 295407983,
+        "sha256": "68d7678e0486b239ae0fdd5d331f3f16c3fa0a26f9c6a91ec29da4d477e198ec",
+        "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00043/labelmap.nii.gz",
+        "bytes": 4975697,
+        "sha256": "fbc925944a4fe2d1c78d7ed3d22dd05998024710b0b2aea0b299fec3599d1ff6",
+        "source_relative_path": "sim_data/00043/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00043/labelmap_parts/abdomenct1k_Case_00043_part_551.nii.gz",
+          "bytes": 1680680,
+          "sha256": "b976be7bf6385ddd18dff2aa11067e76e4f8dedfdeea75dc228be70b9f6258a2",
+          "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00043/labelmap_parts/abdomenct1k_Case_00043_part_552.nii.gz",
+          "bytes": 959913,
+          "sha256": "117966f1e9b215212dfa38f39799db492d5fc450315de5c046ca197bac86b947",
+          "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00043/labelmap_parts/abdomenct1k_Case_00043_part_553.nii.gz",
+          "bytes": 1635238,
+          "sha256": "a83e97febe3bfe78cab65658b49c6cf3f24dd6435b0d3bb8ec83158697d18f80",
+          "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00043/labelmap_parts/abdomenct1k_Case_00043_part_554.nii.gz",
+          "bytes": 1803767,
+          "sha256": "9a5e1710d435b5b4cf2e499cb883c1ed51853e3d3dc29d87b2da4cb6e34d2dd3",
+          "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00043/labelmap_parts/abdomenct1k_Case_00043_part_555.nii.gz",
+          "bytes": 799822,
+          "sha256": "ceee3a9fb04bb3f21656011de421336c4b719204f387d401c034b8566b6d44b4",
+          "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00043/labelmap_parts/abdomenct1k_Case_00043_part_556.nii.gz",
+          "bytes": 1713043,
+          "sha256": "658c2bb2bb9cfc0980b85427dab64830dfa0cbc87167295c3aa241960ccbb679",
+          "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00043/labelmap_parts/abdomenct1k_Case_00043_part_557.nii.gz",
+          "bytes": 762712,
+          "sha256": "3f7e5d40ba7df3f4cb8d5fba939213798d5dad3be44400a1a6fca526f505f452",
+          "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00043/labelmap_parts/abdomenct1k_Case_00043_part_558.nii.gz",
+          "bytes": 725369,
+          "sha256": "c9ac8706efc40094eff0af34652a733e5ba976d65e27fad89a69dd172b3b5512",
+          "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00043/labelmap_parts/abdomenct1k_Case_00043_part_559.nii.gz",
+          "bytes": 4028694,
+          "sha256": "e2362c04e456e5365dc3b49e3f5ff97e20a46de70d307612e8756e6ccf2b3425",
+          "source_relative_path": "sim_data/00043/input_ct_vol/abdomenct1k_Case_00043_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          634
+        ],
+        "spacing_mm": [
+          0.837890625,
+          0.837890625,
+          0.5
+        ],
+        "affine_ras": [
+          [
+            0.837890625,
+            0.0,
+            0.0,
+            -428.162109375
+          ],
+          [
+            0.0,
+            0.837890625,
+            0.0,
+            -428.162109375
+          ],
+          [
+            0.0,
+            0.0,
+            0.5,
+            -316.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00044",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00044/ct.nii.gz",
+        "bytes": 128401852,
+        "sha256": "71476494d386326401bc2bfdec6f3475aa6406e44b9510138703f6ffb48442a1",
+        "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00044/labelmap.nii.gz",
+        "bytes": 2181419,
+        "sha256": "aa9f407de7acf937e284f6875d9c031fee7b35c738159dcd2e74c59ee170ec62",
+        "source_relative_path": "sim_data/00044/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00044/labelmap_parts/abdomenct1k_Case_00044_part_551.nii.gz",
+          "bytes": 905378,
+          "sha256": "8a2eb85128b4d3418eabac67c756a5a6e78581caf635fd8b56c8dd4d0a0d6333",
+          "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00044/labelmap_parts/abdomenct1k_Case_00044_part_552.nii.gz",
+          "bytes": 480165,
+          "sha256": "b37da473b15ec0cf90da3038a27faec13bc0625507d282bd3095b43a5f228636",
+          "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00044/labelmap_parts/abdomenct1k_Case_00044_part_553.nii.gz",
+          "bytes": 740423,
+          "sha256": "892110fb0849b21eaaa203106307d7eb4ddf234f593aa7d4a36d0d9bea9beab4",
+          "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00044/labelmap_parts/abdomenct1k_Case_00044_part_554.nii.gz",
+          "bytes": 572731,
+          "sha256": "bc8a91c6487d2fb052ff3519d04fe896bfd084010066bf1ad2fbc44a39351d6f",
+          "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00044/labelmap_parts/abdomenct1k_Case_00044_part_555.nii.gz",
+          "bytes": 434680,
+          "sha256": "9188b97d334b5b49411e8b82b0f9443c3cc1ec3d8fe69019fef3c8d7468340a3",
+          "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00044/labelmap_parts/abdomenct1k_Case_00044_part_556.nii.gz",
+          "bytes": 743447,
+          "sha256": "6d2d244c1de6826020d085b5effc8794e9f55134a504a3cee6fe812c5d8006ef",
+          "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00044/labelmap_parts/abdomenct1k_Case_00044_part_557.nii.gz",
+          "bytes": 313549,
+          "sha256": "8d1387c5ea6e6ea24887881d7e4e263cda35855efb9b447e24798efee764f55a",
+          "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00044/labelmap_parts/abdomenct1k_Case_00044_part_558.nii.gz",
+          "bytes": 313549,
+          "sha256": "8d1387c5ea6e6ea24887881d7e4e263cda35855efb9b447e24798efee764f55a",
+          "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00044/labelmap_parts/abdomenct1k_Case_00044_part_559.nii.gz",
+          "bytes": 1815792,
+          "sha256": "4dbb1787347630643f303409abfe4aa8fdb8700fa765e97174cd57221a561446",
+          "source_relative_path": "sim_data/00044/input_ct_vol/abdomenct1k_Case_00044_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          274
+        ],
+        "spacing_mm": [
+          0.80859375,
+          0.80859375,
+          1.0
+        ],
+        "affine_ras": [
+          [
+            0.80859375,
+            0.0,
+            0.0,
+            -413.19140625
+          ],
+          [
+            0.0,
+            0.80859375,
+            0.0,
+            -413.19140625
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -273.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00056",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00056/ct.nii.gz",
+        "bytes": 103417819,
+        "sha256": "0fc8192a8e5663d0e5bdeb8cb6c6b71fe33c5648b56a7047064c9b0f5827b180",
+        "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00056/labelmap.nii.gz",
+        "bytes": 1707190,
+        "sha256": "c3f993bbb0f04e651c59863c8c5a989c8ad767f849e5cd651b0ba52278daf13a",
+        "source_relative_path": "sim_data/00056/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00056/labelmap_parts/abdomenct1k_Case_00056_part_551.nii.gz",
+          "bytes": 740228,
+          "sha256": "0570341e28fd25660c84a67dcf2967c80c28c1cd8f3c464c423afdd19c3303cd",
+          "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00056/labelmap_parts/abdomenct1k_Case_00056_part_552.nii.gz",
+          "bytes": 349387,
+          "sha256": "9d33593e4f71676e4b9902874a57baeb73a768388f180ded55e1d5dec4059994",
+          "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00056/labelmap_parts/abdomenct1k_Case_00056_part_553.nii.gz",
+          "bytes": 400072,
+          "sha256": "be74e0f3be1ec54b4cc81023b7ddecf42327dcdd52e54de5241b2f606c3b09fa",
+          "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00056/labelmap_parts/abdomenct1k_Case_00056_part_554.nii.gz",
+          "bytes": 472500,
+          "sha256": "30eec5aec73a977a439f0f97a240ae030297dc7e4334b1e430d18a72c5762a60",
+          "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00056/labelmap_parts/abdomenct1k_Case_00056_part_555.nii.gz",
+          "bytes": 310176,
+          "sha256": "e6fb932c4917435765c98f6b767c5feec47892b63b94062d269c81f357afd449",
+          "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00056/labelmap_parts/abdomenct1k_Case_00056_part_556.nii.gz",
+          "bytes": 498076,
+          "sha256": "c65b5e4ebf4723fbcec656a97843aa65cce27dc97f2899b918d0674b072fc335",
+          "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00056/labelmap_parts/abdomenct1k_Case_00056_part_557.nii.gz",
+          "bytes": 223341,
+          "sha256": "bb2c059979a46d62b8a44bcdbc5e965bb7d58999b31386243fd58d2352a07596",
+          "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00056/labelmap_parts/abdomenct1k_Case_00056_part_558.nii.gz",
+          "bytes": 223194,
+          "sha256": "d8fbcfab5a78994a6a8a72621a8ddc77130e85979851b419f0455dd8e2a70c1d",
+          "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00056/labelmap_parts/abdomenct1k_Case_00056_part_559.nii.gz",
+          "bytes": 1492048,
+          "sha256": "744366ced8888c1f8aa184513877c5a7f215c70132845d9401e46e0db71dc480",
+          "source_relative_path": "sim_data/00056/input_ct_vol/abdomenct1k_Case_00056_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          195
+        ],
+        "spacing_mm": [
+          0.70703125,
+          0.70703125,
+          1.5
+        ],
+        "affine_ras": [
+          [
+            0.70703125,
+            0.0,
+            0.0,
+            -361.29296875
+          ],
+          [
+            0.0,
+            0.70703125,
+            0.0,
+            -361.29296875
+          ],
+          [
+            0.0,
+            0.0,
+            1.5,
+            -291.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00060",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00060/ct.nii.gz",
+        "bytes": 49374270,
+        "sha256": "d669dcaaed546e1c9bb7ffca72619e838de73e17ed2d172d2e5dd79d94668078",
+        "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00060/labelmap.nii.gz",
+        "bytes": 878959,
+        "sha256": "d88463e1a6cc52e547eca99ef61b5aa8279b00290bf3e39f36780fb14b71aeef",
+        "source_relative_path": "sim_data/00060/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00060/labelmap_parts/abdomenct1k_Case_00060_part_551.nii.gz",
+          "bytes": 396885,
+          "sha256": "ce66afdfe00fc97c8f776533cb2116e2610ce6d8921f0151ff098f013c588c23",
+          "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00060/labelmap_parts/abdomenct1k_Case_00060_part_552.nii.gz",
+          "bytes": 212979,
+          "sha256": "e3f00ef951a527394546df11524ba566e5490c09262014ab0ab0b1243d89696f",
+          "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00060/labelmap_parts/abdomenct1k_Case_00060_part_553.nii.gz",
+          "bytes": 275964,
+          "sha256": "d2c1055e4a6834b04c3af5dead5441e38c1915920da35ba713818c026da61545",
+          "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00060/labelmap_parts/abdomenct1k_Case_00060_part_554.nii.gz",
+          "bytes": 335405,
+          "sha256": "4c43e1ece3af0db82e36c70e62bd893a928fabd812d8acc41b4b4263bf975f36",
+          "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00060/labelmap_parts/abdomenct1k_Case_00060_part_555.nii.gz",
+          "bytes": 180721,
+          "sha256": "8b813a5f9cb81ffafad5eb789d03346da502233635943fa9a29746e6d7eda499",
+          "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00060/labelmap_parts/abdomenct1k_Case_00060_part_556.nii.gz",
+          "bytes": 322265,
+          "sha256": "dbaab4ffad22331f869e1f9ddc90579d32152fa1c1f9cbfc4230935c3c1b78ef",
+          "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00060/labelmap_parts/abdomenct1k_Case_00060_part_557.nii.gz",
+          "bytes": 138538,
+          "sha256": "817a51f3d6c931b22b8a85f72b605d8675910f1634b620bd971a170a47dc0645",
+          "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00060/labelmap_parts/abdomenct1k_Case_00060_part_558.nii.gz",
+          "bytes": 138538,
+          "sha256": "817a51f3d6c931b22b8a85f72b605d8675910f1634b620bd971a170a47dc0645",
+          "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00060/labelmap_parts/abdomenct1k_Case_00060_part_559.nii.gz",
+          "bytes": 757019,
+          "sha256": "283aac442bd9d6fdb331861af5d80f7d412b32c943c0596ceb2ad41906a1fdbb",
+          "source_relative_path": "sim_data/00060/input_ct_vol/abdomenct1k_Case_00060_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          121
+        ],
+        "spacing_mm": [
+          0.7421879768371582,
+          0.7421879768371582,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.7421879768371582,
+            0.0,
+            0.0,
+            -379.258056640625
+          ],
+          [
+            0.0,
+            0.7421879768371582,
+            0.0,
+            -379.258056640625
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            -300.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00080",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00080/ct.nii.gz",
+        "bytes": 32502186,
+        "sha256": "44a690052ec59924b74cb15beb5eba01d19dae3eb5103da6f6da3aaa031e2dc0",
+        "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00080/labelmap.nii.gz",
+        "bytes": 841498,
+        "sha256": "b085d02b6a0a8c3a8ba51ff27378c3a301e0e072c92b5d343dfdeba223355fee",
+        "source_relative_path": "sim_data/00080/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00080/labelmap_parts/abdomenct1k_Case_00080_part_551.nii.gz",
+          "bytes": 371446,
+          "sha256": "d789e00c1f7d9b78583eac06059737095fd19c5c76a048044a159f739df99a57",
+          "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00080/labelmap_parts/abdomenct1k_Case_00080_part_552.nii.gz",
+          "bytes": 172939,
+          "sha256": "6ad6cf141bf654cc284dc9a27e9acedf3b308b39836097586781044f86a0c247",
+          "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00080/labelmap_parts/abdomenct1k_Case_00080_part_553.nii.gz",
+          "bytes": 268619,
+          "sha256": "32f49216506d550796d7b54ddee8d02a154f31f87af023adad5956d8a0b3d177",
+          "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00080/labelmap_parts/abdomenct1k_Case_00080_part_554.nii.gz",
+          "bytes": 202155,
+          "sha256": "f3bc5b40a86a86a0b5f130b4cc412dbe1acb2845865899be0167f62600df1881",
+          "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00080/labelmap_parts/abdomenct1k_Case_00080_part_555.nii.gz",
+          "bytes": 150502,
+          "sha256": "f50d04cd37ad36ba77ef7c6b474ddab2499eaa3bccef83af685a6d68fd4eab75",
+          "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00080/labelmap_parts/abdomenct1k_Case_00080_part_556.nii.gz",
+          "bytes": 277865,
+          "sha256": "1516554b3a82f107b8272f0a0378f3e08dcf144e7ea4b7a79ef804573256acf5",
+          "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00080/labelmap_parts/abdomenct1k_Case_00080_part_557.nii.gz",
+          "bytes": 106515,
+          "sha256": "0f4ce6e0e7a4b87ea3378ec19f9f97409a1d13f782c8d4ada51558504e3280fe",
+          "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00080/labelmap_parts/abdomenct1k_Case_00080_part_558.nii.gz",
+          "bytes": 106515,
+          "sha256": "0f4ce6e0e7a4b87ea3378ec19f9f97409a1d13f782c8d4ada51558504e3280fe",
+          "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00080/labelmap_parts/abdomenct1k_Case_00080_part_559.nii.gz",
+          "bytes": 689310,
+          "sha256": "eee18ff7c525d531107d67eb7ebd3b21774b1313d2b34de163a14d7b4aa5946e",
+          "source_relative_path": "sim_data/00080/input_ct_vol/abdomenct1k_Case_00080_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          93
+        ],
+        "spacing_mm": [
+          0.6777340173721313,
+          0.6777340173721313,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.6777340173721313,
+            0.0,
+            0.0,
+            -176.62208557128906
+          ],
+          [
+            0.0,
+            0.6777340173721313,
+            0.0,
+            -178.82208251953125
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            -453.75
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00090",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00090/ct.nii.gz",
+        "bytes": 29993282,
+        "sha256": "1b09f4a92c08875943ee67be6b6792145ccff2058a5f25c75ea7222284f60e37",
+        "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00090/labelmap.nii.gz",
+        "bytes": 730759,
+        "sha256": "d7360a177170aea05e5ae0798954eac7cdef37136e226909731de83f248b284f",
+        "source_relative_path": "sim_data/00090/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00090/labelmap_parts/abdomenct1k_Case_00090_part_551.nii.gz",
+          "bytes": 352195,
+          "sha256": "2c529d5ed02663ab790e33947aa54c86e11e43b9832a208422acda6979cd3ce5",
+          "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00090/labelmap_parts/abdomenct1k_Case_00090_part_552.nii.gz",
+          "bytes": 158783,
+          "sha256": "7acc55b69c957c2d9e023be7c073d5658dffe2cbdd46202c47de46603dedb596",
+          "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00090/labelmap_parts/abdomenct1k_Case_00090_part_553.nii.gz",
+          "bytes": 233051,
+          "sha256": "33e312fb053afe90bc48ea3c2587f934d4d7fddba250cafb92c61d741fb76b39",
+          "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00090/labelmap_parts/abdomenct1k_Case_00090_part_554.nii.gz",
+          "bytes": 180557,
+          "sha256": "f7571fd944a73fa00e903164e5cdb3adfa531321db810583691be71409b7c5db",
+          "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00090/labelmap_parts/abdomenct1k_Case_00090_part_555.nii.gz",
+          "bytes": 155153,
+          "sha256": "fe186de14b25a37ce1a0e01fd88753183e656bd5e769781a818c766f75ef659c",
+          "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00090/labelmap_parts/abdomenct1k_Case_00090_part_556.nii.gz",
+          "bytes": 241389,
+          "sha256": "62d4fd927bc7db1878f70c85edfe46394476d809f0f76c512d8c504f8f8d4d21",
+          "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00090/labelmap_parts/abdomenct1k_Case_00090_part_557.nii.gz",
+          "bytes": 99640,
+          "sha256": "02b34876cb4d769285284616e02dd6792aa9269c4205b6febdb3a79deee2580c",
+          "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00090/labelmap_parts/abdomenct1k_Case_00090_part_558.nii.gz",
+          "bytes": 99640,
+          "sha256": "02b34876cb4d769285284616e02dd6792aa9269c4205b6febdb3a79deee2580c",
+          "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00090/labelmap_parts/abdomenct1k_Case_00090_part_559.nii.gz",
+          "bytes": 605595,
+          "sha256": "6d9e0d761ed934d5db609dd03fb0b818695fd4443ee1fcd3ba9a734503005b7a",
+          "source_relative_path": "sim_data/00090/input_ct_vol/abdomenct1k_Case_00090_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          87
+        ],
+        "spacing_mm": [
+          0.7324219942092896,
+          0.7324219942092896,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.7324219942092896,
+            0.0,
+            0.0,
+            -374.26763916015625
+          ],
+          [
+            0.0,
+            0.7324219942092896,
+            0.0,
+            -374.26763916015625
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00091",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00091/ct.nii.gz",
+        "bytes": 29786699,
+        "sha256": "10e00f260b0a4043c4ae56078237caa5d9de561ce59b146bcaf77e628681a5b5",
+        "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00091/labelmap.nii.gz",
+        "bytes": 718221,
+        "sha256": "971ca77ef37563977293c6e21f88294a1febd62ccf7d614af19a12df7ee23e11",
+        "source_relative_path": "sim_data/00091/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00091/labelmap_parts/abdomenct1k_Case_00091_part_551.nii.gz",
+          "bytes": 313559,
+          "sha256": "695a404ba15e2574646e53f1b7123bcd048cb7564bcdd332e211422035c987dd",
+          "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00091/labelmap_parts/abdomenct1k_Case_00091_part_552.nii.gz",
+          "bytes": 156192,
+          "sha256": "3f94f1eeab02d4d02dae347fedb8691fc866394ca617b64b6003d548f3e9ec05",
+          "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00091/labelmap_parts/abdomenct1k_Case_00091_part_553.nii.gz",
+          "bytes": 241337,
+          "sha256": "a9760ef1305310fad387ce109095199a58e0fab5ec9410898d32b1df6b9e4ec9",
+          "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00091/labelmap_parts/abdomenct1k_Case_00091_part_554.nii.gz",
+          "bytes": 161778,
+          "sha256": "9999326f38f7d907eb8c2ffa3a4d6fa5776a7d7620a64fdf21f194253cfd8b7b",
+          "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00091/labelmap_parts/abdomenct1k_Case_00091_part_555.nii.gz",
+          "bytes": 156969,
+          "sha256": "2da7e7ad47df1cbeaa35d08c49c9538399c0225b3ee0c583c3bc77f5791e0f43",
+          "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00091/labelmap_parts/abdomenct1k_Case_00091_part_556.nii.gz",
+          "bytes": 241735,
+          "sha256": "24eb38ca1a90cb4879b382e1c1c82bbf57eadb6a09b9451180c802f063febb98",
+          "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00091/labelmap_parts/abdomenct1k_Case_00091_part_557.nii.gz",
+          "bytes": 97354,
+          "sha256": "7ca873a7c8c359e910bb1399b4ea5583d906baa6fa3641c201406df60f59f3bb",
+          "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00091/labelmap_parts/abdomenct1k_Case_00091_part_558.nii.gz",
+          "bytes": 97354,
+          "sha256": "7ca873a7c8c359e910bb1399b4ea5583d906baa6fa3641c201406df60f59f3bb",
+          "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00091/labelmap_parts/abdomenct1k_Case_00091_part_559.nii.gz",
+          "bytes": 585909,
+          "sha256": "8b7c727a5e0de2079905f03ea4eb95ec4899c805f8d35a0c12d14ad2e864e4ac",
+          "source_relative_path": "sim_data/00091/input_ct_vol/abdomenct1k_Case_00091_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          85
+        ],
+        "spacing_mm": [
+          0.7734379768371582,
+          0.7734379768371582,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.7734379768371582,
+            0.0,
+            0.0,
+            -395.226806640625
+          ],
+          [
+            0.0,
+            0.7734379768371582,
+            0.0,
+            -395.226806640625
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00092",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00092/ct.nii.gz",
+        "bytes": 29200686,
+        "sha256": "9f15836c45002ea648fc1b83bf88dc7f6a286e1bb8987ea5b7d18eaa4f3b0f1e",
+        "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00092/labelmap.nii.gz",
+        "bytes": 661341,
+        "sha256": "a1c6e1746a916794ed8311254987e848fdc86690069100a6efec9162201cd7bc",
+        "source_relative_path": "sim_data/00092/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00092/labelmap_parts/abdomenct1k_Case_00092_part_551.nii.gz",
+          "bytes": 302607,
+          "sha256": "fc8ea38708df00f973605e1bb3c583a2fd3489f0f38bedac5694a562e1d54853",
+          "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00092/labelmap_parts/abdomenct1k_Case_00092_part_552.nii.gz",
+          "bytes": 162554,
+          "sha256": "9a7f386fcf94e824a74d70d5e829d404479886df57652830235ed9d22925e63c",
+          "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00092/labelmap_parts/abdomenct1k_Case_00092_part_553.nii.gz",
+          "bytes": 222068,
+          "sha256": "41b30c9b34c9dbfb35b9dbcd779d4fa77ee491383bb1aed68f4495274e44ebe6",
+          "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00092/labelmap_parts/abdomenct1k_Case_00092_part_554.nii.gz",
+          "bytes": 161970,
+          "sha256": "0da97276c460666bda07dfdbd4b92f6ac8f885b9ea9bbb712f04ede31630ea6c",
+          "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00092/labelmap_parts/abdomenct1k_Case_00092_part_555.nii.gz",
+          "bytes": 135164,
+          "sha256": "c0a984cf4914812f80b1e33a537c2aedc1b3f5e20ed14c477148953b0c8c2ea0",
+          "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00092/labelmap_parts/abdomenct1k_Case_00092_part_556.nii.gz",
+          "bytes": 245389,
+          "sha256": "9c5d355f942590cdce1675ed1f80f08407526b174c0d7ed182eefc8c0f670ad2",
+          "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00092/labelmap_parts/abdomenct1k_Case_00092_part_557.nii.gz",
+          "bytes": 99642,
+          "sha256": "ff615fe02616d5606de932558cae053901185c74a9d4f37dd111883c0b58bbeb",
+          "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00092/labelmap_parts/abdomenct1k_Case_00092_part_558.nii.gz",
+          "bytes": 99642,
+          "sha256": "ff615fe02616d5606de932558cae053901185c74a9d4f37dd111883c0b58bbeb",
+          "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00092/labelmap_parts/abdomenct1k_Case_00092_part_559.nii.gz",
+          "bytes": 535224,
+          "sha256": "955204f91b7cf9c8b654a0e6cdc06ee511aa6ae2fab54fae22845dee75ee9e1d",
+          "source_relative_path": "sim_data/00092/input_ct_vol/abdomenct1k_Case_00092_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          87
+        ],
+        "spacing_mm": [
+          0.6738280057907104,
+          0.6738280057907104,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.6738280057907104,
+            0.0,
+            0.0,
+            -344.32611083984375
+          ],
+          [
+            0.0,
+            0.6738280057907104,
+            0.0,
+            -344.32611083984375
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00093",
+      "split": "test",
+      "ct": {
+        "path": "data/ct_volumes/00093/ct.nii.gz",
+        "bytes": 29574984,
+        "sha256": "b948d27fb2ea691559b704f9e9229c249fb07db0b7ec91c3a116095f5b1882f5",
+        "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00093/labelmap.nii.gz",
+        "bytes": 653623,
+        "sha256": "a00b45e2df3a58171c336369393b80dd3575a9be33150e067add022fa8ec77fb",
+        "source_relative_path": "sim_data/00093/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00093/labelmap_parts/abdomenct1k_Case_00093_part_551.nii.gz",
+          "bytes": 309602,
+          "sha256": "8cc27c947bb98730708cf681ea1d0e6dac96efcc011d7065a4eaba91a92e0876",
+          "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00093/labelmap_parts/abdomenct1k_Case_00093_part_552.nii.gz",
+          "bytes": 149474,
+          "sha256": "776fd9e7596f44e2fa2a161ed1f5dd3f1192365876ef2bd0dfbc04506d2bf3da",
+          "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00093/labelmap_parts/abdomenct1k_Case_00093_part_553.nii.gz",
+          "bytes": 195566,
+          "sha256": "ec0f5502adbfbe42043789bac89c058b61cf36d3ee6ea995d7f466a65889aaa0",
+          "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00093/labelmap_parts/abdomenct1k_Case_00093_part_554.nii.gz",
+          "bytes": 162954,
+          "sha256": "f609baa93db0e84026ceaa90e24a1b2a81d45060eee03f0146af118093c37454",
+          "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00093/labelmap_parts/abdomenct1k_Case_00093_part_555.nii.gz",
+          "bytes": 126245,
+          "sha256": "64dd891fc6e18a1a006d82632180ceb8e8a1d7f2c4e47129f9ffcec8fc867b6e",
+          "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00093/labelmap_parts/abdomenct1k_Case_00093_part_556.nii.gz",
+          "bytes": 218331,
+          "sha256": "550154b6e9b09715464d741cc2e0a2ca655fc66d764e870dd2693501a2f08147",
+          "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00093/labelmap_parts/abdomenct1k_Case_00093_part_557.nii.gz",
+          "bytes": 97358,
+          "sha256": "30001484a9966759e5c8503e740be0f34b7a7230c4674189b55613cd9f246700",
+          "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00093/labelmap_parts/abdomenct1k_Case_00093_part_558.nii.gz",
+          "bytes": 97358,
+          "sha256": "30001484a9966759e5c8503e740be0f34b7a7230c4674189b55613cd9f246700",
+          "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00093/labelmap_parts/abdomenct1k_Case_00093_part_559.nii.gz",
+          "bytes": 541069,
+          "sha256": "afe2347729d05c61e46de82011d771885830bd77235738387eb18ce07ae88da1",
+          "source_relative_path": "sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          85
+        ],
+        "spacing_mm": [
+          0.8789060115814209,
+          0.8789060115814209,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.8789060115814209,
+            0.0,
+            0.0,
+            -449.1209716796875
+          ],
+          [
+            0.0,
+            0.8789060115814209,
+            0.0,
+            -449.1209716796875
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": [
+        "data/ct_demo/gallbladder/sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_0000.nii.gz",
+        "data/ct_demo/gallbladder/sim_data/00093/input_ct_vol/fused_label.nii.gz",
+        "data/ct_demo/pancreas/sim_data/00093/input_ct_vol/abdomenct1k_Case_00093_0000.nii.gz",
+        "data/ct_demo/pancreas/sim_data/00093/input_ct_vol/fused_label.nii.gz"
+      ]
+    },
+    {
+      "case": "00094",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00094/ct.nii.gz",
+        "bytes": 30592751,
+        "sha256": "745cb94d49fa316ffbd948b04066451f320f7b129465e6c2d2151e3000f65fb2",
+        "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00094/labelmap.nii.gz",
+        "bytes": 690003,
+        "sha256": "04ac93b716d3a151e524db2661339760a10ec549a4f6ca23ea18c7db5b3503f7",
+        "source_relative_path": "sim_data/00094/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00094/labelmap_parts/abdomenct1k_Case_00094_part_551.nii.gz",
+          "bytes": 325448,
+          "sha256": "02d751921a0229b51349c8e98ae672c6d50f70834118a12dd3df2f54405a3b5d",
+          "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00094/labelmap_parts/abdomenct1k_Case_00094_part_552.nii.gz",
+          "bytes": 154224,
+          "sha256": "63c6c74023a13bd2c485710cf39133be05b0cb5e99319394e194e7ac07796e43",
+          "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00094/labelmap_parts/abdomenct1k_Case_00094_part_553.nii.gz",
+          "bytes": 190629,
+          "sha256": "144c32c0127ef6f7f34f945827d93362e87fbd1159859109261f7b511024bd78",
+          "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00094/labelmap_parts/abdomenct1k_Case_00094_part_554.nii.gz",
+          "bytes": 184416,
+          "sha256": "8464278f755ae843091c055da7b1711cb03a0e222d594e0967ac5e12e7dff94b",
+          "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00094/labelmap_parts/abdomenct1k_Case_00094_part_555.nii.gz",
+          "bytes": 141801,
+          "sha256": "cc187f9a37b84d62e0b88ad83a18c4ba1454c0151bae0d5212d94f3b189dcd92",
+          "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00094/labelmap_parts/abdomenct1k_Case_00094_part_556.nii.gz",
+          "bytes": 238136,
+          "sha256": "56301058d19782c726bd467561b3c47beaf445fb6ac0aab53a60acddf829e58b",
+          "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00094/labelmap_parts/abdomenct1k_Case_00094_part_557.nii.gz",
+          "bytes": 115559,
+          "sha256": "1f81491851e5f24d407f809c9000cbc19aa4e2a9bba32786d46de060084c2890",
+          "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00094/labelmap_parts/abdomenct1k_Case_00094_part_558.nii.gz",
+          "bytes": 106501,
+          "sha256": "92c75bda298134c89d397f7dfd5147c79b2645f66913f2d783600e3ba93214c2",
+          "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00094/labelmap_parts/abdomenct1k_Case_00094_part_559.nii.gz",
+          "bytes": 597213,
+          "sha256": "5fe0a813d9ae9e5dcac68f8d9b6deeceb7376ae0ec52fc9fa028ca96104ace8e",
+          "source_relative_path": "sim_data/00094/input_ct_vol/abdomenct1k_Case_00094_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          93
+        ],
+        "spacing_mm": [
+          0.8632810115814209,
+          0.8632810115814209,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.8632810115814209,
+            0.0,
+            0.0,
+            -441.1365966796875
+          ],
+          [
+            0.0,
+            0.8632810115814209,
+            0.0,
+            -441.1365966796875
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00095",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00095/ct.nii.gz",
+        "bytes": 37438186,
+        "sha256": "83b40c3702373a1b43ce07803f117b35099239ec9241c500cda708fc2a843d5c",
+        "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00095/labelmap.nii.gz",
+        "bytes": 902805,
+        "sha256": "682355754e85ed30b421e89b2c8976e2b3f105e87ef7519785ea76e2f82aa29b",
+        "source_relative_path": "sim_data/00095/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00095/labelmap_parts/abdomenct1k_Case_00095_part_551.nii.gz",
+          "bytes": 407009,
+          "sha256": "d307f59e2be8878b8af8bb0a50c7d6ed98eaa10f16dacd40663918392ad70a4b",
+          "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00095/labelmap_parts/abdomenct1k_Case_00095_part_552.nii.gz",
+          "bytes": 195904,
+          "sha256": "45ec7d53e5ae2a7e7e0b576814eec7ac14c819cad8676cbaef06e369dd131890",
+          "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00095/labelmap_parts/abdomenct1k_Case_00095_part_553.nii.gz",
+          "bytes": 276619,
+          "sha256": "2b23f85b1b49a2b1a5e420fe98214ac4420d5fbddc1b6fef14869e2831c8650e",
+          "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00095/labelmap_parts/abdomenct1k_Case_00095_part_554.nii.gz",
+          "bytes": 214099,
+          "sha256": "7690967eba4a1b34363133a2f687772f55f82daa6ed062edc9becc44a1078e98",
+          "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00095/labelmap_parts/abdomenct1k_Case_00095_part_555.nii.gz",
+          "bytes": 192722,
+          "sha256": "32734e4452f991136203163de841f828d80e3d566d2aaca46cca23a0095c8e1e",
+          "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00095/labelmap_parts/abdomenct1k_Case_00095_part_556.nii.gz",
+          "bytes": 285544,
+          "sha256": "e77d1a3e709228df38b84a517c9bc6f676d1250f756d0de33bc3f6613571cf59",
+          "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00095/labelmap_parts/abdomenct1k_Case_00095_part_557.nii.gz",
+          "bytes": 120337,
+          "sha256": "e24feb4eead555224f2760cabbdb7fa7cde1edc4190cfc286b08820b84ebac80",
+          "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00095/labelmap_parts/abdomenct1k_Case_00095_part_558.nii.gz",
+          "bytes": 120230,
+          "sha256": "5140332e08b1410d907b08717f07c6492aad961fdef4383274f1e2b7f6aec8cb",
+          "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00095/labelmap_parts/abdomenct1k_Case_00095_part_559.nii.gz",
+          "bytes": 747220,
+          "sha256": "3cf0c384c982a80ade480bb99d7248d708ab0a4a6ed8ba1fb0e0f31c6e7320e9",
+          "source_relative_path": "sim_data/00095/input_ct_vol/abdomenct1k_Case_00095_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          105
+        ],
+        "spacing_mm": [
+          0.7949219942092896,
+          0.7949219942092896,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.7949219942092896,
+            0.0,
+            0.0,
+            -406.20513916015625
+          ],
+          [
+            0.0,
+            0.7949219942092896,
+            0.0,
+            -406.20513916015625
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00096",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00096/ct.nii.gz",
+        "bytes": 26512170,
+        "sha256": "e7d0abcc179bc4a8658ebd98cc84a58d7f8aa17be057a5ef2a25ffbc47ff04b5",
+        "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00096/labelmap.nii.gz",
+        "bytes": 629024,
+        "sha256": "fe89a0b1f59d160b911fee9f9ebc231d16788b9c088555de0887630b36293e40",
+        "source_relative_path": "sim_data/00096/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00096/labelmap_parts/abdomenct1k_Case_00096_part_551.nii.gz",
+          "bytes": 309018,
+          "sha256": "744693e2471a33c655713b2e02f078bd91b490e97de6617b49651d5b078783ca",
+          "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00096/labelmap_parts/abdomenct1k_Case_00096_part_552.nii.gz",
+          "bytes": 141275,
+          "sha256": "0c15d1d98cdab047c848779ce1c0616107140f428e86152e6e2b49abcd530de7",
+          "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00096/labelmap_parts/abdomenct1k_Case_00096_part_553.nii.gz",
+          "bytes": 219711,
+          "sha256": "d385abdf85cb7b3b05722901ab35671918894e914799cb2306dce0bef3fc269b",
+          "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00096/labelmap_parts/abdomenct1k_Case_00096_part_554.nii.gz",
+          "bytes": 152219,
+          "sha256": "5453c16c152cf08a298cc1311a2fb5a378ad40c4ab63e9d6dfafef375f7fff36",
+          "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00096/labelmap_parts/abdomenct1k_Case_00096_part_555.nii.gz",
+          "bytes": 118988,
+          "sha256": "9505463dc6e028ecddf5666d7100711924df9259b4c03020bdf092a47ea9ba7f",
+          "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00096/labelmap_parts/abdomenct1k_Case_00096_part_556.nii.gz",
+          "bytes": 224638,
+          "sha256": "8576df54b9b436a4d689b027082733d6ff53b2f6bb1dd54ffe4f43c294a85611",
+          "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00096/labelmap_parts/abdomenct1k_Case_00096_part_557.nii.gz",
+          "bytes": 85910,
+          "sha256": "a53fa2b0a888433ff0f8447bc953fe57cd4320bced8a2acbeaf15a6470d090bd",
+          "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00096/labelmap_parts/abdomenct1k_Case_00096_part_558.nii.gz",
+          "bytes": 85910,
+          "sha256": "a53fa2b0a888433ff0f8447bc953fe57cd4320bced8a2acbeaf15a6470d090bd",
+          "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00096/labelmap_parts/abdomenct1k_Case_00096_part_559.nii.gz",
+          "bytes": 504034,
+          "sha256": "e7a65a5a4fb3cffa287472f700c9d8dfe7a182c43260c30fe7d9d382f39e753e",
+          "source_relative_path": "sim_data/00096/input_ct_vol/abdomenct1k_Case_00096_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          75
+        ],
+        "spacing_mm": [
+          0.7011719942092896,
+          0.7011719942092896,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.7011719942092896,
+            0.0,
+            0.0,
+            -358.29888916015625
+          ],
+          [
+            0.0,
+            0.7011719942092896,
+            0.0,
+            -358.29888916015625
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00098",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00098/ct.nii.gz",
+        "bytes": 32145375,
+        "sha256": "a47bf5a0db1ba15bdd32d70dea6eb4671b43438d79a3992c3171c1faabc1e1a5",
+        "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00098/labelmap.nii.gz",
+        "bytes": 709159,
+        "sha256": "108f26a93a4ec02e73c586cf33075823ce35ac6c28408f4a510522d742310a18",
+        "source_relative_path": "sim_data/00098/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00098/labelmap_parts/abdomenct1k_Case_00098_part_551.nii.gz",
+          "bytes": 331768,
+          "sha256": "341338bbf64a773b39d6aff35c4d9c43b90acc8b716a16501ef8a25bc3692e33",
+          "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00098/labelmap_parts/abdomenct1k_Case_00098_part_552.nii.gz",
+          "bytes": 156861,
+          "sha256": "10c2397539e682bd76c3807a8ba5b7752476bf50205f73756afcf4ab505ab2f0",
+          "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00098/labelmap_parts/abdomenct1k_Case_00098_part_553.nii.gz",
+          "bytes": 220124,
+          "sha256": "186429000951b5a44fc295e464840eb4bfb6a3d17b887e02bd1fbc3c98a0b57b",
+          "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00098/labelmap_parts/abdomenct1k_Case_00098_part_554.nii.gz",
+          "bytes": 149761,
+          "sha256": "1a99f70d5b79468e2fb121c5100db8fc34908f8705ce8fe1571e6e9407986068",
+          "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00098/labelmap_parts/abdomenct1k_Case_00098_part_555.nii.gz",
+          "bytes": 152357,
+          "sha256": "229715d9ad035f2e4d5b34610f5de7bc98985be90a44f043a85cb320dc58848d",
+          "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00098/labelmap_parts/abdomenct1k_Case_00098_part_556.nii.gz",
+          "bytes": 238827,
+          "sha256": "f20b0f7e069015f8b431a4c77ead025204967dea12db062e6b1d23e72061f40d",
+          "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00098/labelmap_parts/abdomenct1k_Case_00098_part_557.nii.gz",
+          "bytes": 106501,
+          "sha256": "3b8677f7533ada04e3ac6ec54390b4dc7c5b15a3eb5d02ccf1f6ffe7ffce3456",
+          "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00098/labelmap_parts/abdomenct1k_Case_00098_part_558.nii.gz",
+          "bytes": 106501,
+          "sha256": "3b8677f7533ada04e3ac6ec54390b4dc7c5b15a3eb5d02ccf1f6ffe7ffce3456",
+          "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00098/labelmap_parts/abdomenct1k_Case_00098_part_559.nii.gz",
+          "bytes": 571864,
+          "sha256": "17cc9e359b2dcfd8b54108694db46255ff30de60a78ab004ea6b67ffde2b0899",
+          "source_relative_path": "sim_data/00098/input_ct_vol/abdomenct1k_Case_00098_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          93
+        ],
+        "spacing_mm": [
+          0.8945310115814209,
+          0.8945310115814209,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.8945310115814209,
+            0.0,
+            0.0,
+            -457.1053466796875
+          ],
+          [
+            0.0,
+            0.8945310115814209,
+            0.0,
+            -457.1053466796875
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    },
+    {
+      "case": "00100",
+      "split": "train",
+      "ct": {
+        "path": "data/ct_volumes/00100/ct.nii.gz",
+        "bytes": 36413871,
+        "sha256": "c279c3ad64a57e288b7b2caf9e1734080a887dee29b47fb60d6c13e9542d3a84",
+        "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_0000.nii.gz"
+      },
+      "labelmap": {
+        "path": "data/ct_volumes/00100/labelmap.nii.gz",
+        "bytes": 895319,
+        "sha256": "ca4dad1b36458380ea53820d2da67b576ca11da8483071aea42993de8dbda627",
+        "source_relative_path": "sim_data/00100/input_ct_vol/fused_label.nii.gz"
+      },
+      "labelmap_parts": [
+        {
+          "path": "data/ct_volumes/00100/labelmap_parts/abdomenct1k_Case_00100_part_551.nii.gz",
+          "bytes": 370078,
+          "sha256": "e877bc0d17956162624d4d8cb8fbd591259775184f65f8c781d6be3182e10633",
+          "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_part_551.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00100/labelmap_parts/abdomenct1k_Case_00100_part_552.nii.gz",
+          "bytes": 182170,
+          "sha256": "1b4e002778c97df4fb87b722b010ccb617e100264c5cf557f4ef062872753de2",
+          "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_part_552.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00100/labelmap_parts/abdomenct1k_Case_00100_part_553.nii.gz",
+          "bytes": 268355,
+          "sha256": "91ccea85ac5d51072f3efc424bcd6325bcbcb4bfa187da650033ea8da3120686",
+          "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_part_553.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00100/labelmap_parts/abdomenct1k_Case_00100_part_554.nii.gz",
+          "bytes": 210629,
+          "sha256": "de4326464229fd8301c1f36019ccc5f4af6bb752f097b32d3b30c982f4dd8be8",
+          "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_part_554.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00100/labelmap_parts/abdomenct1k_Case_00100_part_555.nii.gz",
+          "bytes": 175181,
+          "sha256": "700b7c000de620cf78f488b77754257e66dee3ded9949b3707663931dfc1e776",
+          "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_part_555.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00100/labelmap_parts/abdomenct1k_Case_00100_part_556.nii.gz",
+          "bytes": 282823,
+          "sha256": "ac392797a640d50adf50f4170b35cb3c091de4f8fb70ef5613d029e0ecbc803e",
+          "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_part_556.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00100/labelmap_parts/abdomenct1k_Case_00100_part_557.nii.gz",
+          "bytes": 117945,
+          "sha256": "67f5dca6662e3c248d408167606922535c7b72514e17954d9fb5fe12c1220b5b",
+          "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_part_557.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00100/labelmap_parts/abdomenct1k_Case_00100_part_558.nii.gz",
+          "bytes": 117945,
+          "sha256": "67f5dca6662e3c248d408167606922535c7b72514e17954d9fb5fe12c1220b5b",
+          "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_part_558.nii.gz"
+        },
+        {
+          "path": "data/ct_volumes/00100/labelmap_parts/abdomenct1k_Case_00100_part_559.nii.gz",
+          "bytes": 770119,
+          "sha256": "4a5630c383592090c120a1be23b678a464847b278f25969afd687a5fd5d20e32",
+          "source_relative_path": "sim_data/00100/input_ct_vol/abdomenct1k_Case_00100_part_559.nii.gz"
+        }
+      ],
+      "geometry": {
+        "shape": [
+          512,
+          512,
+          103
+        ],
+        "spacing_mm": [
+          0.8222659826278687,
+          0.8222659826278687,
+          2.5
+        ],
+        "affine_ras": [
+          [
+            0.8222659826278687,
+            0.0,
+            0.0,
+            -420.17791748046875
+          ],
+          [
+            0.0,
+            0.8222659826278687,
+            0.0,
+            -420.17791748046875
+          ],
+          [
+            0.0,
+            0.0,
+            2.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "axis_codes": [
+          "R",
+          "A",
+          "S"
+        ],
+        "ct_label_max_affine_difference": 0.0,
+        "all_part_grids_match": true,
+        "ct_voxels_finite": true,
+        "label_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "identical_existing_demo_files": []
+    }
+  ],
+  "summary": {
+    "patients": 24,
+    "train_patients": 20,
+    "test_patients": 4,
+    "ct_volumes": 24,
+    "fused_labelmaps": 24,
+    "part_labelmaps": 210,
+    "files": 258,
+    "bytes": 2341892917,
+    "geometry_checks_passed": true,
+    "copy_hashes_passed": true
+  }
+}

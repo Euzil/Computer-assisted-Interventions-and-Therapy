@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sonograph-wm"
+version = "0.1.0"
+description = "Scene-graph world modeling for robotic ultrasound navigation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.5", "numpy>=1.26,<3", "scipy>=1.15", "h5py>=3.12",
+  "PyYAML>=6", "nibabel>=5.3", "Pillow>=10", "Flask>=3.1", "flask-cors>=5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.urls]
+"Project page" = "https://noseefood.github.io/us-sonograph-wm/"
+"Paper" = "https://arxiv.org/abs/2609.32837"
+
+[tool.setuptools.packages.find]
+include = ["sonograph*"]
+
+[tool.setuptools.package-data]
+"sonograph.visualization" = ["static/**/*", "*.obj"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+

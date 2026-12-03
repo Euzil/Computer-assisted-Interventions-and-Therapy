@@ -1,0 +1,136 @@
+{
+  "schema": "p4v3_observable_graph_schema_v1",
+  "version": "P4-v3.0",
+  "sg_source": "clean observable_graph",
+  "node_vocabulary": [
+    "organ_1",
+    "organ_2",
+    "organ_3",
+    "organ_4",
+    "organ_6",
+    "organ_7",
+    "spine"
+  ],
+  "node_vocabulary_size": 7,
+  "node_categorical_fields": [
+    "node_id",
+    "label"
+  ],
+  "node_continuous_fields": [
+    "component_count",
+    "bbox_norm.x",
+    "bbox_norm.y",
+    "bbox_norm.w",
+    "bbox_norm.h",
+    "centroid_norm.x",
+    "centroid_norm.y",
+    "area_ratio"
+  ],
+  "node_continuous_dim": 8,
+  "relation_vocabulary": [
+    "is adjacent to",
+    "is left of",
+    "is superficial to"
+  ],
+  "relation_vocabulary_size": 3,
+  "triplet_fields": [
+    "subject_node_slot",
+    "relation_type",
+    "object_node_slot"
+  ],
+  "pair_continuous_fields": [
+    "relative_dx",
+    "relative_depth",
+    "normalized_distance",
+    "adjacency_score"
+  ],
+  "pair_continuous_dim": 4,
+  "max_node_slots": 7,
+  "max_observed_nodes_per_graph": 7,
+  "max_triplets": 53,
+  "max_pairs": 21,
+  "max_goal_count": 22,
+  "pose_authoritative": "body-frame 4x4 SE(3)",
+  "pose_derived": "translation_xyz_mm + rotation6d_first_two_columns",
+  "action_authoritative": "4x4 local delta_next_T",
+  "action_network_fields": [
+    "dx_mm",
+    "dy_mm",
+    "dz_mm",
+    "rx_rad",
+    "ry_rad",
+    "rz_rad"
+  ],
+  "padding": {
+    "continuous": 0.0,
+    "pose_T": 0.0,
+    "frame_index": -1,
+    "node_id": -1,
+    "node_label": -1,
+    "triplet_index": -1,
+    "relation_type": -1,
+    "pair_index": -1
+  },
+  "masks": [
+    "history_valid_mask",
+    "future_valid_mask",
+    "node_valid_mask",
+    "triplet_valid_mask",
+    "pair_valid_mask",
+    "goal_sg_valid_mask"
+  ],
+  "goal_pose_present_in_cache": false,
+  "source_schema": "P3-v3 Clean Observable SG",
+  "capacity_policy": "derived from P4-v2; only Emax extended 51 to 53; never truncate",
+  "schema_change_from_p4v2": {
+    "Emax_old": 51,
+    "Emax_new": 53,
+    "reason": "P3-v3 observed maximum triplet count is 53",
+    "scene_graph_semantics_changed": false,
+    "truncation": false
+  },
+  "actual_observed": {
+    "node_vocabulary": [
+      "organ_1",
+      "organ_2",
+      "organ_3",
+      "organ_4",
+      "organ_6",
+      "organ_7",
+      "spine"
+    ],
+    "label_ids": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      14
+    ],
+    "node_label_mapping": {
+      "organ_1": 1,
+      "organ_2": 2,
+      "organ_3": 3,
+      "organ_4": 4,
+      "organ_6": 6,
+      "organ_7": 7,
+      "spine": 14
+    },
+    "relation_vocabulary": [
+      "is adjacent to",
+      "is left of",
+      "is superficial to"
+    ],
+    "relation_ids_under_reference_order": [
+      0,
+      1,
+      2
+    ],
+    "max_nodes_per_graph": 7,
+    "max_pairs_per_graph": 21,
+    "max_triplets_per_graph": 53,
+    "max_goal_tokens_per_case": 5,
+    "max_goal_nodes_per_graph": 6
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "architecture": "single unified Transformer encoder-decoder with shared SGEncoder and SG/Pose heads",
+  "d_model": 384,
+  "heads": 8,
+  "encoder_layers": 4,
+  "decoder_layers": 4,
+  "ffn_dim": 1536,
+  "dropout": 0.1,
+  "pre_layer_norm": true,
+  "history_length": 10,
+  "future_horizon": 10,
+  "node_count": 7,
+  "edge_capacity_Emax": 53,
+  "pair_count": 21,
+  "goal_capacity_Mmax": 22,
+  "relation_count": 3,
+  "label_count": 15,
+  "state_token": "fused SG + Body Pose",
+  "action_condition": "single current relative SE3 A_t",
+  "goal_condition": "3 valid Goal SG + 19 masked PAD slots",
+  "goal_pose_condition": false,
+  "goal_order_positional_embedding": false,
+  "output": "parallel future observable SG + future relative body pose",
+  "future_action_head": false,
+  "seed": 20260908,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0002,
+  "weight_decay": 0.01,
+  "batch_size": 256,
+  "epochs": 30,
+  "scheduler": "5% linear warmup + cosine annealing",
+  "gradient_clipping": 1.0,
+  "amp": true,
+  "lambda_sg": 1.0,
+  "lambda_pose": 1.0,
+  "relation_vocabulary": [
+    "is adjacent to",
+    "is left of",
+    "is superficial to"
+  ],
+  "source_P4_manifest": "data/pancreas_p4/PANCREAS_P4_DATASET_MANIFEST.json",
+  "source_P4_SHA256": "89c211559463128c4c6cb2a5617b184f102c2aaa366c605a09dcd2db115faace",
+  "from_scratch": true,
+  "p5v2_checkpoint_loaded": false,
+  "experiment_name": "pancreas_p5_v1_unified_joint_sg_pose_transformer",
+  "target_organ": "Pancreas",
+  "goal_valid_count_per_case": 3,
+  "goal_masked_pad_count_per_case": 19,
+  "goal_mask_consumed_by_transformer": true,
+  "authoritative_P4_dataset": "data/pancreas_p4",
+  "gallbladder_checkpoint_loaded": false,
+  "relative_translation_normalization": {
+    "fields": [
+      "dx_mm",
+      "dy_mm",
+      "dz_mm"
+    ],
+    "count": 307567,
+    "mean": [
+      -5.03410985246808,
+      -0.21794472818495536,
+      0.205259856966105
+    ],
+    "std": [
+      12.449700422346806,
+      9.1703504846809,
+      1.267082482466594
+    ],
+    "std_safe": [
+      12.449700422346806,
+      9.1703504846809,
+      1.267082482466594
+    ],
+    "min": [
+      -39.89803593922564,
+      -39.77523611908882,
+      -12.057362275477427
+    ],
+    "max": [
+      39.76056063411682,
+      39.61561087822126,
+      15.377942418508436
+    ],
+    "source": "Train future_relative_pose_T valid steps only"
+  },
+  "normalization_source": "data/pancreas_p4/PANCREAS_P4_NORMALIZATION.json"
+}

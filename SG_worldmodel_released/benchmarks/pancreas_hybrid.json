@@ -1,0 +1,307 @@
+{
+  "expected_episodes": 20,
+  "completed_episodes": 20,
+  "complete": true,
+  "successes": 17,
+  "success_rate": 0.85,
+  "status_counts": {
+    "SUCCESS": 17,
+    "MAX_EXECUTED_STEPS": 3
+  },
+  "by_case": {
+    "00001": {
+      "episodes": 5,
+      "successes": 5,
+      "status_counts": {
+        "SUCCESS": 5
+      }
+    },
+    "00007": {
+      "episodes": 5,
+      "successes": 5,
+      "status_counts": {
+        "SUCCESS": 5
+      }
+    },
+    "00037": {
+      "episodes": 5,
+      "successes": 2,
+      "status_counts": {
+        "SUCCESS": 2,
+        "MAX_EXECUTED_STEPS": 3
+      }
+    },
+    "00093": {
+      "episodes": 5,
+      "successes": 5,
+      "status_counts": {
+        "SUCCESS": 5
+      }
+    }
+  },
+  "total_executed_steps": 773,
+  "total_planning_steps": 773,
+  "episodes": [
+    {
+      "case": "00001",
+      "start_id": "00001_goal_radial_start_001",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 17,
+      "planning_steps": 17,
+      "actual_path_length_mm": 40.14706355119531,
+      "wall_seconds": 10.996000960000174,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 17
+    },
+    {
+      "case": "00001",
+      "start_id": "00001_goal_radial_start_007",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 15,
+      "planning_steps": 15,
+      "actual_path_length_mm": 43.52566767469245,
+      "wall_seconds": 7.837055316000033,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 15
+    },
+    {
+      "case": "00001",
+      "start_id": "00001_goal_radial_start_013",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 15,
+      "planning_steps": 15,
+      "actual_path_length_mm": 44.9846373292753,
+      "wall_seconds": 7.757255404000034,
+      "arrival": "stop",
+      "first_full_sg_match_step": 13,
+      "first_stop_rule_step": 15
+    },
+    {
+      "case": "00001",
+      "start_id": "00001_goal_radial_start_019",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 6,
+      "planning_steps": 6,
+      "actual_path_length_mm": 12.732530404724752,
+      "wall_seconds": 3.719290047000186,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 6
+    },
+    {
+      "case": "00001",
+      "start_id": "00001_goal_radial_start_025",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 15,
+      "planning_steps": 15,
+      "actual_path_length_mm": 35.627383838365965,
+      "wall_seconds": 9.111037039999928,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 15
+    },
+    {
+      "case": "00007",
+      "start_id": "00007_goal_radial_start_001",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 13,
+      "planning_steps": 13,
+      "actual_path_length_mm": 31.20492103365733,
+      "wall_seconds": 7.436471721000089,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 13
+    },
+    {
+      "case": "00007",
+      "start_id": "00007_goal_radial_start_007",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 42,
+      "planning_steps": 42,
+      "actual_path_length_mm": 122.01859415419626,
+      "wall_seconds": 23.345384751999973,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 42
+    },
+    {
+      "case": "00007",
+      "start_id": "00007_goal_radial_start_013",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 38,
+      "planning_steps": 38,
+      "actual_path_length_mm": 116.46237785304301,
+      "wall_seconds": 21.75486914699991,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 38
+    },
+    {
+      "case": "00007",
+      "start_id": "00007_goal_radial_start_019",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 14,
+      "planning_steps": 14,
+      "actual_path_length_mm": 43.81891999703092,
+      "wall_seconds": 8.20011277499998,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 14
+    },
+    {
+      "case": "00007",
+      "start_id": "00007_goal_radial_start_025",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 17,
+      "planning_steps": 17,
+      "actual_path_length_mm": 53.3330737844353,
+      "wall_seconds": 9.59246809299998,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 17
+    },
+    {
+      "case": "00037",
+      "start_id": "00037_goal_radial_start_001",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 11,
+      "planning_steps": 11,
+      "actual_path_length_mm": 21.46159000695303,
+      "wall_seconds": 5.978855930000009,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 11
+    },
+    {
+      "case": "00037",
+      "start_id": "00037_goal_radial_start_007",
+      "terminal_status": "MAX_EXECUTED_STEPS",
+      "success": false,
+      "executed_steps": 120,
+      "planning_steps": 120,
+      "actual_path_length_mm": 245.46347609757024,
+      "wall_seconds": 70.20272945399984,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": null
+    },
+    {
+      "case": "00037",
+      "start_id": "00037_goal_radial_start_013",
+      "terminal_status": "MAX_EXECUTED_STEPS",
+      "success": false,
+      "executed_steps": 120,
+      "planning_steps": 120,
+      "actual_path_length_mm": 229.43098493406376,
+      "wall_seconds": 64.58057917699989,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": null
+    },
+    {
+      "case": "00037",
+      "start_id": "00037_goal_radial_start_019",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 18,
+      "planning_steps": 18,
+      "actual_path_length_mm": 34.079557506867374,
+      "wall_seconds": 9.630373884999926,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 18
+    },
+    {
+      "case": "00037",
+      "start_id": "00037_goal_radial_start_025",
+      "terminal_status": "MAX_EXECUTED_STEPS",
+      "success": false,
+      "executed_steps": 120,
+      "planning_steps": 120,
+      "actual_path_length_mm": 284.6435162973696,
+      "wall_seconds": 63.39098866500012,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": null
+    },
+    {
+      "case": "00093",
+      "start_id": "00093_goal_radial_start_001",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 56,
+      "planning_steps": 56,
+      "actual_path_length_mm": 139.75501927129724,
+      "wall_seconds": 31.400158964999946,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 56
+    },
+    {
+      "case": "00093",
+      "start_id": "00093_goal_radial_start_007",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 15,
+      "planning_steps": 15,
+      "actual_path_length_mm": 43.062313900215365,
+      "wall_seconds": 8.402938767000023,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 15
+    },
+    {
+      "case": "00093",
+      "start_id": "00093_goal_radial_start_013",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 35,
+      "planning_steps": 35,
+      "actual_path_length_mm": 91.5755095166064,
+      "wall_seconds": 18.497954560999915,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 35
+    },
+    {
+      "case": "00093",
+      "start_id": "00093_goal_radial_start_019",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 26,
+      "planning_steps": 26,
+      "actual_path_length_mm": 79.96842945677014,
+      "wall_seconds": 14.44521454300002,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 26
+    },
+    {
+      "case": "00093",
+      "start_id": "00093_goal_radial_start_025",
+      "terminal_status": "SUCCESS",
+      "success": true,
+      "executed_steps": 60,
+      "planning_steps": 60,
+      "actual_path_length_mm": 175.48787331979247,
+      "wall_seconds": 32.12139952899997,
+      "arrival": "stop",
+      "first_full_sg_match_step": null,
+      "first_stop_rule_step": 60
+    }
+  ],
+  "full_sg_matched_episodes": 1
+}

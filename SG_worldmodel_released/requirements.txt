@@ -1,0 +1,2 @@
+# Install a PyTorch wheel suitable for your machine first.
+-e .

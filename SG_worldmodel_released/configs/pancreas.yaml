@@ -1,0 +1,70 @@
+organ: pancreas
+checkpoint: checkpoints/pancreas_final.pt
+checkpoint_sha256: abb342fe1af15a81e0a70c3fd5ce9e784c8035ed55ffb093a742885c1cefd6a6
+model_config: configs/pancreas/model_config.json
+normalization: configs/pancreas/normalization.json
+graph_schema: configs/pancreas/graph_schema.json
+action_prototypes: configs/pancreas/action_prototypes.json
+dataset: data/pancreas_p4
+ct_demo: data/ct_demo/pancreas
+smoke_input: data/ct_demo/pancreas/smoke_input.npz
+output_dir: outputs/pancreas
+training:
+  seed: 20260908
+  epochs: 30
+  batch_size: 256
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  warmup_fraction: 0.05
+  gradient_clip: 1.0
+  amp: true
+  num_workers: 0
+planner:
+  mode: hybrid
+  history_length: 10
+  chunk_length: 10
+  imagination_length: 300
+  candidate_count: 8
+  selector: goal_shortest_path
+  no_match_fallback: closest_graph
+  arrival: stop
+  execute_horizon: 1
+  target_slot: 5
+  max_translation_mm: 4.0
+  max_rotation_deg: 10.0
+  normalized_perturbation_radius: 0.5
+  max_executed_steps: 120
+goal_matching:
+  calibration: configs/goal_matching/pancreas.json
+simulation:
+  environment: ct_outer_skin_quadratic_v1
+stop:
+  module: sonograph.stop.pancreas
+  status: FROZEN
+  rule: CASE00037_DEV19_FEATURE_RELATION_PERSISTENCE3
+  feature_order:
+  - area
+  - centroid_x
+  - centroid_y
+  - bbox_width
+  - bbox_height
+  normalized_thresholds:
+  - 3.0
+  - 7.068626494249052
+  - 7.0
+  - 2.5
+  - 5.0
+  feature_scales:
+  - 0.0050939331013034606
+  - 0.02829403989059509
+  - 0.018758252949030385
+  - 0.04310344827586207
+  - 0.033078880407124645
+  required_relations:
+  - is adjacent to
+  - is left of
+  persistence: 3
+  goal_policy: three_valid_goals_same_goal_match
+  note: The supplied PANCREAS_FREEZE_MANIFEST.json did not promote a pancreas rule;
+    this rule is frozen unchanged for both navigation modes in configs/stop/frozen_stop_rules.json.
+navigation_assets: data/navigation/pancreas

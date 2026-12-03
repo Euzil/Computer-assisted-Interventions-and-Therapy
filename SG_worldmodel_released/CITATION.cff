@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the accompanying paper."
+title: "Scanning While Imagining: A Scene-Graph World Model for Robotic Ultrasound Navigation"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Li
+    given-names: Xuesong
+  - family-names: Chen
+    given-names: Shuai
+  - family-names: Li
+    given-names: Feng
+  - family-names: Jiang
+    given-names: Zhongliang
+  - family-names: Navab
+    given-names: Nassir
+  - family-names: Bi
+    given-names: Yuan
+url: "https://noseefood.github.io/us-sonograph-wm/"
+references:
+  - type: preprint
+    title: "Scanning While Imagining: A Scene-Graph World Model for Robotic Ultrasound Navigation"
+    authors:
+      - family-names: Li
+        given-names: Xuesong
+      - family-names: Chen
+        given-names: Shuai
+      - family-names: Li
+        given-names: Feng
+      - family-names: Jiang
+        given-names: Zhongliang
+      - family-names: Navab
+        given-names: Nassir
+      - family-names: Bi
+        given-names: Yuan
+    year: 2026
+    url: "https://arxiv.org/abs/2609.32837"
