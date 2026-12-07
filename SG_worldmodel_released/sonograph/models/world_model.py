@@ -185,39 +185,8 @@ class UnifiedFutureSGPoseTransformer(nn.Module):
         history = self.normalize_graph(batch["history"])
         goals = self.normalize_graph(batch["goal_sg_set"])
         sg = self.sg_encoder(history)
-        pose_values = batch["history"]["pose_translation_rotation6d"].float()
-        pose_values = torch.cat(
-            ((pose_values[..., :3] - self.pose_mean) / self.pose_std, pose_values[..., 3:]), dim=-1
-        )
-        pose = self.pose_encoder(pose_values)
-        states = (
-            self.state_fusion(torch.cat((sg, pose), dim=-1))
-            + self.state_time
-            + self.type_embedding.weight[0]
-        )
-        action = (
-            self.action_encoder(
-                (batch["condition_action_vector"].float() - self.action_mean) / self.action_std
-            ).unsqueeze(1)
-            + self.type_embedding.weight[1]
-        )
-        goal_tokens = self.sg_encoder(goals) + self.type_embedding.weight[2]
-        context = torch.cat((states, action, goal_tokens), dim=1)
-        padding = torch.cat(
-            (
-                ~batch["history_valid_mask"].bool(),
-                torch.zeros((states.shape[0], 1), dtype=torch.bool, device=states.device),
-                ~batch["goal_sg_valid_mask"].bool(),
-            ),
-            dim=1,
-        )
-        memory = self.encoder(context, src_key_padding_mask=padding)
-        queries = (
-            (self.future_query + self.future_time).unsqueeze(0).expand(states.shape[0], -1, -1)
-        )
-        hidden = self.decoder(queries, memory, memory_key_padding_mask=padding)
+        hidden = self.temporal_features(batch, sg, self.sg_encoder(goals), batch["goal_sg_valid_mask"])
         b, k = hidden.shape[:2]
-        pose_output = self.pose_head(hidden)
         return {
             "node_presence_logits": self.node_presence_head(hidden),
             "node_continuous_normalized": self.node_continuous_head(hidden).reshape(
@@ -229,6 +198,45 @@ class UnifiedFutureSGPoseTransformer(nn.Module):
             "relation_logits": self.relation_head(hidden).reshape(
                 b, k, self.config["pair_count"], self.config["relation_count"]
             ),
+            **self.predict_pose(hidden),
+        }
+
+    def temporal_features(self, batch, state_tokens, goal_tokens, goal_valid):
+        pose_values = batch["history"]["pose_translation_rotation6d"].float()
+        pose_values = torch.cat(
+            ((pose_values[..., :3] - self.pose_mean) / self.pose_std, pose_values[..., 3:]), dim=-1
+        )
+        pose = self.pose_encoder(pose_values)
+        states = (
+            self.state_fusion(torch.cat((state_tokens, pose), dim=-1))
+            + self.state_time
+            + self.type_embedding.weight[0]
+        )
+        action = (
+            self.action_encoder(
+                (batch["condition_action_vector"].float() - self.action_mean) / self.action_std
+            ).unsqueeze(1)
+            + self.type_embedding.weight[1]
+        )
+        goal_tokens = goal_tokens + self.type_embedding.weight[2]
+        context = torch.cat((states, action, goal_tokens), dim=1)
+        padding = torch.cat(
+            (
+                ~batch["history_valid_mask"].bool(),
+                torch.zeros((states.shape[0], 1), dtype=torch.bool, device=states.device),
+                ~goal_valid.bool(),
+            ),
+            dim=1,
+        )
+        memory = self.encoder(context, src_key_padding_mask=padding)
+        queries = (
+            (self.future_query + self.future_time).unsqueeze(0).expand(states.shape[0], -1, -1)
+        )
+        return self.decoder(queries, memory, memory_key_padding_mask=padding)
+
+    def predict_pose(self, hidden):
+        pose_output = self.pose_head(hidden)
+        return {
             "relative_translation_normalized": pose_output[..., :3],
             "relative_rotation6d": pose_output[..., 3:],
         }
@@ -315,6 +323,24 @@ def compute_losses(
     relation = (relation_raw * pair_mask.unsqueeze(-1)).sum() / (
         pair_mask.sum() * model.config["relation_count"]
     ).clamp_min(1)
+    pose_translation, pose_rotation = future_pose_losses(model, batch, output)
+    total = node_presence + node_cont + pair_cont + relation + pose_translation + pose_rotation
+    return {
+        "total": total,
+        "node_presence": node_presence,
+        "node_cont": node_cont,
+        "pair_cont": pair_cont,
+        "relation": relation,
+        "pose_translation": pose_translation,
+        "pose_rotation": pose_rotation,
+        "pair_target_raw": pair_target_raw,
+        "pair_valid": pair_valid,
+        "relation_target": relation_target,
+    }
+
+
+def future_pose_losses(model, batch, output):
+    future_mask = batch["future_valid_mask"].bool()
     relative = batch["future_relative_pose_T"].float()
     translation_target = (
         relative[..., :3, 3] - model.relative_translation_mean
@@ -333,16 +359,4 @@ def compute_losses(
     )
     angle = torch.acos(cosine)
     pose_rotation = (angle * future_mask).sum() / future_mask.sum().clamp_min(1)
-    total = node_presence + node_cont + pair_cont + relation + pose_translation + pose_rotation
-    return {
-        "total": total,
-        "node_presence": node_presence,
-        "node_cont": node_cont,
-        "pair_cont": pair_cont,
-        "relation": relation,
-        "pose_translation": pose_translation,
-        "pose_rotation": pose_rotation,
-        "pair_target_raw": pair_target_raw,
-        "pair_valid": pair_valid,
-        "relation_target": relation_target,
-    }
+    return pose_translation, pose_rotation

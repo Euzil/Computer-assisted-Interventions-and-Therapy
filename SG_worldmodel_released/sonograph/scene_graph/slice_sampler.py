@@ -307,6 +307,42 @@ def png_data_url(img, mode=None):
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
+def probe_grid(output_size, probe, t_far_mm):
+    width_px, height_px = output_size
+    grid_x, grid_y = np.meshgrid(
+        np.arange(width_px, dtype=np.float32),
+        np.arange(height_px, dtype=np.float32),
+        indexing="xy",
+    )
+    if probe["type"] == "curvilinear":
+        sector = np.deg2rad(float(probe["sector_angle"]))
+        radius = float(probe["radius"])
+        far = t_far_mm + radius
+        near = radius
+        max_x = np.sin(sector * 0.5)
+        min_z = np.cos(sector * 0.5) * (near / far)
+        coord_x = (grid_x / float(width_px)) * 2.0 - 1.0
+        coord_y = grid_y / float(height_px)
+        coord_x *= max_x
+        coord_y = coord_y * (1.0 - min_z) + min_z
+        dist = np.sqrt(coord_x * coord_x + coord_y * coord_y)
+        theta = np.arctan2(coord_x, coord_y)
+        valid = (dist >= near / far) & (dist <= 1.0) & (np.abs(theta) <= sector * 0.5)
+        depth = dist * far
+        local_x = depth * np.sin(theta)
+        local_z = depth * np.cos(theta) - radius
+        return local_x.astype(np.float32), local_z.astype(np.float32), valid
+    width_mm = 90.0
+    local_x = (grid_x / max(width_px - 1, 1) - 0.5) * width_mm
+    local_z = grid_y / max(height_px - 1, 1) * t_far_mm
+    return (
+        local_x.astype(np.float32),
+        local_z.astype(np.float32),
+        np.ones((height_px, width_px), dtype=bool),
+    )
+
+
+
 class LiveSliceSampler:
     def __init__(self, cfg):
         self.cfg = cfg
@@ -664,39 +700,7 @@ class LiveSliceSampler:
         }
 
     def build_probe_grid(self, output_size=None):
-        width_px, height_px = output_size or self.output_size
-        grid_x, grid_y = np.meshgrid(
-            np.arange(width_px, dtype=np.float32),
-            np.arange(height_px, dtype=np.float32),
-            indexing="xy",
-        )
-        probe = self.cfg["probe"]
-        if probe["type"] == "curvilinear":
-            sector = np.deg2rad(float(probe["sector_angle"]))
-            radius = float(probe["radius"])
-            far = self.t_far_mm + radius
-            near = radius
-            max_x = np.sin(sector * 0.5)
-            min_z = np.cos(sector * 0.5) * (near / far)
-            coord_x = (grid_x / float(width_px)) * 2.0 - 1.0
-            coord_y = grid_y / float(height_px)
-            coord_x *= max_x
-            coord_y = coord_y * (1.0 - min_z) + min_z
-            dist = np.sqrt(coord_x * coord_x + coord_y * coord_y)
-            theta = np.arctan2(coord_x, coord_y)
-            valid = (dist >= near / far) & (dist <= 1.0) & (np.abs(theta) <= sector * 0.5)
-            depth = dist * far
-            local_x = depth * np.sin(theta)
-            local_z = depth * np.cos(theta) - radius
-            return local_x.astype(np.float32), local_z.astype(np.float32), valid
-        width_mm = 90.0
-        local_x = (grid_x / max(width_px - 1, 1) - 0.5) * width_mm
-        local_z = grid_y / max(height_px - 1, 1) * self.t_far_mm
-        return (
-            local_x.astype(np.float32),
-            local_z.astype(np.float32),
-            np.ones((height_px, width_px), dtype=bool),
-        )
+        return probe_grid(output_size or self.output_size, self.cfg["probe"], self.t_far_mm)
 
     def display_scanline_indices(self, output_size=None):
         local_x, local_z, valid = self.build_probe_grid(output_size)

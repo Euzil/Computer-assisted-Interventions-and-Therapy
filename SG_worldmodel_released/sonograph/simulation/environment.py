@@ -59,7 +59,11 @@ def navigation_case_dir(config: dict, case: str) -> Path:
 
 
 def body_frame_transform(config: dict, case: str) -> np.ndarray:
-    frame = read_json(navigation_case_dir(config, case) / "body_frame.json")["body_frame"]
+    return load_body_frame_transform(navigation_case_dir(config, case) / "body_frame.json")
+
+
+def load_body_frame_transform(path: Path) -> np.ndarray:
+    frame = read_json(path)["body_frame"]
     transform = np.eye(4)
     transform[:3, :3] = np.column_stack(
         [frame["x_axis_world"], frame["y_axis_world"], frame["z_axis_world"]]
