@@ -22,6 +22,15 @@ def resolve_path(value: str | Path) -> Path:
     return path.resolve() if path.is_absolute() else repository_root() / path
 
 
+def resolve_label_map_root(value: str | Path) -> Path:
+    """Resolve the current dataset path for runs saved before the data move."""
+    path = resolve_path(value).resolve()
+    legacy = resolve_path("outputs/trajectory_labelmaps").resolve()
+    if path == legacy and not path.exists():
+        return resolve_path("data/trajectory_labelmaps").resolve()
+    return path
+
+
 def read_json(path: str | Path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 

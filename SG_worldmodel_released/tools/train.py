@@ -12,7 +12,7 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--output")
-    parser.add_argument("--label-maps", help="Root of the exported trajectory label maps")
+    parser.add_argument("--label-maps", help="Root of the exported trajectory label maps, e.g. data/trajectory_labelmaps")
     parser.add_argument("--label-size", type=int, nargs=2, default=(96, 128), metavar=("HEIGHT", "WIDTH"))
     parser.add_argument(
         "--smoke-test", action="store_true", help="One forward/backward/update batch"

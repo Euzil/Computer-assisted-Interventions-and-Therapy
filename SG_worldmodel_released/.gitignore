@@ -4,10 +4,14 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
-outputs/
+#outputs/
 build/
 dist/
 *.log
 data/*/
 checkpoints/*.pt
 examples/*/
+outputs/gallbladder_first_run/
+outputs/live/
+outputs/pancreas_label_maps/
+outputs/gallbladder_label_maps/

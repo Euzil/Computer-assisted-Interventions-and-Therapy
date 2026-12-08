@@ -41,7 +41,7 @@ start_training() {
     nohup env OMP_NUM_THREADS=2 .venv/bin/python -u tools/train.py \
         --config "configs/$organ.yaml" \
         --device cuda \
-        --label-maps outputs/trajectory_labelmaps \
+        --label-maps data/trajectory_labelmaps \
         --output "$output" "${resume[@]}" \
         >>"$log" 2>&1 </dev/null 9>&- &
     pid=$!

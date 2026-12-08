@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "files": 878,
+  "hashed_files": 6,
+  "full_hash_check": false,
+  "samples": {
+    "gallbladder/train": 84387,
+    "gallbladder/test": 17107,
+    "pancreas/train": 38175,
+    "pancreas/test": 8044
+  },
+  "errors": []
+}

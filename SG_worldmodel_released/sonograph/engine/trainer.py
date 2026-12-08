@@ -15,7 +15,9 @@ from sonograph.data.dataset import SceneGraphPoseDataset
 from sonograph.models.world_model import (
     UnifiedFutureSGPoseTransformer, compute_losses, rotation_6d_to_matrix,
 )
-from sonograph.utils import read_json, resolve_path, seed_everything, sha256, to_device, write_json
+from sonograph.utils import (
+    read_json, resolve_label_map_root, resolve_path, seed_everything, sha256, to_device, write_json,
+)
 
 LOSS_KEYS = (
     "total",
@@ -202,7 +204,7 @@ def train(config, device, *, output=None, smoke_test=False, resume=None, max_ste
 
         label_settings = config["label_maps"]
         size = tuple(label_settings["size"])
-        root = resolve_path(label_settings["root"]) / config["organ"]
+        root = resolve_label_map_root(label_settings["root"]) / config["organ"]
         training_data = LabelMapPoseDataset(dataset_root / "cache/train.h5", root / "train", size)
         test_data = LabelMapPoseDataset(dataset_root / "cache/test.h5", root / "test", size)
         if not np.array_equal(training_data.fan, test_data.fan):
@@ -247,7 +249,11 @@ def train(config, device, *, output=None, smoke_test=False, resume=None, max_ste
                 "normalization_sha256": sha256(resolve_path(config["normalization"])),
                 "train_data_sha256": sha256(dataset_root / "cache/train.h5"),
             }[key]
-            if state.get(key) != expected:
+            actual = state.get(key)
+            if key == "label_maps" and actual is not None and expected is not None:
+                actual = {**actual, "root": resolve_label_map_root(actual["root"])}
+                expected = {**expected, "root": resolve_label_map_root(expected["root"])}
+            if actual != expected:
                 raise ValueError(f"Resume mismatch: {key}")
         if state["max_steps_per_epoch"] != max_steps:
             raise ValueError("Resume requires the same --max-steps")

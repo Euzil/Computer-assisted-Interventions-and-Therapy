@@ -12,6 +12,7 @@ from scipy.ndimage import map_coordinates
 
 from sonograph.scene_graph.slice_sampler import DEFAULTS, probe_grid
 from sonograph.simulation.environment import load_body_frame_transform
+from sonograph.utils import resolve_label_map_root
 
 
 def export_split(data, output, organ, split, selected_case, limit, probe_points, fan):
@@ -61,7 +62,10 @@ def export_split(data, output, organ, split, selected_case, limit, probe_points,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--output", type=Path, default=ROOT / "data/trajectory_labelmaps",
+        help="Dataset output directory (default: data/trajectory_labelmaps)",
+    )
     parser.add_argument("--organ", choices=("all", "gallbladder", "pancreas"), default="all")
     parser.add_argument("--split", choices=("all", "train", "test"), default="all")
     parser.add_argument("--case", help="Export one case, e.g. 00001")
@@ -79,9 +83,10 @@ def main():
     probe_points = np.stack((x[fan] * flip_x, np.zeros(fan.sum()), z[fan] * flip_z))
     organs = ("gallbladder", "pancreas") if args.organ == "all" else (args.organ,)
     splits = ("train", "test") if args.split == "all" else (args.split,)
+    output = resolve_label_map_root(args.output.absolute())
     for organ in organs:
         for split in splits:
-            export_split(data, args.output, organ, split, case, args.limit_per_case, probe_points, fan)
+            export_split(data, output, organ, split, case, args.limit_per_case, probe_points, fan)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,58 @@
+{
+  "case_id": "00001",
+  "trajectory_id": "00001__00001_goal_radial_start_014__manual_005",
+  "anchor_frame": 7,
+  "label": 7,
+  "frames": [
+    {
+      "horizon": 1,
+      "frame": 8,
+      "dice": 0.9285714285714286,
+      "iou": 0.8666666666666667,
+      "translation_error_mm": 0.7301406763130165,
+      "rotation_error_deg": 0.4320878695934228
+    },
+    {
+      "horizon": 5,
+      "frame": 12,
+      "dice": 0.9377289377289377,
+      "iou": 0.8827586206896552,
+      "translation_error_mm": 2.1836040206076746,
+      "rotation_error_deg": 1.1574211322946244
+    },
+    {
+      "horizon": 10,
+      "frame": 17,
+      "dice": 0.7038917089678511,
+      "iou": 0.5430809399477807,
+      "translation_error_mm": 15.860072639749907,
+      "rotation_error_deg": 3.229786033846129
+    }
+  ],
+  "label_map_frames": [
+    {
+      "horizon": 1,
+      "frame": 8,
+      "dice": 0.9773584905660377,
+      "iou": 0.955719557195572,
+      "translation_error_mm": 0.9780025518399728,
+      "rotation_error_deg": 0.2521340059587059
+    },
+    {
+      "horizon": 5,
+      "frame": 12,
+      "dice": 0.8432835820895522,
+      "iou": 0.7290322580645161,
+      "translation_error_mm": 1.2879931886769869,
+      "rotation_error_deg": 1.2783170912582795
+    },
+    {
+      "horizon": 10,
+      "frame": 17,
+      "dice": 0.40744797371303393,
+      "iou": 0.2558459422283356,
+      "translation_error_mm": 13.115389908630362,
+      "rotation_error_deg": 4.2466962985935774
+    }
+  ]
+}
