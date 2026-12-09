@@ -15,7 +15,7 @@ from sonograph.simulation.environment import load_body_frame_transform
 from sonograph.utils import resolve_label_map_root
 
 
-def export_split(data, output, organ, split, selected_case, limit, probe_points, fan):
+def export_split(data, output, organ, split, selected_case, limit, probe_points, fan, *, skip_existing=False):
     with h5py.File(data / f"{organ}_p4/cache/{split}.h5") as source:
         case_ids = source["case_ids"].asstr()[:]
         trajectory_ids = source["trajectory_ids"].asstr()[:]
@@ -26,8 +26,11 @@ def export_split(data, output, organ, split, selected_case, limit, probe_points,
 
     cases = [selected_case] if selected_case else case_ids
     for case in cases:
+        target = output / organ / split / case
         trajectories = [
-            i for i, name in enumerate(trajectory_ids) if name.split("__", 1)[0] == case
+            i for i, name in enumerate(trajectory_ids)
+            if name.split("__", 1)[0] == case
+            and not (skip_existing and (target / f"{name}.npz").is_file())
         ][:limit]
         if not trajectories:
             continue
@@ -36,7 +39,6 @@ def export_split(data, output, organ, split, selected_case, limit, probe_points,
         voxel_from_body = np.linalg.inv(label_image.affine) @ load_body_frame_transform(
             data / "navigation/body_frames" / f"{case}.json"
         )
-        target = output / organ / split / case
         target.mkdir(parents=True, exist_ok=True)
         for index in trajectories:
             rows = np.flatnonzero(trajectory_indices == index)

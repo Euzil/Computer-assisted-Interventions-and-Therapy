@@ -143,13 +143,24 @@ def _probe_vertices() -> np.ndarray:
 class CTSurfaceEnvironment:
     """Stateful real-CT observations with pure, reusable action prechecks."""
 
-    def __init__(self, config: dict, case: str, surface_config: SurfaceConfig | None = None):
-        self.case = _case(case)
+    def __init__(
+        self,
+        config: dict,
+        case: str,
+        surface_config: SurfaceConfig | None = None,
+        *,
+        extractor: SceneGraphExtractor | None = None,
+        body_frame: np.ndarray | None = None,
+    ):
+        offline = extractor is not None and body_frame is not None
+        if (extractor is None) != (body_frame is None):
+            raise ValueError("An offline extractor requires a body frame")
+        self.case = str(case).zfill(5) if offline else _case(case)
         self.config = config
         self.surface_config = surface_config or SurfaceConfig()
-        self.extractor = SceneGraphExtractor(config, self.case)
+        self.extractor = extractor if offline else SceneGraphExtractor(config, self.case)
         self.sampler = self.extractor.generator.sampler
-        self.world_from_body = body_frame_transform(config, self.case)
+        self.world_from_body = _pose(body_frame) if offline else body_frame_transform(config, self.case)
         self.body_from_world = np.linalg.inv(self.world_from_body)
         exterior = np.asarray(self.sampler.exterior_background, dtype=bool)
         adjacent_air = ndimage.binary_dilation(
@@ -165,8 +176,8 @@ class CTSurfaceEnvironment:
         ) @ self.world_from_body[:3, :3]
         self.xy_tree = cKDTree(self.surface_body[:, :2])
         self.surface_tree = cKDTree(self.surface_world)
-        self.starts = load_case_starts(config, self.case)
-        self.goals = load_case_goals(config, self.case)
+        self.starts = [] if offline else load_case_starts(config, self.case)
+        self.goals = [] if offline else load_case_goals(config, self.case)
         self.schema = read_json(resolve_path(config["graph_schema"]))
         self.node_vocab = {
             value: index for index, value in enumerate(self.schema["node_vocabulary"])
@@ -279,26 +290,33 @@ class CTSurfaceEnvironment:
             prefilter=False,
         )
 
-    def _signed_distance(self, points_world) -> np.ndarray:
+    def _signed_distance(self, points_world, upper_bound=np.inf) -> np.ndarray:
         points = np.asarray(points_world, dtype=np.float64)
         outside = self._exterior_at(points)
-        distance = self.surface_tree.query(points)[0]
+        distance = self.surface_tree.query(points, distance_upper_bound=upper_bound)[0]
         return np.where(outside, -distance, distance)
 
-    def contact_audit(self, pose_world_T) -> dict:
+    def contact_audit(self, pose_world_T, *, checks_only=False) -> dict:
         cfg = self.surface_config
         pose = np.asarray(pose_world_T, dtype=np.float64)
         angle = np.linspace(-35, 35, 180) * np.pi / 180.0
         footprint = np.column_stack(
             (46.0 * np.sin(angle), np.zeros(180), 46.0 * np.cos(angle) - 46.0)
         )
-        footprint_signed = self._signed_distance(footprint @ pose[:3, :3].T + pose[:3, 3])
+        footprint_limit = max(cfg.max_footprint_penetration_mm, cfg.footprint_contact_band_mm)
+        footprint_bound = np.nextafter(footprint_limit, np.inf) if checks_only else np.inf
+        footprint_signed = self._signed_distance(
+            footprint @ pose[:3, :3].T + pose[:3, 3], footprint_bound
+        )
         body_points = _probe_vertices() @ pose[:3, :3].T + pose[:3, 3]
         body_inside = ~self._exterior_at(body_points)
         # Only interior points can penetrate the body. Avoid expensive nearest
         # surface searches for thousands of exterior probe vertices.
+        body_bound = np.nextafter(cfg.max_body_penetration_mm, np.inf) if checks_only else np.inf
         body_penetration = (
-            float(self.surface_tree.query(body_points[body_inside])[0].max())
+            float(self.surface_tree.query(
+                body_points[body_inside], distance_upper_bound=body_bound
+            )[0].max())
             if np.any(body_inside)
             else 0.0
         )
@@ -313,6 +331,8 @@ class CTSurfaceEnvironment:
             "probe_body_penetration": bool(body_penetration <= cfg.max_body_penetration_mm),
             "probe_centerline": bool(inside_count <= cfg.max_centerline_inside_samples),
         }
+        if checks_only:
+            return {"hard_pass": all(checks.values()), "checks": checks}
         return {
             "hard_pass": all(checks.values()),
             "checks": checks,
