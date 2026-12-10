@@ -11,8 +11,11 @@ dist/
 data/*/
 checkpoints/*.pt
 examples/*/
-outputs/gallbladder_first_run/
-outputs/live/
 outputs/pancreas_label_maps/
 outputs/gallbladder_label_maps/
 outputs/trajectory_labelmaps/
+
+outputs/model labelmap.1/gallbladder_label_maps/
+outputs/model labelmap.1/pancreas_label_maps/
+outputs/model labelmap.2/gallbladder_label_maps_retrain/
+outputs/model labelmap.2/pancreas_label_maps_retrain/
