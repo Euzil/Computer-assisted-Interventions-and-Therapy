@@ -1,0 +1,45 @@
+{
+  "organ": "pancreas",
+  "split": "test",
+  "target_label": 7,
+  "slice_size": [
+    96,
+    128
+  ],
+  "scoring": "Mean per-frame overlap on paired frames with target visible in ground truth",
+  "by_horizon": [
+    {
+      "horizon": 1,
+      "valid_pairs": 24132,
+      "scored_pairs": 23929,
+      "target_absent_pairs": 203,
+      "mean_scene_graph_dice": 0.9019319042943217,
+      "mean_scene_graph_iou": 0.830343488384922,
+      "mean_label_map_dice": 0.910350157791297,
+      "mean_label_map_iou": 0.8429608013112306,
+      "mean_dice_difference_scene_graph_minus_label_map": -0.008418253496975336
+    },
+    {
+      "horizon": 5,
+      "valid_pairs": 19830,
+      "scored_pairs": 19816,
+      "target_absent_pairs": 14,
+      "mean_scene_graph_dice": 0.7770184990656592,
+      "mean_scene_graph_iou": 0.6556923668897259,
+      "mean_label_map_dice": 0.7011892266820626,
+      "mean_label_map_iou": 0.5683420001599727,
+      "mean_dice_difference_scene_graph_minus_label_map": 0.0758292723835966
+    },
+    {
+      "horizon": 10,
+      "valid_pairs": 14712,
+      "scored_pairs": 14712,
+      "target_absent_pairs": 0,
+      "mean_scene_graph_dice": 0.614095790763037,
+      "mean_scene_graph_iou": 0.47000212736447355,
+      "mean_label_map_dice": 0.5302345621302759,
+      "mean_label_map_iou": 0.39118723879807726,
+      "mean_dice_difference_scene_graph_minus_label_map": 0.08386122863276113
+    }
+  ]
+}
