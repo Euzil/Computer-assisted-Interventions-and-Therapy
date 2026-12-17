@@ -11,3 +11,6 @@ dist/
 data/*/
 checkpoints/*.pt
 examples/*/
+!data/ct_volumes/
+data/ct_volumes/*
+!data/ct_volumes/viewer.*

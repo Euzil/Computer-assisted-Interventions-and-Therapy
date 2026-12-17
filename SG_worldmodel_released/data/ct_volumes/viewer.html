@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腹部影像对照 · SonoGraph</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e15;color:#e4edf5;font:14px system-ui,sans-serif;--mint:#62e1c4;accent-color:var(--mint)}
+header,footer,.row,h3{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:12px 18px;background:#121c27}h1{font-size:18px;margin:0 12px 0 0}b,output{color:var(--mint)}
+select,button{background:#1b2b3a;color:inherit;border:1px solid #344858;border-radius:6px;padding:7px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--mint)}
+#path{flex:1;min-width:220px}main{display:grid;grid-template-columns:1fr 1fr 225px;grid-template-rows:repeat(2,minmax(320px,calc((100vh - 146px)/2)));gap:8px;padding:8px}
+section,aside{background:#101923;border:1px solid #24313f;border-radius:9px;overflow:hidden}
+section{display:flex;flex-direction:column;min-width:0}h3{margin:0;padding:8px 13px;font-size:14px;min-height:40px;justify-content:space-between}
+small,p{color:#9eafbf;font-size:12px;font-weight:400;line-height:1.6}aside{grid-column:3;grid-row:1/3;padding:14px;overflow:auto}aside h3{padding:0}
+.view{flex:1;min-height:0;background:black;display:grid;place-items:center;position:relative}
+canvas{display:block}canvas.slice{position:absolute;width:100%;height:100%;object-fit:contain;cursor:crosshair}
+#scene canvas{position:absolute;inset:0}#scene{background:radial-gradient(#1b2b3b,#080e15)}
+#parts label{display:flex;align-items:center;gap:7px;padding:5px 0;cursor:pointer}
+i{width:9px;height:9px;border-radius:50%;display:inline-block}#parts small{margin-left:auto}
+#slider{flex:1;min-width:120px}#mix,#alpha{width:92px}#status{margin-left:auto;font-size:12px}
+#cursor{min-height:26px;margin-top:8px}#tip{position:absolute;left:10px;bottom:8px;pointer-events:none;color:#bcd2df;font-size:12px}
+footer{position:sticky;bottom:0;z-index:2}label{cursor:pointer}section:fullscreen{height:100vh}
+@media(max-width:950px){main{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,340px) auto}aside{grid-column:1/3;grid-row:3}#parts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}
+@media(max-width:620px){main{display:flex;flex-direction:column}section{height:330px}#parts{grid-template-columns:1fr 1fr}}
+</style>
+<header><h1><b>◒</b> 腹部影像对照</h1>病例 <select id="patient"></select><select id="organ"></select><select id="path"></select><span id="status">正在加载…</span></header>
+<main>
+<section><h3>三维解剖 <select id="plane"><option value="2">融合切面</option><option value="0">B 超切面</option><option value="1">CT 切面</option></select><button id="reset">复位</button></h3><div class="view" id="scene"><svg id="markers" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg><span id="tip">拖动旋转 · 滚轮缩放 · 右键平移</span></div></section>
+<section><h3>模拟 B 超 <small>凸阵 · 180 mm</small></h3><div class="view"><canvas class="slice"></canvas></div></section>
+<section><h3>CT · 矩形切面 <small>窗宽 500 · 窗位 50 HU</small></h3><div class="view"><canvas class="slice"></canvas></div></section>
+<section><h3>B 超与 CT 融合 <small>CT 上限 <input id="mix" type="range" value="45"><output id="ratio">45%</output></small></h3><div class="view"><canvas class="slice"></canvas></div></section>
+<aside><h3>解剖参考</h3>
+<label><input type="checkbox" id="names" checked>CT 与融合参考标注</label>
+<p>纯 B 超不显示 CT 标签。融合图只在高透射区域标注 CT 结构，不能据此判定器官可识别。</p>
+<div class="row">模型透明度 <input id="alpha" type="range" value="68"></div>
+<div id="cursor">移动鼠标查看切面</div>
+<div id="parts"></div><p>勾选控制三维器官显示。“仅 CT”表示该结构未在融合图中标注。双击影像可全屏。</p>
+</aside>
+</main>
+<footer><button id="prev">◀</button><button id="play">播放</button><button id="next">▶</button><input id="slider" type="range" min="0" max="0" value="0"><output id="frame">—</output><small id="source"></small></footer>
+<script type="module" src="/viewer.js"></script></html>
